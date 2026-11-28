@@ -19,10 +19,10 @@ class MessageCatalogTest {
             """);
 
     @Test
-    void formatsNestedKeysWithPlaceholdersAndColors() {
+    void formatsNestedKeysWithPlaceholders() {
         MessageCatalog catalog = MessageCatalog.fromYaml(DEFAULTS);
 
-        assertEquals("§6Linen §73 of 5", catalog.format("perf.status.header", Map.of("applied", "3", "total", "5")));
+        assertEquals("&6Linen &73 of 5", catalog.format("perf.status.header", Map.of("applied", "3", "total", "5")));
     }
 
     @Test
@@ -42,7 +42,7 @@ class MessageCatalogTest {
 
         assertEquals(merged, MessageCatalog.withDefaults(merged, DEFAULTS));
         MessageCatalog catalog = MessageCatalog.fromYaml(merged);
-        assertEquals("§bRecargado", catalog.format("perf.reload.done", Map.of()));
-        assertEquals("§6Linen §71 of 2", catalog.format("perf.status.header", Map.of("applied", "1", "total", "2")));
+        assertEquals("&bRecargado", catalog.format("perf.reload.done", Map.of()));
+        assertEquals("&6Linen &71 of 2", catalog.format("perf.status.header", Map.of("applied", "1", "total", "2")));
     }
 }

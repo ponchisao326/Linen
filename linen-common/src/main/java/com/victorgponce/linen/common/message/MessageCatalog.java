@@ -6,12 +6,10 @@ import com.victorgponce.linen.common.yaml.YamlScalar;
 
 import java.util.HashMap;
 import java.util.Map;
-import java.util.regex.Pattern;
 
 public final class MessageCatalog {
 
     private static final MessageCatalog EMPTY = new MessageCatalog(Map.of());
-    private static final Pattern COLOR_CODE = Pattern.compile("&([0-9a-fk-or])");
 
     private final Map<String, String> templates;
 
@@ -47,7 +45,7 @@ public final class MessageCatalog {
         for (Map.Entry<String, String> placeholder : placeholders.entrySet()) {
             text = text.replace("{" + placeholder.getKey() + "}", placeholder.getValue());
         }
-        return COLOR_CODE.matcher(text).replaceAll("§$1");
+        return text;
     }
 
     private static void flatten(String prefix, YamlMap section, Map<String, String> templates) {

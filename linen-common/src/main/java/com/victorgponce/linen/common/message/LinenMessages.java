@@ -5,7 +5,10 @@ import com.victorgponce.linen.common.config.LinenFiles;
 import com.victorgponce.linen.common.config.YamlRead;
 import com.victorgponce.linen.common.yaml.Yaml;
 import com.victorgponce.linen.common.yaml.YamlMap;
+import net.minecraft.ChatFormatting;
 import net.minecraft.network.chat.Component;
+import net.minecraft.network.chat.MutableComponent;
+import net.minecraft.network.chat.Style;
 
 import java.io.IOException;
 import java.io.InputStream;
@@ -40,7 +43,22 @@ public final class LinenMessages {
     }
 
     public static Component get(String key, Map<String, String> placeholders) {
-        return Component.literal(text(key, placeholders));
+        MutableComponent message = Component.empty();
+        for (TextSegment segment : LegacyText.parse(text(key, placeholders))) {
+            message.append(Component.literal(segment.text()).withStyle(style(segment)));
+        }
+        return message;
+    }
+
+    private static Style style(TextSegment segment) {
+        Style style = Style.EMPTY;
+        for (char code : segment.formatCodes()) {
+            ChatFormatting formatting = ChatFormatting.getByCode(code);
+            if (formatting != null) {
+                style = style.applyFormat(formatting);
+            }
+        }
+        return style;
     }
 
     public static String text(String key, Map<String, String> placeholders) {
