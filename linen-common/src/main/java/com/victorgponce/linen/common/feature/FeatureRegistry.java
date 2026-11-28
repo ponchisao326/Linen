@@ -43,6 +43,13 @@ public final class FeatureRegistry {
         return this.decisions.values();
     }
 
+    public long countApplyChanges(FeatureRegistry reloaded) {
+        return this.decisions.values().stream()
+                .filter(decision -> reloaded.decisions.containsKey(decision.feature().id()))
+                .filter(decision -> reloaded.decisions.get(decision.feature().id()).applied() != decision.applied())
+                .count();
+    }
+
     public Collection<Feature> features() {
         return this.decisions.values().stream().map(FeatureDecision::feature).toList();
     }
