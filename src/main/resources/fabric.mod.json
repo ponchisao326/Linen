@@ -12,6 +12,7 @@
     "java": ">=21",
     "fabric-api": "*",
     "linen-common": "*",
-    "linen-memory": "*"
+    "linen-memory": "*",
+    "linen-io": "*"
   }
 }

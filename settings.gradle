@@ -13,3 +13,4 @@ rootProject.name = "linen"
 
 include "linen-common"
 include "linen-memory"
+include "linen-io"
