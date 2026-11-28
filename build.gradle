@@ -50,6 +50,16 @@ allprojects {
 }
 
 subprojects {
+    loom {
+        runConfigs.configureEach {
+            ideConfigGenerated = false
+        }
+    }
+
+    tasks.matching { it.name == "runServer" || it.name == "runClient" }.configureEach {
+        enabled = false
+    }
+
     if (project.name != "linen-common") {
         dependencies {
             implementation project(path: ":linen-common", configuration: "namedElements")
