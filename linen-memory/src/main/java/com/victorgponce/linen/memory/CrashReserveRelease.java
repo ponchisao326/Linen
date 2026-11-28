@@ -5,7 +5,7 @@ import com.victorgponce.linen.common.feature.RuntimeFeature;
 import net.fabricmc.fabric.api.event.lifecycle.v1.ServerLifecycleEvents;
 import net.minecraft.util.MemoryReserve;
 
-// Paper patch 0940 Disable memory reserve allocating
+// Paper patch 0940 Disable memory reserve allocating in CrashReport
 public final class CrashReserveRelease implements RuntimeFeature {
 
     @Override
