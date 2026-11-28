@@ -1,0 +1,17 @@
+{
+  "schemaVersion": 1,
+  "id": "linen",
+  "version": "${version}",
+  "name": "Linen",
+  "description": "Paper server optimizations ported to Fabric as modular Mixins",
+  "license": "GPL-3.0-only",
+  "environment": "server",
+  "depends": {
+    "fabricloader": ">=0.16.0",
+    "minecraft": "1.21.1",
+    "java": ">=21",
+    "fabric-api": "*",
+    "linen-common": "*",
+    "linen-memory": "*"
+  }
+}

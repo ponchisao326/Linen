@@ -1,0 +1,24 @@
+{
+  "schemaVersion": 1,
+  "id": "linen-memory",
+  "version": "${version}",
+  "name": "Linen Memory",
+  "description": "Memory footprint and leak optimizations",
+  "license": "GPL-3.0-only",
+  "environment": "server",
+  "entrypoints": {
+    "main": [
+      "com.victorgponce.linen.memory.LinenMemory"
+    ],
+    "linen:features": [
+      "com.victorgponce.linen.memory.MemoryFeatures"
+    ]
+  },
+  "depends": {
+    "fabricloader": ">=0.16.0",
+    "minecraft": "1.21.1",
+    "java": ">=21",
+    "fabric-api": "*",
+    "linen-common": "*"
+  }
+}
