@@ -8,6 +8,7 @@ public enum DecisionReason {
     FORCED_ON,
     FORCED_OFF,
     CONFLICT,
+    MISSING_DEPENDENCY,
     SAFE_MODE;
 
     public String key() {

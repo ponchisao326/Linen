@@ -12,6 +12,10 @@ public final class FeatureGate {
         if (safeMode) {
             return FeatureDecision.of(feature, false, DecisionReason.SAFE_MODE);
         }
+        Optional<String> missing = feature.requiredMods().stream().filter(isModLoaded.negate()).sorted().findFirst();
+        if (missing.isPresent()) {
+            return new FeatureDecision(feature, false, DecisionReason.MISSING_DEPENDENCY, missing.get());
+        }
         return switch (mode) {
             case ON -> FeatureDecision.of(feature, true, DecisionReason.FORCED_ON);
             case OFF -> FeatureDecision.of(feature, false, DecisionReason.FORCED_OFF);

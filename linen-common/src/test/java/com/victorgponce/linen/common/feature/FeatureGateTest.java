@@ -49,6 +49,20 @@ class FeatureGateTest {
     }
 
     @Test
+    void featuresWithAMissingRequiredModNeverApply() {
+        Feature bridge = Feature.parity("moonrise.chunk-level-events", "Linen bridge").requiring("moonrise");
+
+        FeatureDecision automatic = FeatureGate.decide(bridge, ApplyMode.AUTO, false, NO_MODS);
+        FeatureDecision forced = FeatureGate.decide(bridge, ApplyMode.ON, false, NO_MODS);
+
+        assertFalse(automatic.applied());
+        assertFalse(forced.applied());
+        assertEquals(DecisionReason.MISSING_DEPENDENCY, forced.reason());
+        assertEquals("moonrise", forced.detail());
+        assertTrue(FeatureGate.decide(bridge, ApplyMode.AUTO, false, Set.of("moonrise")::contains).applied());
+    }
+
+    @Test
     void safeModeDisablesEverything() {
         FeatureDecision decision = FeatureGate.decide(BEHAVIOR, ApplyMode.ON, true, NO_MODS);
 

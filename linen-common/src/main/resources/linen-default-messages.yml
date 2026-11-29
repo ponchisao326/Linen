@@ -12,4 +12,5 @@ perf:
     forced-on: "forced on"
     forced-off: "forced off"
     conflict: "disabled by {detail}"
+    missing-dependency: "needs {detail}"
     safe-mode: "safe mode"
