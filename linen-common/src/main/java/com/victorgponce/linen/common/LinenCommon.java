@@ -1,5 +1,6 @@
 package com.victorgponce.linen.common;
 
+import com.victorgponce.linen.common.advisor.StartupAdvisorHook;
 import com.victorgponce.linen.common.command.PerfCommand;
 import com.victorgponce.linen.common.concurrent.LinenExecutors;
 import com.victorgponce.linen.common.config.LinenConfigCodec;
@@ -24,6 +25,7 @@ public final class LinenCommon implements ModInitializer {
         FeatureBootstrap.activeRegistry();
         CommandRegistrationCallback.EVENT.register((dispatcher, registryAccess, environment) -> PerfCommand.register(dispatcher));
         ServerLifecycleEvents.SERVER_STARTING.register(LinenCommon::prepareFiles);
+        ServerLifecycleEvents.SERVER_STARTED.register(StartupAdvisorHook::report);
         ServerLifecycleEvents.SERVER_STOPPED.register(server -> LinenExecutors.shutdownAll());
     }
 
