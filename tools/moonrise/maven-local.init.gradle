@@ -1,0 +1,16 @@
+allprojects {
+    if (it.projectDir.name == "fabric") {
+        it.afterEvaluate { fabricProject ->
+            fabricProject.publishing {
+                publications {
+                    create("linenMoonrise", MavenPublication) {
+                        groupId = "ca.spottedleaf.moonrise"
+                        artifactId = "moonrise-fabric"
+                        version = fabricProject.version
+                        artifact(fabricProject.tasks.named("remapJar"))
+                    }
+                }
+            }
+        }
+    }
+}
