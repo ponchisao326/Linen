@@ -16,11 +16,15 @@ public final class NearestCandidates {
         double best = NONE;
         T nearest = null;
         for (T candidate : candidates) {
-            double distance = squaredDistance.applyAsDouble(candidate);
-            if (best != NONE && !(distance < best)) {
+            if (best == NONE) {
+                if (accepts.test(candidate)) {
+                    best = squaredDistance.applyAsDouble(candidate);
+                    nearest = candidate;
+                }
                 continue;
             }
-            if (accepts.test(candidate)) {
+            double distance = squaredDistance.applyAsDouble(candidate);
+            if (distance < best && accepts.test(candidate)) {
                 best = distance;
                 nearest = candidate;
             }

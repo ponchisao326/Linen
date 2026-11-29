@@ -40,6 +40,17 @@ class NearestCandidatesTest {
         assertTrue(tested.containsAll(Set.of(0, 3)) && tested.size() == 2);
     }
 
+    @Test
+    void measuresNoDistanceWhileNobodyHasBeenAccepted() {
+        List<Candidate> candidates = List.of(new Candidate(0, 1.0, false), new Candidate(1, 2.0, false), new Candidate(2, 3.0, false));
+        Set<Integer> measured = new HashSet<>();
+
+        Candidate nearest = NearestCandidates.nearest(candidates, candidate -> measured.add(candidate.id()) ? candidate.distance() : candidate.distance(), Candidate::accepted);
+
+        assertSame(null, nearest);
+        assertTrue(measured.isEmpty());
+    }
+
     private static Candidate vanillaNearest(List<Candidate> candidates) {
         double best = -1.0;
         Candidate nearest = null;
