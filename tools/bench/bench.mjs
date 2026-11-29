@@ -15,6 +15,7 @@ const RUN_DIR = join(REPO_ROOT, "run");
 const SERVER_PORT = 25565;
 const MINECRAFT_VERSION = "1.21.1";
 const ACTIVE_WORLD = "bench-active";
+const SETTLE_BEFORE_STOP_MS = 15000;
 
 const { values } = parseArgs({
     options: {
@@ -118,6 +119,7 @@ if (remaining > 0) {
     await delay(remaining);
 }
 await swarm.disconnect();
+await delay(SETTLE_BEFORE_STOP_MS);
 const { code: exitCode, stoppedCleanly } = await server.stop(120000, jcmd, join(resultsDir, "stop-threads.txt"));
 const hostAfter = hostState();
 const serverThreadCores = threadCoresUsed(join(dirname(jcmd), "jfr"), recordingFile, "Server thread");

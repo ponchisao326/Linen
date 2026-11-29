@@ -63,14 +63,18 @@ export class DevServer {
     async stop(timeoutMs, jcmd, threadDumpFile) {
         this.command("stop");
         const dumpTimer = setTimeout(() => this.dumpThreads(jcmd, threadDumpFile), STOP_DUMP_DELAY_MS);
-        const killTimer = setTimeout(() => this.killIfRunning(), timeoutMs);
+        const killTimer = setTimeout(() => {
+            this.killedAfterTimeout = true;
+            this.dumpThreads(jcmd, threadDumpFile);
+            this.killIfRunning();
+        }, timeoutMs);
         const code = await this.exited;
         clearTimeout(dumpTimer);
         clearTimeout(killTimer);
-        const hung = isAlive(this.jvmPid);
-        if (hung) {
+        const hung = this.killedAfterTimeout || isAlive(this.jvmPid);
+        if (isAlive(this.jvmPid)) {
             this.dumpThreads(jcmd, threadDumpFile);
-            process.kill(this.jvmPid, "SIGKILL");
+            signal(this.jvmPid, "SIGKILL");
         }
         return { code, stoppedCleanly: !hung && code === 0 };
     }
@@ -87,9 +91,7 @@ export class DevServer {
     }
 
     killIfRunning() {
-        if (isAlive(this.jvmPid)) {
-            process.kill(this.jvmPid, "SIGKILL");
-        }
+        signal(this.jvmPid, "SIGKILL");
         if (this.process && this.process.exitCode === null) {
             this.process.kill("SIGKILL");
         }
@@ -103,6 +105,16 @@ export function listeningPid(port) {
         return Number.isNaN(pid) ? null : pid;
     } catch {
         return null;
+    }
+}
+
+function signal(pid, name) {
+    if (!pid) {
+        return;
+    }
+    try {
+        process.kill(pid, name);
+    } catch {
     }
 }
 
