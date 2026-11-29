@@ -46,8 +46,16 @@ export class BotSwarm {
         bot.setControlState("sprint", this.options.mode === "explore");
         bot.timers = [setInterval(() => jump(bot), JUMP_INTERVAL_MS)];
         if (this.options.mode === "roam") {
-            const home = bot.entity.position.clone();
-            bot.timers.push(setInterval(() => roam(bot, home, random, this.options.roamRadius), ROAM_TURN_INTERVAL_MS));
+            bot.home = bot.entity.position.clone();
+            bot.timers.push(setInterval(() => roam(bot, bot.home, random, this.options.roamRadius), ROAM_TURN_INTERVAL_MS));
+        }
+    }
+
+    rehome() {
+        for (const bot of this.bots) {
+            if (bot.entity) {
+                bot.home = bot.entity.position.clone();
+            }
         }
     }
 

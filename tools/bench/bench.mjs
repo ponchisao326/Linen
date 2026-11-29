@@ -28,6 +28,8 @@ const { values } = parseArgs({
         "view-distance": { type: "string", default: "8" },
         "roam-radius": { type: "string", default: "96" },
         bots: { type: "string", default: "15" },
+        groups: { type: "string", default: "1" },
+        "group-distance": { type: "string", default: "1024" },
         prefix: { type: "string" },
         warmup: { type: "string", default: "40" },
         samples: { type: "string", default: "5" },
@@ -37,7 +39,7 @@ const { values } = parseArgs({
 });
 
 if (!values.label) {
-    console.log("usage: node bench.mjs --label <name> [--profile vanilla|linen|<file>] [--runtime none|stack|moonrise+lithium+ferritecore] [--world world | --template <world>] [--seed <seed>] [--mode roam|explore] [--view-distance 8] [--roam-radius 96] [--bots 15] [--prefix A] [--warmup 40] [--samples 5] [--interval 10] [--duration 150]");
+    console.log("usage: node bench.mjs --label <name> [--profile vanilla|linen|<file>] [--runtime none|stack|moonrise+lithium+ferritecore] [--world world | --template <world>] [--seed <seed>] [--mode roam|explore] [--view-distance 8] [--roam-radius 96] [--bots 15] [--groups 1] [--group-distance 1024] [--prefix A] [--warmup 40] [--samples 5] [--interval 10] [--duration 150]");
     process.exit(1);
 }
 
@@ -52,6 +54,8 @@ const options = {
     roamRadius: Number.parseInt(values["roam-radius"], 10),
     profileFile: values.profile.endsWith(".yml") ? resolve(values.profile) : join(BENCH_DIR, "profiles", `${values.profile}.yml`),
     bots: Number.parseInt(values.bots, 10),
+    groups: Math.max(1, Number.parseInt(values.groups, 10)),
+    groupDistance: Number.parseInt(values["group-distance"], 10),
     prefix: (values.prefix ?? values.label).replace(/[^A-Za-z0-9_]/g, "").slice(0, 10),
     warmupSeconds: Number.parseInt(values.warmup, 10),
     samples: Number.parseInt(values.samples, 10),
@@ -84,6 +88,9 @@ const swarm = new BotSwarm({ host: "localhost", port: SERVER_PORT, version: MINE
 const swarmStart = Date.now();
 await swarm.connect();
 const joined = await swarm.waitUntilJoined(Math.max(60000, options.bots * 1000));
+if (options.groups > 1) {
+    await spreadIntoGroups(server, swarm, options);
+}
 await delay(options.warmupSeconds * 1000);
 
 const recordingFile = join(resultsDir, "server.jfr");
@@ -120,6 +127,8 @@ const result = {
     template: options.template,
     seed: options.seed,
     mode: options.mode,
+    groups: options.groups,
+    groupDistance: options.groupDistance,
     viewDistance: options.viewDistance,
     finishedAt: new Date().toISOString(),
     valid: problems.length === 0,
@@ -136,6 +145,32 @@ const result = {
 writeFileSync(join(resultsDir, "result.json"), `${JSON.stringify(result, null, 2)}\n`);
 console.log(JSON.stringify({ resultsDir, valid: result.valid, problems, linen: result.linen, joined, tps, serverThreadCores, tick: result.tick.mean, heapUsedAfterFullGcMb: heapUsedMb, advancements: result.advancements, errors: swarm.errors.length }, null, 2));
 process.exit(0);
+
+async function spreadIntoGroups(server, swarm, options) {
+    for (let index = 0; index < options.bots; index++) {
+        const [x, z] = groupHome(index % options.groups, options);
+        await spreadOnLand(server, x, z, `${options.prefix}${index}`);
+    }
+    await delay(5000);
+    swarm.rehome();
+}
+
+async function spreadOnLand(server, x, z, name) {
+    for (const range of [8, 64, 256, 1024]) {
+        const outcome = server.waitFor(/Spread \d+ player|Could not spread/, 120000);
+        server.command(`spreadplayers ${x} ${z} 0 ${range} false ${name}`);
+        const [line] = await outcome;
+        if (line.startsWith("Spread")) {
+            return;
+        }
+    }
+    throw new Error(`could not place ${name} near ${x} ${z}`);
+}
+
+function groupHome(group, options) {
+    const angle = (2 * Math.PI * group) / options.groups;
+    return [Math.round(Math.cos(angle) * options.groupDistance), Math.round(Math.sin(angle) * options.groupDistance)];
+}
 
 function onBattery(state) {
     return state.power?.includes("Battery Power") ?? false;
