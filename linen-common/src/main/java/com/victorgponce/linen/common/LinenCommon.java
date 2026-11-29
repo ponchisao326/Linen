@@ -13,6 +13,7 @@ import net.fabricmc.api.ModInitializer;
 import net.fabricmc.fabric.api.command.v2.CommandRegistrationCallback;
 import net.fabricmc.fabric.api.event.lifecycle.v1.ServerLifecycleEvents;
 import net.minecraft.server.MinecraftServer;
+import org.spongepowered.asm.mixin.MixinEnvironment;
 
 import java.util.concurrent.CompletableFuture;
 
@@ -27,6 +28,15 @@ public final class LinenCommon implements ModInitializer {
         ServerLifecycleEvents.SERVER_STARTING.register(LinenCommon::prepareFiles);
         ServerLifecycleEvents.SERVER_STARTED.register(StartupAdvisorHook::report);
         ServerLifecycleEvents.SERVER_STOPPED.register(server -> LinenExecutors.shutdownAll());
+        if (Linen.DEBUG) {
+            ServerLifecycleEvents.SERVER_STARTED.register(server -> auditMixins());
+        }
+    }
+
+    private static void auditMixins() {
+        Linen.LOGGER.info("Linen debug auditing every mixin target");
+        MixinEnvironment.getCurrentEnvironment().audit();
+        Linen.LOGGER.info("Linen debug mixin audit finished");
     }
 
     private static void prepareFiles(MinecraftServer server) {
