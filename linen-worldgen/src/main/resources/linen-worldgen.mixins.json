@@ -1,0 +1,15 @@
+{
+  "required": true,
+  "package": "com.victorgponce.linen.worldgen.mixin",
+  "compatibilityLevel": "JAVA_21",
+  "plugin": "com.victorgponce.linen.common.feature.FeatureMixinPlugin",
+  "mixins": [
+    "end_island_noise_cache.EndIslandDensityFunctionMixin"
+  ],
+  "injectors": {
+    "defaultRequire": 1
+  },
+  "overwrites": {
+    "requireAnnotations": true
+  }
+}

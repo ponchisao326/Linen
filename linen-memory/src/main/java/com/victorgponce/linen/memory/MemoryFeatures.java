@@ -8,9 +8,11 @@ import java.util.List;
 public final class MemoryFeatures implements FeatureCatalog {
 
     public static final Feature RELEASE_CRASH_RESERVE = Feature.parity("memory.release-crash-reserve", "Paper patch 0940 Disable memory reserve allocating");
+    public static final Feature MAP_HOLDER_CLEANUP = Feature.parity("memory.map-holder-cleanup", "Spigot patch 0060 Plug WorldMap Memory Leak");
+    public static final Feature BELL_ENTITY_RELEASE = Feature.parity("memory.bell-entity-release", "Paper patch 0422 Fix bell block entity memory leak");
 
     @Override
     public List<Feature> features() {
-        return List.of(RELEASE_CRASH_RESERVE);
+        return List.of(RELEASE_CRASH_RESERVE, MAP_HOLDER_CLEANUP, BELL_ENTITY_RELEASE);
     }
 }

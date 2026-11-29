@@ -1,0 +1,24 @@
+{
+  "schemaVersion": 1,
+  "id": "linen-misc",
+  "version": "${version}",
+  "name": "Linen Misc",
+  "description": "Advancement, recipe and registry optimizations",
+  "license": "GPL-3.0-only",
+  "environment": "server",
+  "entrypoints": {
+    "linen:features": [
+      "com.victorgponce.linen.misc.MiscFeatures"
+    ]
+  },
+  "mixins": [
+    "linen-misc.mixins.json"
+  ],
+  "depends": {
+    "fabricloader": ">=0.16.0",
+    "minecraft": "1.21.1",
+    "java": ">=21",
+    "fabric-api": "*",
+    "linen-common": "*"
+  }
+}

@@ -1,0 +1,17 @@
+{
+  "required": true,
+  "package": "com.victorgponce.linen.network.mixin",
+  "compatibilityLevel": "JAVA_21",
+  "plugin": "com.victorgponce.linen.common.feature.FeatureMixinPlugin",
+  "mixins": [
+    "clear_pending_actions.ConnectionMixin",
+    "non_blocking_disconnect.ServerCommonPacketListenerImplMixin",
+    "skip_closed_channel_decode.Varint21FrameDecoderMixin"
+  ],
+  "injectors": {
+    "defaultRequire": 1
+  },
+  "overwrites": {
+    "requireAnnotations": true
+  }
+}

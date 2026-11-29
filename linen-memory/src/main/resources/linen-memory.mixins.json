@@ -1,0 +1,18 @@
+{
+  "required": true,
+  "package": "com.victorgponce.linen.memory.mixin",
+  "compatibilityLevel": "JAVA_21",
+  "plugin": "com.victorgponce.linen.common.feature.FeatureMixinPlugin",
+  "mixins": [
+    "bell_entity_release.BellBlockEntityAccessor",
+    "bell_entity_release.BellBlockEntityMixin",
+    "map_holder_cleanup.DimensionDataStorageAccessor",
+    "map_holder_cleanup.MapItemSavedDataAccessor"
+  ],
+  "injectors": {
+    "defaultRequire": 1
+  },
+  "overwrites": {
+    "requireAnnotations": true
+  }
+}

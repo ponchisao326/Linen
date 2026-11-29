@@ -14,6 +14,11 @@
     "linen-common": "*",
     "linen-memory": "*",
     "linen-io": "*",
-    "linen-moonrise-compat": "*"
+    "linen-moonrise-compat": "*",
+    "linen-ticks": "*",
+    "linen-entities": "*",
+    "linen-network": "*",
+    "linen-misc": "*",
+    "linen-worldgen": "*"
   }
 }

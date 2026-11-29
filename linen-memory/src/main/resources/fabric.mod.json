@@ -20,5 +20,8 @@
     "java": ">=21",
     "fabric-api": "*",
     "linen-common": "*"
-  }
+  },
+  "mixins": [
+    "linen-memory.mixins.json"
+  ]
 }

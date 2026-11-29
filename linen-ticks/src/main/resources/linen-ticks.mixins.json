@@ -1,0 +1,17 @@
+{
+  "required": true,
+  "package": "com.victorgponce.linen.ticks.mixin",
+  "compatibilityLevel": "JAVA_21",
+  "plugin": "com.victorgponce.linen.common.feature.FeatureMixinPlugin",
+  "mixins": [
+    "batched_block_entity_removal.LevelMixin",
+    "profile_lookup_executor.GameProfileCacheMixin",
+    "profile_lookup_executor.SkullBlockEntityMixin"
+  ],
+  "injectors": {
+    "defaultRequire": 1
+  },
+  "overwrites": {
+    "requireAnnotations": true
+  }
+}

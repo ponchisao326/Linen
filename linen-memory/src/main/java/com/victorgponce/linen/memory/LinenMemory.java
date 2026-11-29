@@ -9,6 +9,6 @@ public final class LinenMemory implements ModInitializer {
 
     @Override
     public void onInitialize() {
-        RuntimeFeatures.installApplied(List.of(new CrashReserveRelease()));
+        RuntimeFeatures.installApplied(List.of(new CrashReserveRelease(), new MapHolderCleanup()));
     }
 }

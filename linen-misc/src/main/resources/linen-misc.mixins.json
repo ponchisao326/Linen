@@ -1,0 +1,15 @@
+{
+  "required": true,
+  "package": "com.victorgponce.linen.misc.mixin",
+  "compatibilityLevel": "JAVA_21",
+  "plugin": "com.victorgponce.linen.common.feature.FeatureMixinPlugin",
+  "mixins": [
+    "lazy_criterion_context.SimpleCriterionTriggerMixin"
+  ],
+  "injectors": {
+    "defaultRequire": 1
+  },
+  "overwrites": {
+    "requireAnnotations": true
+  }
+}
