@@ -1,0 +1,27 @@
+{
+  "schemaVersion": 1,
+  "id": "linen-datafix",
+  "version": "${version}",
+  "name": "Linen Datafix",
+  "description": "Linen DataConverter integration that can replace DFU for chunk, entity, POI, player and structure data",
+  "license": "GPL-3.0-only",
+  "environment": "server",
+  "entrypoints": {
+    "main": [
+      "com.victorgponce.linen.datafix.LinenDatafix"
+    ],
+    "linen:features": [
+      "com.victorgponce.linen.datafix.DatafixFeatures"
+    ]
+  },
+  "mixins": [
+    "linen-datafix.mixins.json"
+  ],
+  "depends": {
+    "fabricloader": ">=0.16.0",
+    "minecraft": "1.21.1",
+    "java": ">=21",
+    "fabric-api": "*",
+    "linen-common": "*"
+  }
+}

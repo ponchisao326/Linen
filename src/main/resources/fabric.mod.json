@@ -19,6 +19,7 @@
     "linen-entities": "*",
     "linen-network": "*",
     "linen-misc": "*",
-    "linen-worldgen": "*"
+    "linen-worldgen": "*",
+    "linen-datafix": "*"
   }
 }
