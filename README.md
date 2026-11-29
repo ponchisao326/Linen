@@ -38,14 +38,14 @@ These numbers come from Linen's own bench (`tools/bench`), on one machine:
 - Bots split into 10 groups about 630 blocks apart, roaming around their group's home.
 - View distance 8.
 - Every run starts from a copy of the same pregenerated, seeded world.
-- 2 rounds per variant, with the variant order reversed on the second round.
+- 2 rounds per variant, with the variant order reversed on the second round. The two Moonrise rows average 5 runs.
 
 | Setup | TPS | Server thread CPU (cores) | MSPT avg |
 |---|---|---|---|
 | Vanilla Fabric | 12.9 | 0.96 | 39.4 |
 | Linen | 18.0 | 0.96 | 45.7 |
-| Moonrise | 20.0 | 0.68 | 34.3 |
-| Moonrise + Linen | 20.0 | 0.71 | 36.7 |
+| Moonrise | 20.0 | 0.69 | 35.5 |
+| Moonrise + Linen | 20.0 | 0.70 | 35.3 |
 | Moonrise + Lithium + FerriteCore + Linen | 20.0 | 0.70 | 34.5 |
 
 How to read this:
