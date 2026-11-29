@@ -7,6 +7,9 @@
   "license": "GPL-3.0-only",
   "environment": "server",
   "entrypoints": {
+    "main": [
+      "com.victorgponce.linen.io.LinenIo"
+    ],
     "linen:features": [
       "com.victorgponce.linen.io.IoFeatures"
     ]

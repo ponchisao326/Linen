@@ -4,7 +4,10 @@
   "compatibilityLevel": "JAVA_21",
   "plugin": "com.victorgponce.linen.common.feature.FeatureMixinPlugin",
   "mixins": [
-    "end_island_noise_cache.EndIslandDensityFunctionMixin"
+    "border_structure_search.ChunkGeneratorMixin",
+    "end_island_noise_cache.EndIslandDensityFunctionMixin",
+    "far_write_warn_once.WorldGenRegionMixin",
+    "structure_block_entity_deadlock.StructureTemplateMixin"
   ],
   "injectors": {
     "defaultRequire": 1

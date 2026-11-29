@@ -4,6 +4,7 @@
   "compatibilityLevel": "JAVA_21",
   "plugin": "com.victorgponce.linen.common.feature.FeatureMixinPlugin",
   "mixins": [
+    "async_usercache_save.GameProfileCacheMixin",
     "compact_advancements.PlayerAdvancementsMixin"
   ],
   "injectors": {

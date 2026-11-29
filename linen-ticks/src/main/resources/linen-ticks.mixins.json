@@ -5,8 +5,10 @@
   "plugin": "com.victorgponce.linen.common.feature.FeatureMixinPlugin",
   "mixins": [
     "batched_block_entity_removal.LevelMixin",
+    "farmland_water_lookup.FarmBlockMixin",
     "profile_lookup_executor.GameProfileCacheMixin",
-    "profile_lookup_executor.SkullBlockEntityMixin"
+    "profile_lookup_executor.SkullBlockEntityMixin",
+    "redstone_torch_ring_list.RedstoneTorchBlockMixin"
   ],
   "injectors": {
     "defaultRequire": 1

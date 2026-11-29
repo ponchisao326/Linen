@@ -7,7 +7,10 @@
     "authenticator_pool.ServerLoginPacketListenerImplMixin",
     "clear_pending_actions.ConnectionMixin",
     "fast_varints.VarIntMixin",
+    "map_decoration_dirty_check.MapItemSavedDataMixin",
     "non_blocking_disconnect.ServerCommonPacketListenerImplMixin",
+    "queued_connection_add.ServerConnectionListenerChannelMixin",
+    "queued_connection_add.ServerConnectionListenerMixin",
     "skip_closed_channel_decode.Varint21FrameDecoderMixin"
   ],
   "injectors": {

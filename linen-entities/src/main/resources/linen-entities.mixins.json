@@ -4,8 +4,12 @@
   "compatibilityLevel": "JAVA_21",
   "plugin": "com.victorgponce.linen.common.feature.FeatureMixinPlugin",
   "mixins": [
+    "indexed_player_lookup.ServerLevelEntityCallbacksMixin",
+    "indexed_player_lookup.ServerLevelMixin",
     "passenger_shortcuts.EntityMixin",
-    "villager_bed_distance.SleepInBedMixin"
+    "streamless_gate_behavior.GateBehaviorMixin",
+    "villager_bed_distance.SleepInBedMixin",
+    "wanted_item_sensor.NearestItemSensorMixin"
   ],
   "injectors": {
     "defaultRequire": 1
