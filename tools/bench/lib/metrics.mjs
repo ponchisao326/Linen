@@ -1,6 +1,6 @@
 import { execFileSync } from "node:child_process";
 import { existsSync, readdirSync, readFileSync, statSync } from "node:fs";
-import { loadavg } from "node:os";
+import { availableParallelism, loadavg } from "node:os";
 import { join } from "node:path";
 
 const AVERAGE_PATTERN = /Average time per tick: ([\d.,]+)ms/;
@@ -95,4 +95,19 @@ function pmset(topic) {
     } catch {
         return null;
     }
+}
+
+export function startRecording(jcmd, pid, file, seconds) {
+    execFileSync(jcmd, [String(pid), "JFR.start", "name=linen-bench", `duration=${seconds}s`, "settings=default", `filename=${file}`], { encoding: "utf8" });
+}
+
+export function threadCoresUsed(jfr, file, threadName) {
+    if (!existsSync(file)) {
+        return null;
+    }
+    const output = execFileSync(jfr, ["print", "--json", "--events", "jdk.ThreadCPULoad", file], { encoding: "utf8", maxBuffer: 256 * 1024 * 1024 });
+    const loads = JSON.parse(output).recording.events
+        .filter(event => event.values.eventThread?.javaName === threadName)
+        .map(event => event.values.user + event.values.system);
+    return loads.length ? round((loads.reduce((sum, load) => sum + load, 0) / loads.length) * availableParallelism()) : null;
 }

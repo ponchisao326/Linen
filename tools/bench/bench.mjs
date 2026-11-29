@@ -5,7 +5,7 @@ import { fileURLToPath } from "node:url";
 import { parseArgs } from "node:util";
 import { BotSwarm, delay } from "./lib/bot-swarm.mjs";
 import { DevServer } from "./lib/dev-server.mjs";
-import { advancementFileStats, heapUsedAfterFullGcMb, hostState, sampleGameTime, sampleTickQuery, samplingProblems, summarize, ticksPerSecond } from "./lib/metrics.mjs";
+import { advancementFileStats, heapUsedAfterFullGcMb, hostState, sampleGameTime, sampleTickQuery, samplingProblems, startRecording, summarize, threadCoresUsed, ticksPerSecond } from "./lib/metrics.mjs";
 import { offlineUuid } from "./lib/offline-uuid.mjs";
 import { applyProfile, copyTemplateWorld, regionBytes, requireEula, setServerProperties } from "./lib/run-files.mjs";
 
@@ -86,6 +86,9 @@ await swarm.connect();
 const joined = await swarm.waitUntilJoined(Math.max(60000, options.bots * 1000));
 await delay(options.warmupSeconds * 1000);
 
+const recordingFile = join(resultsDir, "server.jfr");
+const recordingSeconds = Math.min(60, options.samples * options.intervalSeconds);
+startRecording(jcmd, server.findJvmPid(jcmd), recordingFile, recordingSeconds);
 const firstGameTime = await sampleGameTime(server);
 const tickSamples = [];
 const sampleTimes = [];
@@ -105,6 +108,7 @@ if (remaining > 0) {
 await swarm.disconnect();
 const exitCode = await server.stop(120000);
 const hostAfter = hostState();
+const serverThreadCores = threadCoresUsed(join(dirname(jcmd), "jfr"), recordingFile, "Server thread");
 
 const problems = [...samplingProblems(tickSamples, sampleTimes, options.bots, options.intervalSeconds * 1000), ...[hostBefore, hostAfter].filter(onBattery).map(state => `ran on battery power at ${state.at}`)];
 const uuids = new Set(Array.from({ length: options.bots }, (_, index) => offlineUuid(`${options.prefix}${index}`)));
@@ -122,7 +126,7 @@ const result = {
     problems,
     linen: { applied: Number(applied), total: Number(total) },
     bots: { requested: options.bots, joined, errors: swarm.errors },
-    tick: { mean: summarize(tickSamples), tps, samples: tickSamples },
+    tick: { mean: summarize(tickSamples), tps, serverThreadCores, samples: tickSamples },
     heapUsedAfterFullGcMb: heapUsedMb,
     advancements: advancementFileStats(join(RUN_DIR, options.world), uuids),
     regionGrowthBytes: options.template ? regionBytes(join(RUN_DIR, options.world)) - regionBytes(join(RUN_DIR, options.template)) : null,
@@ -130,7 +134,7 @@ const result = {
     serverExitCode: exitCode
 };
 writeFileSync(join(resultsDir, "result.json"), `${JSON.stringify(result, null, 2)}\n`);
-console.log(JSON.stringify({ resultsDir, valid: result.valid, problems, linen: result.linen, joined, tps, tick: result.tick.mean, heapUsedAfterFullGcMb: heapUsedMb, advancements: result.advancements, errors: swarm.errors.length }, null, 2));
+console.log(JSON.stringify({ resultsDir, valid: result.valid, problems, linen: result.linen, joined, tps, serverThreadCores, tick: result.tick.mean, heapUsedAfterFullGcMb: heapUsedMb, advancements: result.advancements, errors: swarm.errors.length }, null, 2));
 process.exit(0);
 
 function onBattery(state) {
