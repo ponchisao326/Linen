@@ -1,5 +1,6 @@
 import { execFileSync } from "node:child_process";
 import { existsSync, readdirSync, readFileSync, statSync } from "node:fs";
+import { loadavg } from "node:os";
 import { join } from "node:path";
 
 const AVERAGE_PATTERN = /Average time per tick: ([\d.,]+)ms/;
@@ -66,4 +67,19 @@ function toNumber(text) {
 
 function round(value) {
     return Math.round(value * 100) / 100;
+}
+
+export function hostState() {
+    return { at: new Date().toISOString(), loadAverage: loadavg().map(round), power: pmset("batt"), thermal: pmset("therm") };
+}
+
+function pmset(topic) {
+    if (process.platform !== "darwin") {
+        return null;
+    }
+    try {
+        return execFileSync("pmset", ["-g", topic], { encoding: "utf8" }).trim().split("\n").filter(line => line.trim()).join(" | ");
+    } catch {
+        return null;
+    }
 }

@@ -5,7 +5,7 @@ import { fileURLToPath } from "node:url";
 import { parseArgs } from "node:util";
 import { BotSwarm, delay } from "./lib/bot-swarm.mjs";
 import { DevServer } from "./lib/dev-server.mjs";
-import { advancementFileStats, heapUsedAfterFullGcMb, sampleTickQuery, samplingProblems, summarize } from "./lib/metrics.mjs";
+import { advancementFileStats, heapUsedAfterFullGcMb, hostState, sampleTickQuery, samplingProblems, summarize } from "./lib/metrics.mjs";
 import { offlineUuid } from "./lib/offline-uuid.mjs";
 import { applyProfile, copyTemplateWorld, regionBytes, requireEula, setServerProperties } from "./lib/run-files.mjs";
 
@@ -69,6 +69,7 @@ if (options.template) {
 setServerProperties(RUN_DIR, { "level-name": options.world, "level-seed": options.seed, "view-distance": String(options.viewDistance), "online-mode": "false", "max-players": String(Math.max(20, options.bots + 5)), "server-port": String(SERVER_PORT) });
 applyProfile(RUN_DIR, options.profileFile);
 
+const hostBefore = hostState();
 const jcmd = locateJcmd();
 const server = new DevServer(REPO_ROOT, join(resultsDir, "server.log"), options.runtime);
 process.on("exit", () => server.killIfRunning(jcmd));
@@ -100,8 +101,9 @@ if (remaining > 0) {
 }
 await swarm.disconnect();
 const exitCode = await server.stop(120000);
+const hostAfter = hostState();
 
-const problems = samplingProblems(tickSamples, sampleTimes, options.bots, options.intervalSeconds * 1000);
+const problems = [...samplingProblems(tickSamples, sampleTimes, options.bots, options.intervalSeconds * 1000), ...[hostBefore, hostAfter].filter(onBattery).map(state => `ran on battery power at ${state.at}`)];
 const uuids = new Set(Array.from({ length: options.bots }, (_, index) => offlineUuid(`${options.prefix}${index}`)));
 const result = {
     label: options.label,
@@ -121,11 +123,16 @@ const result = {
     heapUsedAfterFullGcMb: heapUsedMb,
     advancements: advancementFileStats(join(RUN_DIR, options.world), uuids),
     regionGrowthBytes: options.template ? regionBytes(join(RUN_DIR, options.world)) - regionBytes(join(RUN_DIR, options.template)) : null,
+    host: { before: hostBefore, after: hostAfter },
     serverExitCode: exitCode
 };
 writeFileSync(join(resultsDir, "result.json"), `${JSON.stringify(result, null, 2)}\n`);
 console.log(JSON.stringify({ resultsDir, valid: result.valid, problems, linen: result.linen, joined, tick: result.tick.mean, heapUsedAfterFullGcMb: heapUsedMb, advancements: result.advancements, errors: swarm.errors.length }, null, 2));
 process.exit(0);
+
+function onBattery(state) {
+    return state.power?.includes("Battery Power") ?? false;
+}
 
 function worldName(value) {
     return value.replace(/[^A-Za-z0-9_-]/g, "");

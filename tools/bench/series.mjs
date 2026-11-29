@@ -24,7 +24,7 @@ if (variants.length === 0 || !(rounds > 0)) {
 
 const results = new Map(variants.map(variant => [variant.label, []]));
 for (let round = 1; round <= rounds; round++) {
-    for (const variant of variants) {
+    for (const variant of round % 2 === 0 ? [...variants].reverse() : variants) {
         const result = runBench(variant, `${variant.label}-r${round}`);
         if (result) {
             results.get(variant.label).push(result);
