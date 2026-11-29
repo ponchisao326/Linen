@@ -4,11 +4,28 @@ plugins {
 
 def linenModules = subprojects.collect { it.name }
 
+def devRuntime = providers.gradleProperty("linenDevRuntime").getOrElse("moonrise")
+
 allprojects {
     apply plugin: "net.fabricmc.fabric-loom-remap"
 
     group = project.maven_group
     version = project.mod_version
+
+    repositories {
+        mavenLocal {
+            content {
+                includeGroup "ca.spottedleaf.moonrise"
+            }
+        }
+        maven {
+            name = "Modrinth"
+            url = "https://api.modrinth.com/maven"
+            content {
+                includeGroup "maven.modrinth"
+            }
+        }
+    }
 
     base {
         archivesName = project.name
@@ -70,6 +87,14 @@ subprojects {
 dependencies {
     linenModules.each {
         implementation project(path: ":${it}", configuration: "namedElements")
+    }
+
+    if (devRuntime in ["moonrise", "stack"]) {
+        modLocalRuntime "ca.spottedleaf.moonrise:moonrise-fabric:${project.moonrise_version}"
+    }
+    if (devRuntime == "stack") {
+        modLocalRuntime "maven.modrinth:ferrite-core:${project.ferritecore_version}"
+        modLocalRuntime "maven.modrinth:lithium:${project.lithium_version}"
     }
 }
 
