@@ -18,7 +18,7 @@ const { values, positionals } = parseArgs({
 const variants = (values.run ?? []).map(parseVariant);
 const rounds = Number.parseInt(values.rounds, 10);
 if (variants.length === 0 || !(rounds > 0)) {
-    console.log("usage: node series.mjs --rounds 2 --run <label>:<runtime>:<profile> [--run ...] -- <bench options>");
+    console.log("usage: node series.mjs --rounds 2 --run <label>:<runtime>:<profile>[:<template world>] [--run ...] -- <bench options>");
     process.exit(1);
 }
 
@@ -42,15 +42,15 @@ writeFileSync(summaryFile, `bench options ${positionals.join(" ")}\n\n${table}\n
 console.log(`${table}\n\nwritten to ${summaryFile}`);
 
 function parseVariant(spec) {
-    const [label, runtime, profile] = spec.split(":");
+    const [label, runtime, profile, template] = spec.split(":");
     if (!label || !runtime || !profile) {
-        throw new Error(`variant ${spec} must look like label:runtime:profile`);
+        throw new Error(`variant ${spec} must look like label:runtime:profile or label:runtime:profile:template`);
     }
-    return { label, runtime, profile };
+    return { label, runtime, profile, template };
 }
 
 function runBench(variant, label) {
-    const args = ["--max-old-space-size=12288", join(BENCH_DIR, "bench.mjs"), "--label", label, "--runtime", variant.runtime, "--profile", variant.profile, ...positionals];
+    const args = ["--max-old-space-size=12288", join(BENCH_DIR, "bench.mjs"), "--label", label, "--runtime", variant.runtime, "--profile", variant.profile, ...(variant.template ? ["--template", variant.template] : []), ...positionals];
     const outcome = spawnSync(process.execPath, args, { cwd: BENCH_DIR, encoding: "utf8", stdio: ["ignore", "pipe", "inherit"], maxBuffer: 64 * 1024 * 1024 });
     const resultsDir = outcome.stdout?.match(/"resultsDir": "([^"]+)"/)?.[1];
     if (outcome.status !== 0 || !resultsDir) {
