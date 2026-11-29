@@ -1,0 +1,108 @@
+import { execFileSync } from "node:child_process";
+import { mkdirSync, writeFileSync } from "node:fs";
+import { dirname, join, resolve } from "node:path";
+import { fileURLToPath } from "node:url";
+import { parseArgs } from "node:util";
+import { BotSwarm, delay } from "./lib/bot-swarm.mjs";
+import { DevServer } from "./lib/dev-server.mjs";
+import { advancementFileStats, heapUsedAfterFullGcMb, sampleTickQuery, summarize } from "./lib/metrics.mjs";
+import { offlineUuid } from "./lib/offline-uuid.mjs";
+import { applyProfile, requireEula, setServerProperties } from "./lib/run-files.mjs";
+
+const BENCH_DIR = dirname(fileURLToPath(import.meta.url));
+const REPO_ROOT = resolve(BENCH_DIR, "..", "..");
+const RUN_DIR = join(REPO_ROOT, "run");
+const SERVER_PORT = 25565;
+const MINECRAFT_VERSION = "1.21.1";
+
+const { values } = parseArgs({
+    options: {
+        label: { type: "string" },
+        profile: { type: "string", default: "linen" },
+        bots: { type: "string", default: "15" },
+        prefix: { type: "string" },
+        warmup: { type: "string", default: "40" },
+        samples: { type: "string", default: "5" },
+        interval: { type: "string", default: "10" },
+        duration: { type: "string", default: "150" }
+    }
+});
+
+if (!values.label) {
+    console.log("usage: node bench.mjs --label <name> [--profile vanilla|linen|<file>] [--bots 15] [--prefix A] [--warmup 40] [--samples 5] [--interval 10] [--duration 150]");
+    process.exit(1);
+}
+
+const options = {
+    label: values.label,
+    profileFile: values.profile.endsWith(".yml") ? resolve(values.profile) : join(BENCH_DIR, "profiles", `${values.profile}.yml`),
+    bots: Number.parseInt(values.bots, 10),
+    prefix: (values.prefix ?? values.label).replace(/[^A-Za-z0-9_]/g, "").slice(0, 10),
+    warmupSeconds: Number.parseInt(values.warmup, 10),
+    samples: Number.parseInt(values.samples, 10),
+    intervalSeconds: Number.parseInt(values.interval, 10),
+    durationSeconds: Number.parseInt(values.duration, 10)
+};
+
+const resultsDir = join(BENCH_DIR, "results", `${new Date().toISOString().replace(/[:.]/g, "-")}-${options.label}`);
+mkdirSync(resultsDir, { recursive: true });
+
+requireEula(RUN_DIR);
+setServerProperties(RUN_DIR, { "online-mode": "false", "max-players": String(Math.max(20, options.bots + 5)), "server-port": String(SERVER_PORT) });
+applyProfile(RUN_DIR, options.profileFile);
+
+const jcmd = locateJcmd();
+const server = new DevServer(REPO_ROOT, join(resultsDir, "server.log"));
+server.start();
+await server.waitFor(/Done \(/, 600000);
+
+const linenStatus = server.waitFor(/Linen features (\d+) applied of (\d+)/, 10000);
+server.command("perf status");
+const [, applied, total] = await linenStatus;
+
+const swarm = new BotSwarm({ host: "localhost", port: SERVER_PORT, version: MINECRAFT_VERSION, prefix: options.prefix, count: options.bots });
+const swarmStart = Date.now();
+await swarm.connect();
+const joined = await swarm.waitUntilJoined(60000);
+await delay(options.warmupSeconds * 1000);
+
+const tickSamples = [];
+for (let sample = 0; sample < options.samples; sample++) {
+    tickSamples.push(await sampleTickQuery(server));
+    await delay(options.intervalSeconds * 1000);
+}
+const heapUsedMb = heapUsedAfterFullGcMb(jcmd, server.findJvmPid(jcmd));
+
+const remaining = options.durationSeconds * 1000 - (Date.now() - swarmStart);
+if (remaining > 0) {
+    await delay(remaining);
+}
+await swarm.disconnect();
+const exitCode = await server.stop(120000);
+
+const uuids = new Set(Array.from({ length: options.bots }, (_, index) => offlineUuid(`${options.prefix}${index}`)));
+const result = {
+    label: options.label,
+    profile: options.profileFile,
+    finishedAt: new Date().toISOString(),
+    linen: { applied: Number(applied), total: Number(total) },
+    bots: { requested: options.bots, joined, errors: swarm.errors },
+    tick: { mean: summarize(tickSamples), samples: tickSamples },
+    heapUsedAfterFullGcMb: heapUsedMb,
+    advancements: advancementFileStats(join(RUN_DIR, "world"), uuids),
+    serverExitCode: exitCode
+};
+writeFileSync(join(resultsDir, "result.json"), `${JSON.stringify(result, null, 2)}\n`);
+console.log(JSON.stringify({ resultsDir, linen: result.linen, joined, tick: result.tick.mean, heapUsedAfterFullGcMb: heapUsedMb, advancements: result.advancements, errors: swarm.errors.length }, null, 2));
+process.exit(0);
+
+function locateJcmd() {
+    if (process.env.LINEN_BENCH_JCMD) {
+        return process.env.LINEN_BENCH_JCMD;
+    }
+    if (process.platform === "darwin") {
+        const javaHome = execFileSync("/usr/libexec/java_home", ["-v", "25"], { encoding: "utf8" }).trim();
+        return join(javaHome, "bin", "jcmd");
+    }
+    return "jcmd";
+}
