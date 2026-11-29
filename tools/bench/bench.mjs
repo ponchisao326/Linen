@@ -4,7 +4,7 @@ import { dirname, join, resolve } from "node:path";
 import { fileURLToPath } from "node:url";
 import { parseArgs } from "node:util";
 import { BotSwarm, delay } from "./lib/bot-swarm.mjs";
-import { DevServer } from "./lib/dev-server.mjs";
+import { DevServer, listeningPid } from "./lib/dev-server.mjs";
 import { advancementFileStats, heapUsedAfterFullGcMb, hostState, sampleGameTime, sampleTickQuery, samplingProblems, startRecording, summarize, threadCoresUsed, ticksPerSecond } from "./lib/metrics.mjs";
 import { offlineUuid } from "./lib/offline-uuid.mjs";
 import { applyProfile, copyTemplateWorld, regionBytes, requireEula, setServerProperties } from "./lib/run-files.mjs";
@@ -75,10 +75,15 @@ applyProfile(RUN_DIR, options.profileFile);
 
 const hostBefore = hostState();
 const jcmd = locateJcmd();
-const server = new DevServer(REPO_ROOT, join(resultsDir, "server.log"), options.runtime);
-process.on("exit", () => server.killIfRunning(jcmd));
+const stalePid = listeningPid(SERVER_PORT);
+if (stalePid) {
+    throw new Error(`port ${SERVER_PORT} is already used by pid ${stalePid}, stop that server before benchmarking`);
+}
+const server = new DevServer(REPO_ROOT, join(resultsDir, "server.log"), options.runtime, SERVER_PORT);
+process.on("exit", () => server.killIfRunning());
 server.start();
 await server.waitFor(/Done \(/, 600000);
+const serverPid = server.resolveJvmPid();
 
 const linenStatus = server.waitFor(/Linen features (\d+) applied of (\d+)/, 10000);
 server.command("perf status");
@@ -95,7 +100,7 @@ await delay(options.warmupSeconds * 1000);
 
 const recordingFile = join(resultsDir, "server.jfr");
 const recordingSeconds = Math.min(60, options.samples * options.intervalSeconds);
-startRecording(jcmd, server.findJvmPid(jcmd), recordingFile, recordingSeconds);
+startRecording(jcmd, serverPid, recordingFile, recordingSeconds);
 const firstGameTime = await sampleGameTime(server);
 const tickSamples = [];
 const sampleTimes = [];
@@ -106,14 +111,14 @@ for (let sample = 0; sample < options.samples; sample++) {
 }
 const lastGameTime = await sampleGameTime(server);
 const tps = ticksPerSecond(firstGameTime, lastGameTime);
-const heapUsedMb = heapUsedAfterFullGcMb(jcmd, server.findJvmPid(jcmd));
+const heapUsedMb = heapUsedAfterFullGcMb(jcmd, serverPid);
 
 const remaining = options.durationSeconds * 1000 - (Date.now() - swarmStart);
 if (remaining > 0) {
     await delay(remaining);
 }
 await swarm.disconnect();
-const exitCode = await server.stop(120000);
+const { code: exitCode, stoppedCleanly } = await server.stop(120000, jcmd, join(resultsDir, "stop-threads.txt"));
 const hostAfter = hostState();
 const serverThreadCores = threadCoresUsed(join(dirname(jcmd), "jfr"), recordingFile, "Server thread");
 
@@ -140,7 +145,8 @@ const result = {
     advancements: advancementFileStats(join(RUN_DIR, options.world), uuids),
     regionGrowthBytes: options.template ? regionBytes(join(RUN_DIR, options.world)) - regionBytes(join(RUN_DIR, options.template)) : null,
     host: { before: hostBefore, after: hostAfter },
-    serverExitCode: exitCode
+    serverExitCode: exitCode,
+    stoppedCleanly
 };
 writeFileSync(join(resultsDir, "result.json"), `${JSON.stringify(result, null, 2)}\n`);
 console.log(JSON.stringify({ resultsDir, valid: result.valid, problems, linen: result.linen, joined, tps, serverThreadCores, tick: result.tick.mean, heapUsedAfterFullGcMb: heapUsedMb, advancements: result.advancements, errors: swarm.errors.length }, null, 2));

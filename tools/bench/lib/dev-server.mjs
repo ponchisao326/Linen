@@ -1,14 +1,16 @@
 import { spawn, execFileSync } from "node:child_process";
-import { createWriteStream } from "node:fs";
+import { appendFileSync, createWriteStream } from "node:fs";
 import { createInterface } from "node:readline";
 
-const DEV_LAUNCH_MAIN = /devlaunchinjector|KnotServer/i;
+const STOP_DUMP_DELAY_MS = 30000;
+const JCMD_TIMEOUT_MS = 30000;
 
 export class DevServer {
-    constructor(repoRoot, logFile, runtime) {
+    constructor(repoRoot, logFile, runtime, port) {
         this.repoRoot = repoRoot;
         this.logFile = logFile;
         this.runtime = runtime;
+        this.port = port;
         this.lines = [];
         this.waiters = [];
     }
@@ -50,32 +52,69 @@ export class DevServer {
         this.process.stdin.write(`${text}\n`);
     }
 
-    async stop(timeoutMs) {
-        this.command("stop");
-        const timer = setTimeout(() => this.process.kill("SIGTERM"), timeoutMs);
-        const code = await this.exited;
-        clearTimeout(timer);
-        return code;
+    resolveJvmPid() {
+        this.jvmPid = listeningPid(this.port);
+        if (!this.jvmPid) {
+            throw new Error(`no process listens on port ${this.port} after the server started`);
+        }
+        return this.jvmPid;
     }
 
-    killIfRunning(jcmd) {
-        if (!this.process || this.process.exitCode !== null) {
+    async stop(timeoutMs, jcmd, threadDumpFile) {
+        this.command("stop");
+        const dumpTimer = setTimeout(() => this.dumpThreads(jcmd, threadDumpFile), STOP_DUMP_DELAY_MS);
+        const killTimer = setTimeout(() => this.killIfRunning(), timeoutMs);
+        const code = await this.exited;
+        clearTimeout(dumpTimer);
+        clearTimeout(killTimer);
+        const hung = isAlive(this.jvmPid);
+        if (hung) {
+            this.dumpThreads(jcmd, threadDumpFile);
+            process.kill(this.jvmPid, "SIGKILL");
+        }
+        return { code, stoppedCleanly: !hung && code === 0 };
+    }
+
+    dumpThreads(jcmd, file) {
+        if (!isAlive(this.jvmPid)) {
             return;
         }
         try {
-            process.kill(this.findJvmPid(jcmd), "SIGKILL");
-        } catch {
+            appendFileSync(file, execFileSync(jcmd, [String(this.jvmPid), "Thread.print"], { encoding: "utf8", timeout: JCMD_TIMEOUT_MS }));
+        } catch (error) {
+            appendFileSync(file, `thread dump failed ${error.message}\n`);
         }
-        this.process.kill("SIGKILL");
     }
 
-    findJvmPid(jcmd) {
-        const listing = execFileSync(jcmd, ["-l"], { encoding: "utf8" });
-        const entry = listing.split("\n").find(line => DEV_LAUNCH_MAIN.test(line));
-        if (!entry) {
-            throw new Error("dev server JVM not found in jcmd -l");
+    killIfRunning() {
+        if (isAlive(this.jvmPid)) {
+            process.kill(this.jvmPid, "SIGKILL");
         }
-        return Number.parseInt(entry.trim().split(/\s+/)[0], 10);
+        if (this.process && this.process.exitCode === null) {
+            this.process.kill("SIGKILL");
+        }
+    }
+}
+
+export function listeningPid(port) {
+    try {
+        const output = execFileSync("lsof", ["-nP", `-iTCP:${port}`, "-sTCP:LISTEN", "-t"], { encoding: "utf8", timeout: JCMD_TIMEOUT_MS });
+        const pid = Number.parseInt(output.trim().split("\n")[0], 10);
+        return Number.isNaN(pid) ? null : pid;
+    } catch {
+        return null;
+    }
+}
+
+function isAlive(pid) {
+    if (!pid) {
+        return false;
+    }
+    try {
+        process.kill(pid, 0);
+        return true;
+    } catch {
+        return false;
     }
 }
 

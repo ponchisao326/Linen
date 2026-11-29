@@ -64,7 +64,7 @@ function runBench(variant, label) {
         console.log(`${label} discarded ${result.problems.join(", ")}`);
         return null;
     }
-    console.log(`${label} ${variant.runtime} ${result.linen.applied}/${result.linen.total} joined ${result.bots.joined} cores ${result.tick.serverThreadCores} tps ${result.tick.tps} avg ${mean.averageMs} p95 ${mean.p95Ms} p99 ${mean.p99Ms} heap ${Math.round(result.heapUsedAfterFullGcMb)}`);
+    console.log(`${label} ${variant.runtime} ${result.linen.applied}/${result.linen.total} joined ${result.bots.joined} cores ${result.tick.serverThreadCores} tps ${result.tick.tps} avg ${mean.averageMs} p95 ${mean.p95Ms} p99 ${mean.p99Ms} heap ${Math.round(result.heapUsedAfterFullGcMb)}${result.stoppedCleanly === false ? " stop hung" : ""}`);
     return result;
 }
 

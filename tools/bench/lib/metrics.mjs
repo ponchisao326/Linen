@@ -51,8 +51,8 @@ export function samplingProblems(samples, sampleTimes, expectedOnline, intervalM
 }
 
 export function heapUsedAfterFullGcMb(jcmd, pid) {
-    execFileSync(jcmd, [String(pid), "GC.run"], { encoding: "utf8" });
-    const info = execFileSync(jcmd, [String(pid), "GC.heap_info"], { encoding: "utf8" });
+    execFileSync(jcmd, [String(pid), "GC.run"], { encoding: "utf8", timeout: 60000 });
+    const info = execFileSync(jcmd, [String(pid), "GC.heap_info"], { encoding: "utf8", timeout: 30000 });
     const match = info.match(HEAP_USED_PATTERN);
     return match ? Number.parseInt(match[1], 10) / 1024 : null;
 }
@@ -98,7 +98,7 @@ function pmset(topic) {
 }
 
 export function startRecording(jcmd, pid, file, seconds) {
-    execFileSync(jcmd, [String(pid), "JFR.start", "name=linen-bench", `duration=${seconds}s`, "settings=default", `filename=${file}`], { encoding: "utf8" });
+    execFileSync(jcmd, [String(pid), "JFR.start", "name=linen-bench", `duration=${seconds}s`, "settings=default", `filename=${file}`], { encoding: "utf8", timeout: 30000 });
 }
 
 export function threadCoresUsed(jfr, file, threadName) {
