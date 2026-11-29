@@ -5,9 +5,9 @@ import { fileURLToPath } from "node:url";
 import { parseArgs } from "node:util";
 import { BotSwarm, delay } from "./lib/bot-swarm.mjs";
 import { DevServer } from "./lib/dev-server.mjs";
-import { advancementFileStats, heapUsedAfterFullGcMb, sampleTickQuery, summarize } from "./lib/metrics.mjs";
+import { advancementFileStats, heapUsedAfterFullGcMb, sampleTickQuery, samplingProblems, summarize } from "./lib/metrics.mjs";
 import { offlineUuid } from "./lib/offline-uuid.mjs";
-import { applyProfile, copyTemplateWorld, requireEula, setServerProperties } from "./lib/run-files.mjs";
+import { applyProfile, copyTemplateWorld, regionBytes, requireEula, setServerProperties } from "./lib/run-files.mjs";
 
 const BENCH_DIR = dirname(fileURLToPath(import.meta.url));
 const REPO_ROOT = resolve(BENCH_DIR, "..", "..");
@@ -71,6 +71,7 @@ applyProfile(RUN_DIR, options.profileFile);
 
 const jcmd = locateJcmd();
 const server = new DevServer(REPO_ROOT, join(resultsDir, "server.log"), options.runtime);
+process.on("exit", () => server.killIfRunning(jcmd));
 server.start();
 await server.waitFor(/Done \(/, 600000);
 
@@ -85,7 +86,9 @@ const joined = await swarm.waitUntilJoined(Math.max(60000, options.bots * 1000))
 await delay(options.warmupSeconds * 1000);
 
 const tickSamples = [];
+const sampleTimes = [];
 for (let sample = 0; sample < options.samples; sample++) {
+    sampleTimes.push(Date.now());
     tickSamples.push(await sampleTickQuery(server));
     await delay(options.intervalSeconds * 1000);
 }
@@ -98,6 +101,7 @@ if (remaining > 0) {
 await swarm.disconnect();
 const exitCode = await server.stop(120000);
 
+const problems = samplingProblems(tickSamples, sampleTimes, options.bots, options.intervalSeconds * 1000);
 const uuids = new Set(Array.from({ length: options.bots }, (_, index) => offlineUuid(`${options.prefix}${index}`)));
 const result = {
     label: options.label,
@@ -109,15 +113,18 @@ const result = {
     mode: options.mode,
     viewDistance: options.viewDistance,
     finishedAt: new Date().toISOString(),
+    valid: problems.length === 0,
+    problems,
     linen: { applied: Number(applied), total: Number(total) },
     bots: { requested: options.bots, joined, errors: swarm.errors },
     tick: { mean: summarize(tickSamples), samples: tickSamples },
     heapUsedAfterFullGcMb: heapUsedMb,
     advancements: advancementFileStats(join(RUN_DIR, options.world), uuids),
+    regionGrowthBytes: options.template ? regionBytes(join(RUN_DIR, options.world)) - regionBytes(join(RUN_DIR, options.template)) : null,
     serverExitCode: exitCode
 };
 writeFileSync(join(resultsDir, "result.json"), `${JSON.stringify(result, null, 2)}\n`);
-console.log(JSON.stringify({ resultsDir, linen: result.linen, joined, tick: result.tick.mean, heapUsedAfterFullGcMb: heapUsedMb, advancements: result.advancements, errors: swarm.errors.length }, null, 2));
+console.log(JSON.stringify({ resultsDir, valid: result.valid, problems, linen: result.linen, joined, tick: result.tick.mean, heapUsedAfterFullGcMb: heapUsedMb, advancements: result.advancements, errors: swarm.errors.length }, null, 2));
 process.exit(0);
 
 function worldName(value) {

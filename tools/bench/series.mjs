@@ -59,6 +59,10 @@ function runBench(variant, label) {
     }
     const result = JSON.parse(readFileSync(join(resultsDir, "result.json"), "utf8"));
     const mean = result.tick.mean;
+    if (!result.valid) {
+        console.log(`${label} discarded ${result.problems.join(", ")}`);
+        return null;
+    }
     console.log(`${label} ${variant.runtime} ${result.linen.applied}/${result.linen.total} joined ${result.bots.joined} avg ${mean.averageMs} p95 ${mean.p95Ms} p99 ${mean.p99Ms} heap ${Math.round(result.heapUsedAfterFullGcMb)}`);
     return result;
 }

@@ -1,4 +1,4 @@
-import { copyFileSync, cpSync, existsSync, mkdirSync, readFileSync, rmSync, writeFileSync } from "node:fs";
+import { copyFileSync, cpSync, existsSync, mkdirSync, readdirSync, readFileSync, rmSync, statSync, writeFileSync } from "node:fs";
 import { join, relative, sep } from "node:path";
 
 const COPY_MARKER = ".linen-bench-copy";
@@ -18,6 +18,14 @@ export function copyTemplateWorld(runDir, template, target) {
     }
     cpSync(source, destination, { recursive: true, filter: path => !PLAYER_STATE.has(relative(source, path).split(sep)[0]) });
     writeFileSync(join(destination, COPY_MARKER), template);
+}
+
+export function regionBytes(worldDir) {
+    const directory = join(worldDir, "region");
+    if (!existsSync(directory)) {
+        return 0;
+    }
+    return readdirSync(directory).reduce((sum, name) => sum + statSync(join(directory, name)).size, 0);
 }
 
 export function applyProfile(runDir, profileFile) {

@@ -5,18 +5,35 @@ import { join } from "node:path";
 const AVERAGE_PATTERN = /Average time per tick: ([\d.,]+)ms/;
 const PERCENTILE_PATTERN = /Percentiles: P50: ([\d.,]+)ms P95: ([\d.,]+)ms P99: ([\d.,]+)ms/;
 const HEAP_USED_PATTERN = /used (\d+)K/;
+const ONLINE_PATTERN = /There are (\d+) of a max of \d+ players online/;
 
 export async function sampleTickQuery(server) {
     const average = server.waitFor(AVERAGE_PATTERN, 10000);
     const percentiles = server.waitFor(PERCENTILE_PATTERN, 10000);
+    const online = server.waitFor(ONLINE_PATTERN, 10000);
     server.command("tick query");
-    const [averageMatch, percentileMatch] = await Promise.all([average, percentiles]);
+    server.command("list");
+    const [averageMatch, percentileMatch, onlineMatch] = await Promise.all([average, percentiles, online]);
     return {
         averageMs: toNumber(averageMatch[1]),
         p50Ms: toNumber(percentileMatch[1]),
         p95Ms: toNumber(percentileMatch[2]),
-        p99Ms: toNumber(percentileMatch[3])
+        p99Ms: toNumber(percentileMatch[3]),
+        online: Number.parseInt(onlineMatch[1], 10)
     };
+}
+
+export function samplingProblems(samples, sampleTimes, expectedOnline, intervalMs) {
+    const problems = samples
+        .map((sample, index) => sample.online < expectedOnline ? `sample ${index} saw ${sample.online} of ${expectedOnline} players online` : null)
+        .filter(Boolean);
+    for (let index = 1; index < sampleTimes.length; index++) {
+        const gap = sampleTimes[index] - sampleTimes[index - 1];
+        if (gap > intervalMs * 2 + 10000) {
+            problems.push(`samples ${index - 1} and ${index} are ${Math.round(gap / 1000)} s apart`);
+        }
+    }
+    return problems;
 }
 
 export function heapUsedAfterFullGcMb(jcmd, pid) {

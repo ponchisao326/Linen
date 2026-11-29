@@ -58,6 +58,17 @@ export class DevServer {
         return code;
     }
 
+    killIfRunning(jcmd) {
+        if (!this.process || this.process.exitCode !== null) {
+            return;
+        }
+        try {
+            process.kill(this.findJvmPid(jcmd), "SIGKILL");
+        } catch {
+        }
+        this.process.kill("SIGKILL");
+    }
+
     findJvmPid(jcmd) {
         const listing = execFileSync(jcmd, ["-l"], { encoding: "utf8" });
         const entry = listing.split("\n").find(line => DEV_LAUNCH_MAIN.test(line));
