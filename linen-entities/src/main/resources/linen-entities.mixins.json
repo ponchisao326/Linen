@@ -5,6 +5,10 @@
   "plugin": "com.victorgponce.linen.common.feature.FeatureMixinPlugin",
   "mixins": [
     "direct_line_of_sight.LivingEntityMixin",
+    "explosion_exposure_cache.ExplosionDamageCalculatorMixin",
+    "explosion_exposure_cache.ExplosionMixin",
+    "explosion_exposure_once.ExplosionDamageCalculatorMixin",
+    "explosion_exposure_once.ExplosionMixin",
     "indexed_player_lookup.ServerLevelEntityCallbacksMixin",
     "indexed_player_lookup.ServerLevelMixin",
     "nearest_entity_distance_first.LevelMixin",

@@ -14,10 +14,12 @@ public final class EntitiesFeatures implements FeatureCatalog {
     public static final Feature WANTED_ITEM_SENSOR = Feature.parity("entities.wanted-item-sensor", "Paper patch 1003 Remove streams from hot code");
     public static final Feature DIRECT_LINE_OF_SIGHT = Feature.parity("entities.direct-line-of-sight", "Paper patch 0986 Strip raytracing for EntityLiving hasLineOfSight", "moonrise");
     public static final Feature NEAREST_ENTITY_DISTANCE_FIRST = Feature.parity("entities.nearest-entity-distance-first", "Paper unapplied patch 1036 Optimise nearby player retrieval");
+    public static final Feature EXPLOSION_EXPOSURE_ONCE = Feature.parity("entities.explosion-exposure-once", "Paper patch 0981 Moonrise optimisation patches", "moonrise");
+    public static final Feature EXPLOSION_EXPOSURE_CACHE = Feature.behavior("entities.explosion-exposure-cache", "Paper patch 0043 Optimize explosions", "moonrise");
     public static final Feature STREAMLESS_GATE_BEHAVIOR = Feature.parity("entities.streamless-gate-behavior", "Paper patch 1003 Remove streams from hot code", "lithium");
 
     @Override
     public List<Feature> features() {
-        return List.of(VILLAGER_BED_DISTANCE, PASSENGER_SHORTCUTS, INDEXED_PLAYER_LOOKUP, STREAMLESS_GATE_BEHAVIOR, WANTED_ITEM_SENSOR, DIRECT_LINE_OF_SIGHT, NEAREST_ENTITY_DISTANCE_FIRST);
+        return List.of(VILLAGER_BED_DISTANCE, PASSENGER_SHORTCUTS, INDEXED_PLAYER_LOOKUP, STREAMLESS_GATE_BEHAVIOR, WANTED_ITEM_SENSOR, DIRECT_LINE_OF_SIGHT, NEAREST_ENTITY_DISTANCE_FIRST, EXPLOSION_EXPOSURE_ONCE, EXPLOSION_EXPOSURE_CACHE);
     }
 }
