@@ -7,13 +7,14 @@ import { BotSwarm, delay } from "./lib/bot-swarm.mjs";
 import { DevServer } from "./lib/dev-server.mjs";
 import { advancementFileStats, heapUsedAfterFullGcMb, sampleTickQuery, summarize } from "./lib/metrics.mjs";
 import { offlineUuid } from "./lib/offline-uuid.mjs";
-import { applyProfile, requireEula, setServerProperties } from "./lib/run-files.mjs";
+import { applyProfile, copyTemplateWorld, requireEula, setServerProperties } from "./lib/run-files.mjs";
 
 const BENCH_DIR = dirname(fileURLToPath(import.meta.url));
 const REPO_ROOT = resolve(BENCH_DIR, "..", "..");
 const RUN_DIR = join(REPO_ROOT, "run");
 const SERVER_PORT = 25565;
 const MINECRAFT_VERSION = "1.21.1";
+const ACTIVE_WORLD = "bench-active";
 
 const { values } = parseArgs({
     options: {
@@ -21,6 +22,8 @@ const { values } = parseArgs({
         profile: { type: "string", default: "linen" },
         runtime: { type: "string", default: "none" },
         world: { type: "string", default: "world" },
+        template: { type: "string" },
+        seed: { type: "string" },
         mode: { type: "string", default: "roam" },
         "view-distance": { type: "string", default: "8" },
         "roam-radius": { type: "string", default: "96" },
@@ -34,14 +37,16 @@ const { values } = parseArgs({
 });
 
 if (!values.label) {
-    console.log("usage: node bench.mjs --label <name> [--profile vanilla|linen|<file>] [--runtime none|moonrise|stack] [--world world] [--mode roam|explore] [--view-distance 8] [--roam-radius 96] [--bots 15] [--prefix A] [--warmup 40] [--samples 5] [--interval 10] [--duration 150]");
+    console.log("usage: node bench.mjs --label <name> [--profile vanilla|linen|<file>] [--runtime none|stack|moonrise+lithium+ferritecore] [--world world | --template <world>] [--seed <seed>] [--mode roam|explore] [--view-distance 8] [--roam-radius 96] [--bots 15] [--prefix A] [--warmup 40] [--samples 5] [--interval 10] [--duration 150]");
     process.exit(1);
 }
 
 const options = {
     label: values.label,
     runtime: values.runtime,
-    world: values.world.replace(/[^A-Za-z0-9_-]/g, ""),
+    world: values.template ? ACTIVE_WORLD : worldName(values.world),
+    template: values.template ? worldName(values.template) : null,
+    seed: values.seed ?? "",
     mode: values.mode === "explore" ? "explore" : "roam",
     viewDistance: Number.parseInt(values["view-distance"], 10),
     roamRadius: Number.parseInt(values["roam-radius"], 10),
@@ -58,7 +63,10 @@ const resultsDir = join(BENCH_DIR, "results", `${new Date().toISOString().replac
 mkdirSync(resultsDir, { recursive: true });
 
 requireEula(RUN_DIR);
-setServerProperties(RUN_DIR, { "level-name": options.world, "view-distance": String(options.viewDistance), "online-mode": "false", "max-players": String(Math.max(20, options.bots + 5)), "server-port": String(SERVER_PORT) });
+if (options.template) {
+    copyTemplateWorld(RUN_DIR, options.template, options.world);
+}
+setServerProperties(RUN_DIR, { "level-name": options.world, "level-seed": options.seed, "view-distance": String(options.viewDistance), "online-mode": "false", "max-players": String(Math.max(20, options.bots + 5)), "server-port": String(SERVER_PORT) });
 applyProfile(RUN_DIR, options.profileFile);
 
 const jcmd = locateJcmd();
@@ -96,6 +104,8 @@ const result = {
     profile: options.profileFile,
     runtime: options.runtime,
     world: options.world,
+    template: options.template,
+    seed: options.seed,
     mode: options.mode,
     viewDistance: options.viewDistance,
     finishedAt: new Date().toISOString(),
@@ -109,6 +119,10 @@ const result = {
 writeFileSync(join(resultsDir, "result.json"), `${JSON.stringify(result, null, 2)}\n`);
 console.log(JSON.stringify({ resultsDir, linen: result.linen, joined, tick: result.tick.mean, heapUsedAfterFullGcMb: heapUsedMb, advancements: result.advancements, errors: swarm.errors.length }, null, 2));
 process.exit(0);
+
+function worldName(value) {
+    return value.replace(/[^A-Za-z0-9_-]/g, "");
+}
 
 function locateJcmd() {
     if (process.env.LINEN_BENCH_JCMD) {

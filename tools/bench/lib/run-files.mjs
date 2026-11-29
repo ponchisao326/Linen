@@ -1,5 +1,24 @@
-import { copyFileSync, existsSync, mkdirSync, readFileSync, writeFileSync } from "node:fs";
-import { join } from "node:path";
+import { copyFileSync, cpSync, existsSync, mkdirSync, readFileSync, rmSync, writeFileSync } from "node:fs";
+import { join, relative, sep } from "node:path";
+
+const COPY_MARKER = ".linen-bench-copy";
+const PLAYER_STATE = new Set(["playerdata", "advancements", "stats", "session.lock"]);
+
+export function copyTemplateWorld(runDir, template, target) {
+    const source = join(runDir, template);
+    const destination = join(runDir, target);
+    if (!existsSync(join(source, "level.dat"))) {
+        throw new Error(`template world ${source} has no level.dat`);
+    }
+    if (existsSync(destination)) {
+        if (!existsSync(join(destination, COPY_MARKER))) {
+            throw new Error(`${destination} exists and was not created by the bench`);
+        }
+        rmSync(destination, { recursive: true });
+    }
+    cpSync(source, destination, { recursive: true, filter: path => !PLAYER_STATE.has(relative(source, path).split(sep)[0]) });
+    writeFileSync(join(destination, COPY_MARKER), template);
+}
 
 export function applyProfile(runDir, profileFile) {
     mkdirSync(join(runDir, "config"), { recursive: true });

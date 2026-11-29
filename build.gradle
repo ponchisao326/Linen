@@ -4,7 +4,15 @@ plugins {
 
 def linenModules = subprojects.collect { it.name }
 
+def devRuntimeMods = [
+    moonrise: "ca.spottedleaf.moonrise:moonrise-fabric:${project.moonrise_version}",
+    ferritecore: "maven.modrinth:ferrite-core:${project.ferritecore_version}",
+    lithium: "maven.modrinth:lithium:${project.lithium_version}"
+]
+
 def devRuntime = providers.gradleProperty("linenDevRuntime").getOrElse("moonrise")
+
+def devRuntimeParts = devRuntime == "stack" ? devRuntimeMods.keySet().toList() : devRuntime.split("\\+").findAll { it != "none" }
 
 allprojects {
     apply plugin: "net.fabricmc.fabric-loom-remap"
@@ -89,12 +97,11 @@ dependencies {
         implementation project(path: ":${it}", configuration: "namedElements")
     }
 
-    if (devRuntime in ["moonrise", "stack"]) {
-        modLocalRuntime "ca.spottedleaf.moonrise:moonrise-fabric:${project.moonrise_version}"
-    }
-    if (devRuntime == "stack") {
-        modLocalRuntime "maven.modrinth:ferrite-core:${project.ferritecore_version}"
-        modLocalRuntime "maven.modrinth:lithium:${project.lithium_version}"
+    devRuntimeParts.each { part ->
+        if (!devRuntimeMods.containsKey(part)) {
+            throw new GradleException("unknown linenDevRuntime part ${part}, use none, stack or a + list of ${devRuntimeMods.keySet().join(", ")}")
+        }
+        modLocalRuntime devRuntimeMods[part]
     }
 }
 
