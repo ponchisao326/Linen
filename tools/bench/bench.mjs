@@ -19,6 +19,7 @@ const { values } = parseArgs({
     options: {
         label: { type: "string" },
         profile: { type: "string", default: "linen" },
+        runtime: { type: "string", default: "none" },
         bots: { type: "string", default: "15" },
         prefix: { type: "string" },
         warmup: { type: "string", default: "40" },
@@ -29,12 +30,13 @@ const { values } = parseArgs({
 });
 
 if (!values.label) {
-    console.log("usage: node bench.mjs --label <name> [--profile vanilla|linen|<file>] [--bots 15] [--prefix A] [--warmup 40] [--samples 5] [--interval 10] [--duration 150]");
+    console.log("usage: node bench.mjs --label <name> [--profile vanilla|linen|<file>] [--runtime none|moonrise|stack] [--bots 15] [--prefix A] [--warmup 40] [--samples 5] [--interval 10] [--duration 150]");
     process.exit(1);
 }
 
 const options = {
     label: values.label,
+    runtime: values.runtime,
     profileFile: values.profile.endsWith(".yml") ? resolve(values.profile) : join(BENCH_DIR, "profiles", `${values.profile}.yml`),
     bots: Number.parseInt(values.bots, 10),
     prefix: (values.prefix ?? values.label).replace(/[^A-Za-z0-9_]/g, "").slice(0, 10),
@@ -52,7 +54,7 @@ setServerProperties(RUN_DIR, { "online-mode": "false", "max-players": String(Mat
 applyProfile(RUN_DIR, options.profileFile);
 
 const jcmd = locateJcmd();
-const server = new DevServer(REPO_ROOT, join(resultsDir, "server.log"));
+const server = new DevServer(REPO_ROOT, join(resultsDir, "server.log"), options.runtime);
 server.start();
 await server.waitFor(/Done \(/, 600000);
 
@@ -84,6 +86,7 @@ const uuids = new Set(Array.from({ length: options.bots }, (_, index) => offline
 const result = {
     label: options.label,
     profile: options.profileFile,
+    runtime: options.runtime,
     finishedAt: new Date().toISOString(),
     linen: { applied: Number(applied), total: Number(total) },
     bots: { requested: options.bots, joined, errors: swarm.errors },

@@ -13,6 +13,7 @@
     "fabric-api": "*",
     "linen-common": "*",
     "linen-memory": "*",
-    "linen-io": "*"
+    "linen-io": "*",
+    "linen-moonrise-compat": "*"
   }
 }

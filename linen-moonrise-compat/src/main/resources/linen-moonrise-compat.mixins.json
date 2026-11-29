@@ -1,0 +1,17 @@
+{
+  "required": true,
+  "package": "com.victorgponce.linen.moonrise.mixin",
+  "compatibilityLevel": "JAVA_21",
+  "plugin": "com.victorgponce.linen.common.feature.FeatureMixinPlugin",
+  "mixins": [
+    "attachment_initial_sync.PlayerChunkLoaderDataMixin",
+    "chunk_level_events.NewChunkHolderMixin",
+    "vanilla_unload_delay.ChunkLoadingBasicMixin"
+  ],
+  "injectors": {
+    "defaultRequire": 1
+  },
+  "overwrites": {
+    "requireAnnotations": true
+  }
+}

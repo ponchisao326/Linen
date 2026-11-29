@@ -1,0 +1,3 @@
+dependencies {
+    modCompileOnly "ca.spottedleaf.moonrise:moonrise-fabric:${project.moonrise_version}"
+}

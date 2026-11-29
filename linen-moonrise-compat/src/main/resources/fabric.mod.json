@@ -1,0 +1,30 @@
+{
+  "schemaVersion": 1,
+  "id": "linen-moonrise-compat",
+  "version": "${version}",
+  "name": "Linen Moonrise Compat",
+  "description": "Restores fabric-api events and vanilla defaults when the Moonrise chunk system is installed",
+  "license": "GPL-3.0-only",
+  "environment": "server",
+  "entrypoints": {
+    "main": [
+      "com.victorgponce.linen.moonrise.LinenMoonriseCompat"
+    ],
+    "linen:features": [
+      "com.victorgponce.linen.moonrise.MoonriseCompatFeatures"
+    ]
+  },
+  "mixins": [
+    "linen-moonrise-compat.mixins.json"
+  ],
+  "depends": {
+    "fabricloader": ">=0.16.0",
+    "minecraft": "1.21.1",
+    "java": ">=21",
+    "fabric-api": "*",
+    "linen-common": "*"
+  },
+  "suggests": {
+    "moonrise": "*"
+  }
+}

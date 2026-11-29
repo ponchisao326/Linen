@@ -5,15 +5,16 @@ import { createInterface } from "node:readline";
 const DEV_LAUNCH_MAIN = /devlaunchinjector|KnotServer/i;
 
 export class DevServer {
-    constructor(repoRoot, logFile) {
+    constructor(repoRoot, logFile, runtime) {
         this.repoRoot = repoRoot;
         this.logFile = logFile;
+        this.runtime = runtime;
         this.lines = [];
         this.waiters = [];
     }
 
     start() {
-        this.process = spawn("./gradlew", ["--no-daemon", "-q", "runServer"], { cwd: this.repoRoot, stdio: ["pipe", "pipe", "pipe"] });
+        this.process = spawn("./gradlew", ["--no-daemon", "-q", "runServer", `-PlinenDevRuntime=${this.runtime}`], { cwd: this.repoRoot, stdio: ["pipe", "pipe", "pipe"] });
         const log = createWriteStream(this.logFile);
         for (const stream of [this.process.stdout, this.process.stderr]) {
             stream.pipe(log, { end: false });
