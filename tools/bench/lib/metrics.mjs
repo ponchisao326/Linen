@@ -7,6 +7,7 @@ const AVERAGE_PATTERN = /Average time per tick: ([\d.,]+)ms/;
 const PERCENTILE_PATTERN = /Percentiles: P50: ([\d.,]+)ms P95: ([\d.,]+)ms P99: ([\d.,]+)ms/;
 const HEAP_USED_PATTERN = /used (\d+)K/;
 const ONLINE_PATTERN = /There are (\d+) of a max of \d+ players online/;
+const GAME_TIME_PATTERN = /The time is (\d+)/;
 
 export async function sampleTickQuery(server) {
     const average = server.waitFor(AVERAGE_PATTERN, 10000);
@@ -22,6 +23,18 @@ export async function sampleTickQuery(server) {
         p99Ms: toNumber(percentileMatch[3]),
         online: Number.parseInt(onlineMatch[1], 10)
     };
+}
+
+export async function sampleGameTime(server) {
+    const gameTime = server.waitFor(GAME_TIME_PATTERN, 10000);
+    server.command("time query gametime");
+    const [, ticks] = await gameTime;
+    return { at: Date.now(), ticks: Number.parseInt(ticks, 10) };
+}
+
+export function ticksPerSecond(first, last) {
+    const seconds = (last.at - first.at) / 1000;
+    return seconds > 0 ? round((last.ticks - first.ticks) / seconds) : null;
 }
 
 export function samplingProblems(samples, sampleTimes, expectedOnline, intervalMs) {

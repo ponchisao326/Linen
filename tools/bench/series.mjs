@@ -33,8 +33,8 @@ for (let round = 1; round <= rounds; round++) {
 }
 
 const table = [
-    "| Variant | Runtime | Profile | Runs | MSPT avg | MSPT p95 | MSPT p99 | Heap after GC (MB) |",
-    "|---|---|---|---|---|---|---|---|",
+    "| Variant | Runtime | Profile | Runs | TPS | MSPT avg | MSPT p95 | MSPT p99 | Heap after GC (MB) |",
+    "|---|---|---|---|---|---|---|---|---|",
     ...variants.map(variant => summaryRow(variant, results.get(variant.label)))
 ].join("\n");
 const summaryFile = join(BENCH_DIR, "results", `series-${new Date().toISOString().replace(/[:.]/g, "-")}.md`);
@@ -63,12 +63,12 @@ function runBench(variant, label) {
         console.log(`${label} discarded ${result.problems.join(", ")}`);
         return null;
     }
-    console.log(`${label} ${variant.runtime} ${result.linen.applied}/${result.linen.total} joined ${result.bots.joined} avg ${mean.averageMs} p95 ${mean.p95Ms} p99 ${mean.p99Ms} heap ${Math.round(result.heapUsedAfterFullGcMb)}`);
+    console.log(`${label} ${variant.runtime} ${result.linen.applied}/${result.linen.total} joined ${result.bots.joined} tps ${result.tick.tps} avg ${mean.averageMs} p95 ${mean.p95Ms} p99 ${mean.p99Ms} heap ${Math.round(result.heapUsedAfterFullGcMb)}`);
     return result;
 }
 
 function summaryRow(variant, runs) {
-    const cells = [...METRICS.map(key => spread(runs.map(run => run.tick.mean[key]))), spread(runs.map(run => run.heapUsedAfterFullGcMb))];
+    const cells = [spread(runs.map(run => run.tick.tps)), ...METRICS.map(key => spread(runs.map(run => run.tick.mean[key]))), spread(runs.map(run => run.heapUsedAfterFullGcMb))];
     return `| ${variant.label} | ${variant.runtime} | ${variant.profile} | ${runs.length} | ${cells.join(" | ")} |`;
 }
 

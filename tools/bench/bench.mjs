@@ -5,7 +5,7 @@ import { fileURLToPath } from "node:url";
 import { parseArgs } from "node:util";
 import { BotSwarm, delay } from "./lib/bot-swarm.mjs";
 import { DevServer } from "./lib/dev-server.mjs";
-import { advancementFileStats, heapUsedAfterFullGcMb, hostState, sampleTickQuery, samplingProblems, summarize } from "./lib/metrics.mjs";
+import { advancementFileStats, heapUsedAfterFullGcMb, hostState, sampleGameTime, sampleTickQuery, samplingProblems, summarize, ticksPerSecond } from "./lib/metrics.mjs";
 import { offlineUuid } from "./lib/offline-uuid.mjs";
 import { applyProfile, copyTemplateWorld, regionBytes, requireEula, setServerProperties } from "./lib/run-files.mjs";
 
@@ -86,6 +86,7 @@ await swarm.connect();
 const joined = await swarm.waitUntilJoined(Math.max(60000, options.bots * 1000));
 await delay(options.warmupSeconds * 1000);
 
+const firstGameTime = await sampleGameTime(server);
 const tickSamples = [];
 const sampleTimes = [];
 for (let sample = 0; sample < options.samples; sample++) {
@@ -93,6 +94,8 @@ for (let sample = 0; sample < options.samples; sample++) {
     tickSamples.push(await sampleTickQuery(server));
     await delay(options.intervalSeconds * 1000);
 }
+const lastGameTime = await sampleGameTime(server);
+const tps = ticksPerSecond(firstGameTime, lastGameTime);
 const heapUsedMb = heapUsedAfterFullGcMb(jcmd, server.findJvmPid(jcmd));
 
 const remaining = options.durationSeconds * 1000 - (Date.now() - swarmStart);
@@ -119,7 +122,7 @@ const result = {
     problems,
     linen: { applied: Number(applied), total: Number(total) },
     bots: { requested: options.bots, joined, errors: swarm.errors },
-    tick: { mean: summarize(tickSamples), samples: tickSamples },
+    tick: { mean: summarize(tickSamples), tps, samples: tickSamples },
     heapUsedAfterFullGcMb: heapUsedMb,
     advancements: advancementFileStats(join(RUN_DIR, options.world), uuids),
     regionGrowthBytes: options.template ? regionBytes(join(RUN_DIR, options.world)) - regionBytes(join(RUN_DIR, options.template)) : null,
@@ -127,7 +130,7 @@ const result = {
     serverExitCode: exitCode
 };
 writeFileSync(join(resultsDir, "result.json"), `${JSON.stringify(result, null, 2)}\n`);
-console.log(JSON.stringify({ resultsDir, valid: result.valid, problems, linen: result.linen, joined, tick: result.tick.mean, heapUsedAfterFullGcMb: heapUsedMb, advancements: result.advancements, errors: swarm.errors.length }, null, 2));
+console.log(JSON.stringify({ resultsDir, valid: result.valid, problems, linen: result.linen, joined, tps, tick: result.tick.mean, heapUsedAfterFullGcMb: heapUsedMb, advancements: result.advancements, errors: swarm.errors.length }, null, 2));
 process.exit(0);
 
 function onBattery(state) {
