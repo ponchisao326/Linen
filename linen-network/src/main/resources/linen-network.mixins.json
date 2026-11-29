@@ -4,7 +4,9 @@
   "compatibilityLevel": "JAVA_21",
   "plugin": "com.victorgponce.linen.common.feature.FeatureMixinPlugin",
   "mixins": [
+    "authenticator_pool.ServerLoginPacketListenerImplMixin",
     "clear_pending_actions.ConnectionMixin",
+    "fast_varints.VarIntMixin",
     "non_blocking_disconnect.ServerCommonPacketListenerImplMixin",
     "skip_closed_channel_decode.Varint21FrameDecoderMixin"
   ],

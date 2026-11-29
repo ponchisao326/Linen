@@ -4,6 +4,7 @@
   "compatibilityLevel": "JAVA_21",
   "plugin": "com.victorgponce.linen.common.feature.FeatureMixinPlugin",
   "mixins": [
+    "passenger_shortcuts.EntityMixin",
     "villager_bed_distance.SleepInBedMixin"
   ],
   "injectors": {
