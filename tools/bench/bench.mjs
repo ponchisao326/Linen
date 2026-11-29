@@ -21,6 +21,9 @@ const { values } = parseArgs({
         profile: { type: "string", default: "linen" },
         runtime: { type: "string", default: "none" },
         world: { type: "string", default: "world" },
+        mode: { type: "string", default: "roam" },
+        "view-distance": { type: "string", default: "8" },
+        "roam-radius": { type: "string", default: "96" },
         bots: { type: "string", default: "15" },
         prefix: { type: "string" },
         warmup: { type: "string", default: "40" },
@@ -31,7 +34,7 @@ const { values } = parseArgs({
 });
 
 if (!values.label) {
-    console.log("usage: node bench.mjs --label <name> [--profile vanilla|linen|<file>] [--runtime none|moonrise|stack] [--world world] [--bots 15] [--prefix A] [--warmup 40] [--samples 5] [--interval 10] [--duration 150]");
+    console.log("usage: node bench.mjs --label <name> [--profile vanilla|linen|<file>] [--runtime none|moonrise|stack] [--world world] [--mode roam|explore] [--view-distance 8] [--roam-radius 96] [--bots 15] [--prefix A] [--warmup 40] [--samples 5] [--interval 10] [--duration 150]");
     process.exit(1);
 }
 
@@ -39,6 +42,9 @@ const options = {
     label: values.label,
     runtime: values.runtime,
     world: values.world.replace(/[^A-Za-z0-9_-]/g, ""),
+    mode: values.mode === "explore" ? "explore" : "roam",
+    viewDistance: Number.parseInt(values["view-distance"], 10),
+    roamRadius: Number.parseInt(values["roam-radius"], 10),
     profileFile: values.profile.endsWith(".yml") ? resolve(values.profile) : join(BENCH_DIR, "profiles", `${values.profile}.yml`),
     bots: Number.parseInt(values.bots, 10),
     prefix: (values.prefix ?? values.label).replace(/[^A-Za-z0-9_]/g, "").slice(0, 10),
@@ -52,7 +58,7 @@ const resultsDir = join(BENCH_DIR, "results", `${new Date().toISOString().replac
 mkdirSync(resultsDir, { recursive: true });
 
 requireEula(RUN_DIR);
-setServerProperties(RUN_DIR, { "level-name": options.world, "online-mode": "false", "max-players": String(Math.max(20, options.bots + 5)), "server-port": String(SERVER_PORT) });
+setServerProperties(RUN_DIR, { "level-name": options.world, "view-distance": String(options.viewDistance), "online-mode": "false", "max-players": String(Math.max(20, options.bots + 5)), "server-port": String(SERVER_PORT) });
 applyProfile(RUN_DIR, options.profileFile);
 
 const jcmd = locateJcmd();
@@ -64,10 +70,10 @@ const linenStatus = server.waitFor(/Linen features (\d+) applied of (\d+)/, 1000
 server.command("perf status");
 const [, applied, total] = await linenStatus;
 
-const swarm = new BotSwarm({ host: "localhost", port: SERVER_PORT, version: MINECRAFT_VERSION, prefix: options.prefix, count: options.bots });
+const swarm = new BotSwarm({ host: "localhost", port: SERVER_PORT, version: MINECRAFT_VERSION, prefix: options.prefix, count: options.bots, mode: options.mode, viewDistance: options.viewDistance, roamRadius: options.roamRadius });
 const swarmStart = Date.now();
 await swarm.connect();
-const joined = await swarm.waitUntilJoined(60000);
+const joined = await swarm.waitUntilJoined(Math.max(60000, options.bots * 1000));
 await delay(options.warmupSeconds * 1000);
 
 const tickSamples = [];
@@ -90,6 +96,8 @@ const result = {
     profile: options.profileFile,
     runtime: options.runtime,
     world: options.world,
+    mode: options.mode,
+    viewDistance: options.viewDistance,
     finishedAt: new Date().toISOString(),
     linen: { applied: Number(applied), total: Number(total) },
     bots: { requested: options.bots, joined, errors: swarm.errors },
