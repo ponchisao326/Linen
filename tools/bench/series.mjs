@@ -1,4 +1,4 @@
-import { spawnSync } from "node:child_process";
+import { execFileSync, spawnSync } from "node:child_process";
 import { readFileSync, writeFileSync } from "node:fs";
 import { dirname, join } from "node:path";
 import { fileURLToPath } from "node:url";
@@ -50,6 +50,7 @@ function parseVariant(spec) {
 }
 
 function runBench(variant, label) {
+    waitForMainsPower();
     const args = ["--max-old-space-size=12288", join(BENCH_DIR, "bench.mjs"), "--label", label, "--runtime", variant.runtime, "--profile", variant.profile, ...(variant.template ? ["--template", variant.template] : []), ...positionals];
     const outcome = spawnSync(process.execPath, args, { cwd: BENCH_DIR, encoding: "utf8", stdio: ["ignore", "pipe", "inherit"], maxBuffer: 64 * 1024 * 1024 });
     const resultsDir = outcome.stdout?.match(/"resultsDir": "([^"]+)"/)?.[1];
@@ -65,6 +66,20 @@ function runBench(variant, label) {
     }
     console.log(`${label} ${variant.runtime} ${result.linen.applied}/${result.linen.total} joined ${result.bots.joined} cores ${result.tick.serverThreadCores} tps ${result.tick.tps} avg ${mean.averageMs} p95 ${mean.p95Ms} p99 ${mean.p99Ms} heap ${Math.round(result.heapUsedAfterFullGcMb)}`);
     return result;
+}
+
+function waitForMainsPower() {
+    if (process.platform !== "darwin") {
+        return;
+    }
+    let announced = false;
+    while (!execFileSync("pmset", ["-g", "batt"], { encoding: "utf8" }).includes("AC Power")) {
+        if (!announced) {
+            console.log("waiting for AC power before the next run");
+            announced = true;
+        }
+        execFileSync("sleep", ["60"]);
+    }
 }
 
 function summaryRow(variant, runs) {

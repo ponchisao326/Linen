@@ -5,7 +5,12 @@
   "plugin": "com.victorgponce.linen.common.feature.FeatureMixinPlugin",
   "mixins": [
     "async_usercache_save.GameProfileCacheMixin",
-    "compact_advancements.PlayerAdvancementsMixin"
+    "compact_advancements.PlayerAdvancementsMixin",
+    "incremental_chunk_autosave.MinecraftServerMixin",
+    "incremental_chunk_autosave.ServerLevelMixin",
+    "incremental_player_autosave.MinecraftServerMixin",
+    "incremental_player_autosave.PlayerListMixin",
+    "incremental_player_autosave.ServerPlayerMixin"
   ],
   "injectors": {
     "defaultRequire": 1
