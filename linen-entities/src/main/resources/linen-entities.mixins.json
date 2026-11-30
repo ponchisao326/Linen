@@ -46,7 +46,10 @@
     "async_pathfinding.WalkNodeEvaluatorMixin",
     "goal_flag_mask.GoalMixin",
     "goal_flag_mask.GoalSelectorMixin",
-    "goal_flag_mask.WrappedGoalMixin"
+    "goal_flag_mask.WrappedGoalMixin",
+    "streamless_gossips.EntityGossipsAccessor",
+    "streamless_gossips.EntityGossipsMixin",
+    "streamless_gossips.GossipContainerMixin"
   ],
   "injectors": {
     "defaultRequire": 1

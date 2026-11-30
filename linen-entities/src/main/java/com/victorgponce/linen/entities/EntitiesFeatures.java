@@ -24,9 +24,10 @@ public final class EntitiesFeatures implements FeatureCatalog {
     public static final Feature ACTIVATION_RANGE = Feature.behavior("entities.activation-range", "Spigot patch 0011 Entity Activation Range", "servercore").withSettings(ActivationRangeSettings.all());
     public static final Feature ASYNC_PATHFINDING = Feature.behavior("entities.async-pathfinding", "Leaf patch 0040 Petal Async Pathfinding").withSettings(AsyncPathfindingSettings.all());
     public static final Feature GOAL_FLAG_MASK = Feature.parity("entities.goal-flag-mask", "Paper patch 0998 Optimize GoalSelector Goal Flag Set operations");
+    public static final Feature STREAMLESS_GOSSIPS = Feature.parity("entities.streamless-gossips", "Paper patch 1003 Remove streams from hot code");
 
     @Override
     public List<Feature> features() {
-        return List.of(VILLAGER_BED_DISTANCE, PASSENGER_SHORTCUTS, INDEXED_PLAYER_LOOKUP, STREAMLESS_GATE_BEHAVIOR, WANTED_ITEM_SENSOR, DIRECT_LINE_OF_SIGHT, NEAREST_ENTITY_DISTANCE_FIRST, EXPLOSION_EXPOSURE_ONCE, EXPLOSION_EXPOSURE_CACHE, NEARBY_PLAYER_INDEX, POI_SEARCH, POI_SEARCH_SKIP_UNREAD_COLUMNS, POI_SEARCH_PORTAL_NO_FULL_LOAD, ACTIVATION_RANGE, ASYNC_PATHFINDING, GOAL_FLAG_MASK);
+        return List.of(VILLAGER_BED_DISTANCE, PASSENGER_SHORTCUTS, INDEXED_PLAYER_LOOKUP, STREAMLESS_GATE_BEHAVIOR, WANTED_ITEM_SENSOR, DIRECT_LINE_OF_SIGHT, NEAREST_ENTITY_DISTANCE_FIRST, EXPLOSION_EXPOSURE_ONCE, EXPLOSION_EXPOSURE_CACHE, NEARBY_PLAYER_INDEX, POI_SEARCH, POI_SEARCH_SKIP_UNREAD_COLUMNS, POI_SEARCH_PORTAL_NO_FULL_LOAD, ACTIVATION_RANGE, ASYNC_PATHFINDING, GOAL_FLAG_MASK, STREAMLESS_GOSSIPS);
     }
 }
