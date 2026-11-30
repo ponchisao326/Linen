@@ -1,5 +1,36 @@
 safe-mode: false
 features:
+  chunkload:
+    strict-has-chunk:
+      apply: on
+    dynamic-listener-no-sync-load:
+      apply: on
+    remove-block-goal-no-load:
+      apply: on
+    enderman-no-load:
+      apply: on
+    lodestone-assume-loaded:
+      apply: on
+    clip-miss-unloaded:
+      apply: on
+    spawn-require-loaded-in-border:
+      apply: on
+    fluid-no-load:
+      apply: on
+    no-dig-unloaded:
+      apply: on
+    double-chest-no-load:
+      apply: on
+    bee-hive-no-load:
+      apply: on
+    vex-no-load:
+      apply: on
+    maps-no-load:
+      apply: on
+    drop-game-events-from-unloaded:
+      apply: on
+    supporting-block-no-load:
+      apply: on
   datafix:
     data-converter:
       apply: on
@@ -7,6 +38,8 @@ features:
     activation-range:
       apply: on
   io:
+    async-saved-data:
+      apply: on
     incremental-chunk-autosave:
       apply: on
     incremental-player-autosave:
