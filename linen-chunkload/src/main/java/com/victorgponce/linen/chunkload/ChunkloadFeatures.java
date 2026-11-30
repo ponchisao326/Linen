@@ -14,9 +14,10 @@ public final class ChunkloadFeatures implements FeatureCatalog {
     public static final Feature LODESTONE_ASSUME_LOADED = Feature.behavior("chunkload.lodestone-assume-loaded", "Paper patch 0245 Prevent various interactions from causing chunk loads");
     public static final Feature CLIP_MISS_UNLOADED = Feature.behavior("chunkload.clip-miss-unloaded", "Paper patch 0245 Prevent various interactions from causing chunk loads");
     public static final Feature SPAWN_REQUIRE_LOADED_IN_BORDER = Feature.behavior("chunkload.spawn-require-loaded-in-border", "Paper patch 0246 Prevent mob spawning from loading/generating chunks");
+    public static final Feature FLUID_NO_LOAD = Feature.behavior("chunkload.fluid-no-load", "Paper patch 0250 Prevent chunk loading from Fluid Flowing");
 
     @Override
     public List<Feature> features() {
-        return List.of(STRICT_HAS_CHUNK, DYNAMIC_LISTENER_NO_SYNC_LOAD, REMOVE_BLOCK_GOAL_NO_LOAD, ENDERMAN_NO_LOAD, LODESTONE_ASSUME_LOADED, CLIP_MISS_UNLOADED, SPAWN_REQUIRE_LOADED_IN_BORDER);
+        return List.of(STRICT_HAS_CHUNK, DYNAMIC_LISTENER_NO_SYNC_LOAD, REMOVE_BLOCK_GOAL_NO_LOAD, ENDERMAN_NO_LOAD, LODESTONE_ASSUME_LOADED, CLIP_MISS_UNLOADED, SPAWN_REQUIRE_LOADED_IN_BORDER, FLUID_NO_LOAD);
     }
 }
