@@ -16,7 +16,8 @@
     "spawn_require_loaded_in_border.NaturalSpawnerMixin",
     "fluid_no_load.FlowingFluidMixin",
     "prevent_moving_into_unloaded_chunks.ServerGamePacketListenerImplMixin",
-    "no_dig_unloaded.ServerPlayerGameModeMixin"
+    "no_dig_unloaded.ServerPlayerGameModeMixin",
+    "double_chest_no_load.DoubleBlockCombinerMixin"
   ],
   "injectors": {
     "defaultRequire": 1
