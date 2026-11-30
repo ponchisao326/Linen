@@ -21,7 +21,12 @@
     "passenger_shortcuts.EntityMixin",
     "streamless_gate_behavior.GateBehaviorMixin",
     "villager_bed_distance.SleepInBedMixin",
-    "wanted_item_sensor.NearestItemSensorMixin"
+    "wanted_item_sensor.NearestItemSensorMixin",
+    "poi_search.NearestBedSensorMixin",
+    "poi_search.PoiManagerMixin",
+    "poi_search.PoiRecordAccessor",
+    "poi_search.PoiSectionAccessor",
+    "poi_search.PortalForcerMixin"
   ],
   "injectors": {
     "defaultRequire": 1

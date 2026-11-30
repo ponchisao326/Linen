@@ -18,9 +18,12 @@ public final class EntitiesFeatures implements FeatureCatalog {
     public static final Feature EXPLOSION_EXPOSURE_CACHE = Feature.behavior("entities.explosion-exposure-cache", "Paper patch 0043 Optimize explosions", "moonrise");
     public static final Feature STREAMLESS_GATE_BEHAVIOR = Feature.parity("entities.streamless-gate-behavior", "Paper patch 1003 Remove streams from hot code", "lithium");
     public static final Feature NEARBY_PLAYER_INDEX = Feature.parity("entities.nearby-player-index", "Paper unapplied patch 1036 Optimise nearby player retrieval");
+    public static final Feature POI_SEARCH = Feature.parity("entities.poi-search", "Paper patch 1011 Optimise general POI access", "moonrise", "lithium");
+    public static final Feature POI_SEARCH_SKIP_UNREAD_COLUMNS = Feature.behavior("entities.poi-search-skip-unread-columns", "Paper patch 1011 Optimise general POI access", "moonrise", "lithium");
+    public static final Feature POI_SEARCH_PORTAL_NO_FULL_LOAD = Feature.behavior("entities.poi-search-portal-no-full-load", "Paper patch 1011 Optimise general POI access", "moonrise", "lithium");
 
     @Override
     public List<Feature> features() {
-        return List.of(VILLAGER_BED_DISTANCE, PASSENGER_SHORTCUTS, INDEXED_PLAYER_LOOKUP, STREAMLESS_GATE_BEHAVIOR, WANTED_ITEM_SENSOR, DIRECT_LINE_OF_SIGHT, NEAREST_ENTITY_DISTANCE_FIRST, EXPLOSION_EXPOSURE_ONCE, EXPLOSION_EXPOSURE_CACHE, NEARBY_PLAYER_INDEX);
+        return List.of(VILLAGER_BED_DISTANCE, PASSENGER_SHORTCUTS, INDEXED_PLAYER_LOOKUP, STREAMLESS_GATE_BEHAVIOR, WANTED_ITEM_SENSOR, DIRECT_LINE_OF_SIGHT, NEAREST_ENTITY_DISTANCE_FIRST, EXPLOSION_EXPOSURE_ONCE, EXPLOSION_EXPOSURE_CACHE, NEARBY_PLAYER_INDEX, POI_SEARCH, POI_SEARCH_SKIP_UNREAD_COLUMNS, POI_SEARCH_PORTAL_NO_FULL_LOAD);
     }
 }
