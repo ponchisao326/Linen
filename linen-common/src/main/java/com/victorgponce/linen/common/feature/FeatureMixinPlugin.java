@@ -28,6 +28,7 @@ public final class FeatureMixinPlugin implements IMixinConfigPlugin {
 
     @Override
     public void acceptTargets(Set<String> myTargets, Set<String> otherTargets) {
+        MixinTargets.LINEN.record(myTargets);
     }
 
     @Override
