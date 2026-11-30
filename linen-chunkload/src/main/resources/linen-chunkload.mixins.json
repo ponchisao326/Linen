@@ -22,7 +22,8 @@
     "bee_hive_no_load.BeeBeeEnterHiveGoalMixin",
     "vex_no_load.VexVexRandomMoveGoalMixin",
     "skip_spawn_adjust_on_login.ServerPlayerMixin",
-    "skip_spawn_adjust_on_login.PlayerListMixin"
+    "skip_spawn_adjust_on_login.PlayerListMixin",
+    "maps_no_load.MapItemMixin"
   ],
   "injectors": {
     "defaultRequire": 1
