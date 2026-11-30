@@ -6,7 +6,7 @@
   "mixins": [
     "lazy_criterion_context.SimpleCriterionTriggerMixin",
     "data_storage_lock.DimensionDataStorageMixin",
-    "server_brand.MinecraftServerMixin"
+    "MinecraftServerBrandMixin"
   ],
   "injectors": {
     "defaultRequire": 1
