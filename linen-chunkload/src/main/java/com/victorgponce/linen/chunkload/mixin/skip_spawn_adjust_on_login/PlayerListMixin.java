@@ -4,6 +4,7 @@ import com.llamalad7.mixinextras.injector.wrapoperation.Operation;
 import com.llamalad7.mixinextras.injector.wrapoperation.WrapOperation;
 import com.llamalad7.mixinextras.sugar.Local;
 import com.mojang.authlib.GameProfile;
+import com.victorgponce.linen.chunkload.DeferredSpawnAdjust;
 import com.victorgponce.linen.chunkload.SpawnAdjustSkip;
 import net.minecraft.nbt.CompoundTag;
 import net.minecraft.server.MinecraftServer;
@@ -27,7 +28,7 @@ abstract class PlayerListMixin {
 
     @WrapOperation(method = "placeNewPlayer", at = @At(value = "INVOKE", target = "Lnet/minecraft/server/level/ServerPlayer;setServerLevel(Lnet/minecraft/server/level/ServerLevel;)V"))
     private void linen$adjustOnlyNewPlayers(ServerPlayer player, ServerLevel level, Operation<Void> original, @Local(ordinal = 0) Optional<CompoundTag> savedData) {
-        if (savedData.isEmpty()) {
+        if (savedData.isEmpty() && ((DeferredSpawnAdjust) player).linen$spawnAdjustDeferred()) {
             player.moveTo(player.adjustSpawnLocation(level, level.getSharedSpawnPos()).getBottomCenter(), 0.0F, 0.0F);
         }
         original.call(player, level);
