@@ -66,3 +66,6 @@ features:
   ticks:
     hopper-cooldown-when-full:
       apply: on
+  worldgen:
+    treasure-map-seed-biomes:
+      apply: on
