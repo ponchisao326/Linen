@@ -18,9 +18,11 @@ public final class ChunkloadFeatures implements FeatureCatalog {
     public static final Feature PREVENT_MOVING_INTO_UNLOADED_CHUNKS = Feature.behavior("chunkload.prevent-moving-into-unloaded-chunks", "Paper patch 0258 Add option to prevent players from moving into unloaded chunks");
     public static final Feature NO_DIG_UNLOADED = Feature.behavior("chunkload.no-dig-unloaded", "Paper patch 0265 Don't allow digging into unloaded chunks");
     public static final Feature DOUBLE_CHEST_NO_LOAD = Feature.behavior("chunkload.double-chest-no-load", "Paper patch 0303 Don't load Chunks from Hoppers and other things");
+    public static final Feature BEE_HIVE_NO_LOAD = Feature.behavior("chunkload.bee-hive-no-load", "Paper patch 0330 Do not allow bees to load chunks for beehives");
+    public static final Feature VEX_NO_LOAD = Feature.behavior("chunkload.vex-no-load", "Paper patch 0330 Do not allow bees to load chunks for beehives");
 
     @Override
     public List<Feature> features() {
-        return List.of(STRICT_HAS_CHUNK, DYNAMIC_LISTENER_NO_SYNC_LOAD, REMOVE_BLOCK_GOAL_NO_LOAD, ENDERMAN_NO_LOAD, LODESTONE_ASSUME_LOADED, CLIP_MISS_UNLOADED, SPAWN_REQUIRE_LOADED_IN_BORDER, FLUID_NO_LOAD, PREVENT_MOVING_INTO_UNLOADED_CHUNKS, NO_DIG_UNLOADED, DOUBLE_CHEST_NO_LOAD);
+        return List.of(STRICT_HAS_CHUNK, DYNAMIC_LISTENER_NO_SYNC_LOAD, REMOVE_BLOCK_GOAL_NO_LOAD, ENDERMAN_NO_LOAD, LODESTONE_ASSUME_LOADED, CLIP_MISS_UNLOADED, SPAWN_REQUIRE_LOADED_IN_BORDER, FLUID_NO_LOAD, PREVENT_MOVING_INTO_UNLOADED_CHUNKS, NO_DIG_UNLOADED, DOUBLE_CHEST_NO_LOAD, BEE_HIVE_NO_LOAD, VEX_NO_LOAD);
     }
 }
