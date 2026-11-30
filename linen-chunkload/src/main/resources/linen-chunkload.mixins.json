@@ -12,7 +12,8 @@
     "enderman_no_load.EnderManEndermanLeaveBlockGoalMixin",
     "enderman_no_load.EnderManEndermanTakeBlockGoalMixin",
     "lodestone_assume_loaded.LodestoneTrackerMixin",
-    "clip_miss_unloaded.BlockGetterMixin"
+    "clip_miss_unloaded.BlockGetterMixin",
+    "spawn_require_loaded_in_border.NaturalSpawnerMixin"
   ],
   "injectors": {
     "defaultRequire": 1
