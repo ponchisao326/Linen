@@ -2,6 +2,7 @@ package com.victorgponce.linen.io;
 
 import com.victorgponce.linen.common.Linen;
 import com.victorgponce.linen.common.concurrent.LinenExecutors;
+import net.minecraft.server.players.GameProfileCache;
 
 import java.util.concurrent.ExecutionException;
 import java.util.concurrent.ExecutorService;
@@ -29,6 +30,24 @@ public final class UserCacheSaves {
             Thread.currentThread().interrupt();
         } catch (ExecutionException | TimeoutException exception) {
             Linen.LOGGER.warn("Linen could not flush the user cache before stopping", exception);
+        }
+    }
+
+    public static void holdUntilStop() {
+        SAVES.holdUntilReleased();
+    }
+
+    public static void defer() {
+        SAVES.defer();
+    }
+
+    public static void saveHeld(GameProfileCache cache) {
+        if (cache == null) {
+            return;
+        }
+        if (SAVES.releaseHeld(cache::save)) {
+            Linen.LOGGER.info("Linen saving usercache.json on stop");
+            flush();
         }
     }
 

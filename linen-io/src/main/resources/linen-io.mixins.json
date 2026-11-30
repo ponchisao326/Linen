@@ -10,7 +10,13 @@
     "incremental_chunk_autosave.ServerLevelMixin",
     "incremental_player_autosave.MinecraftServerMixin",
     "incremental_player_autosave.PlayerListMixin",
-    "incremental_player_autosave.ServerPlayerMixin"
+    "incremental_player_autosave.ServerPlayerMixin",
+    "disable_stats_saving.ServerStatsCounterMixin",
+    "usercache_size.GameProfileCacheMixin",
+    "usercache_save_on_stop.GameProfileCacheMixin",
+    "disable_advancement_saving.PlayerAdvancementsMixin",
+    "disable_advancements.ServerAdvancementManagerMixin",
+    "disable_player_saving.PlayerDataStorageMixin"
   ],
   "injectors": {
     "defaultRequire": 1

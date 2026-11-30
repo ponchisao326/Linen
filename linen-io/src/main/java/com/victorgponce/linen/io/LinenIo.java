@@ -9,6 +9,6 @@ public final class LinenIo implements ModInitializer {
 
     @Override
     public void onInitialize() {
-        RuntimeFeatures.installApplied(List.of(new UserCacheFlush(), new IncrementalPlayerSaves()));
+        RuntimeFeatures.installApplied(List.of(new UserCacheFlush(), new IncrementalPlayerSaves(), new UserCacheStopSave(), new PlayerSavingWarning()));
     }
 }
