@@ -2,6 +2,7 @@ package com.victorgponce.linen.ticks;
 
 import com.victorgponce.linen.common.feature.Feature;
 import com.victorgponce.linen.common.feature.FeatureCatalog;
+import com.victorgponce.linen.common.feature.Setting;
 
 import java.util.List;
 
@@ -13,8 +14,12 @@ public final class TicksFeatures implements FeatureCatalog {
     public static final Feature REDSTONE_TORCH_RING_LIST = Feature.parity("ticks.redstone-torch-ring-list", "Paper patch 0099 Faster redstone torch rapid clock removal");
     public static final Feature HOPPER_TRANSFER_PREDICTION = Feature.parity("ticks.hopper-transfer-prediction", "Paper patch 0999 Optimize Hoppers", "lithium");
 
+    public static final Setting<Integer> MAX_BLOCK_TICKS = Setting.integer("max-block-ticks", ScheduledTickBudgets.VANILLA_LIMIT, 1, Integer.MAX_VALUE);
+    public static final Setting<Integer> MAX_FLUID_TICKS = Setting.integer("max-fluid-ticks", ScheduledTickBudgets.VANILLA_LIMIT, 1, Integer.MAX_VALUE);
+    public static final Feature SCHEDULED_TICK_LIMITS = Feature.behavior("ticks.scheduled-tick-limits", "Paper patch 0938 Configurable max block and fluid ticks").withSettings(MAX_BLOCK_TICKS, MAX_FLUID_TICKS);
+
     @Override
     public List<Feature> features() {
-        return List.of(PROFILE_LOOKUP_EXECUTOR, BATCHED_BLOCK_ENTITY_REMOVAL, FARMLAND_WATER_LOOKUP, REDSTONE_TORCH_RING_LIST, HOPPER_TRANSFER_PREDICTION);
+        return List.of(PROFILE_LOOKUP_EXECUTOR, BATCHED_BLOCK_ENTITY_REMOVAL, FARMLAND_WATER_LOOKUP, REDSTONE_TORCH_RING_LIST, HOPPER_TRANSFER_PREDICTION, SCHEDULED_TICK_LIMITS);
     }
 }

@@ -11,7 +11,8 @@
     "hopper_transfer_prediction.HopperBlockEntityMixin",
     "profile_lookup_executor.GameProfileCacheMixin",
     "profile_lookup_executor.SkullBlockEntityMixin",
-    "redstone_torch_ring_list.RedstoneTorchBlockMixin"
+    "redstone_torch_ring_list.RedstoneTorchBlockMixin",
+    "scheduled_tick_limits.ServerLevelMixin"
   ],
   "injectors": {
     "defaultRequire": 1
