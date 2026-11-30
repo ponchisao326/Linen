@@ -7,7 +7,10 @@
     "border_structure_search.ChunkGeneratorMixin",
     "end_island_noise_cache.EndIslandDensityFunctionMixin",
     "far_write_warn_once.WorldGenRegionMixin",
-    "structure_block_entity_deadlock.StructureTemplateMixin"
+    "structure_block_entity_deadlock.StructureTemplateMixin",
+    "swamp_hut_cat_deadlock.CatMixin",
+    "swamp_hut_cat_deadlock.StructureManagerMixin",
+    "swamp_hut_cat_deadlock.WorldGenRegionAccessor"
   ],
   "injectors": {
     "defaultRequire": 1
