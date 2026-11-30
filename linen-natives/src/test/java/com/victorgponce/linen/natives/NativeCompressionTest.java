@@ -30,9 +30,9 @@ import static org.junit.jupiter.api.Assertions.assertArrayEquals;
 import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.junit.jupiter.api.Assertions.assertFalse;
 import static org.junit.jupiter.api.Assertions.assertInstanceOf;
-import static org.junit.jupiter.api.Assertions.assertNotSame;
 import static org.junit.jupiter.api.Assertions.assertThrows;
 import static org.junit.jupiter.api.Assertions.assertTrue;
+import static org.junit.jupiter.api.Assumptions.assumeTrue;
 
 class NativeCompressionTest {
 
@@ -44,8 +44,8 @@ class NativeCompressionTest {
 
     @BeforeAll
     static void requireNativeVariant() {
-        assertNotSame(JavaVelocityCompressor.FACTORY, Natives.compress.get(), "loaded variant " + Natives.compress.getLoadedVariant());
-        assertTrue(NativeCompression.available());
+        assumeTrue(JavaVelocityCompressor.FACTORY != Natives.compress.get(), "no bundled native for this platform, loaded variant " + Natives.compress.getLoadedVariant());
+        assumeTrue(NativeCompression.available());
     }
 
     static Stream<Arguments> payloads() {

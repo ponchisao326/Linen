@@ -30,9 +30,9 @@ import java.util.Random;
 import static org.junit.jupiter.api.Assertions.assertArrayEquals;
 import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.junit.jupiter.api.Assertions.assertInstanceOf;
-import static org.junit.jupiter.api.Assertions.assertNotSame;
 import static org.junit.jupiter.api.Assertions.assertThrows;
 import static org.junit.jupiter.api.Assertions.assertTrue;
+import static org.junit.jupiter.api.Assumptions.assumeTrue;
 
 class NativeEncryptionTest {
 
@@ -43,8 +43,8 @@ class NativeEncryptionTest {
 
     @BeforeAll
     static void requireNativeVariant() {
-        assertNotSame(JavaVelocityCipher.FACTORY, Natives.cipher.get(), "loaded variant " + Natives.cipher.getLoadedVariant());
-        assertTrue(NativeEncryption.available());
+        assumeTrue(JavaVelocityCipher.FACTORY != Natives.cipher.get(), "no bundled native for this platform, loaded variant " + Natives.cipher.getLoadedVariant());
+        assumeTrue(NativeEncryption.available());
     }
 
     @Test
