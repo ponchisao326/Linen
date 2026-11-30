@@ -1,29 +1,28 @@
 package com.victorgponce.linen.ticks.mixin.hopper_cooldown_when_full;
 
+import com.llamalad7.mixinextras.injector.ModifyReturnValue;
 import com.llamalad7.mixinextras.injector.wrapoperation.Operation;
 import com.llamalad7.mixinextras.injector.wrapoperation.WrapOperation;
+import com.llamalad7.mixinextras.sugar.Local;
 import com.victorgponce.linen.ticks.HopperCooldowns;
 import com.victorgponce.linen.ticks.HopperSettings;
-import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
 import net.minecraft.world.Container;
-import net.minecraft.world.level.Level;
 import net.minecraft.world.level.block.entity.Hopper;
 import net.minecraft.world.level.block.entity.HopperBlockEntity;
 import org.spongepowered.asm.mixin.Mixin;
 import org.spongepowered.asm.mixin.injection.At;
-import org.spongepowered.asm.mixin.injection.Inject;
-import org.spongepowered.asm.mixin.injection.callback.CallbackInfoReturnable;
 
 // Paper patch 0999 Optimize Hoppers in HopperBlockEntity
 @Mixin(value = HopperBlockEntity.class, priority = 1100)
 abstract class HopperBlockEntityMixin {
 
-    @Inject(method = "ejectItems", at = @At("TAIL"))
-    private static void linen$coolDownAfterFailedPush(Level level, BlockPos pos, HopperBlockEntity hopper, CallbackInfoReturnable<Boolean> cir) {
+    @ModifyReturnValue(method = "ejectItems", at = @At("TAIL"))
+    private static boolean linen$coolDownAfterFailedPush(boolean moved, @Local(argsOnly = true) HopperBlockEntity hopper) {
         if (HopperCooldowns.coolsAfterPush(hopper)) {
             ((HopperBlockEntityAccessor) hopper).linen$applyFullCooldown(HopperSettings.ticksPerTransfer());
         }
+        return moved;
     }
 
     @WrapOperation(method = "suckInItems", at = @At(value = "INVOKE", target = "Lnet/minecraft/world/level/block/entity/HopperBlockEntity;tryTakeInItemFromSlot(Lnet/minecraft/world/level/block/entity/Hopper;Lnet/minecraft/world/Container;ILnet/minecraft/core/Direction;)Z"))
