@@ -214,11 +214,11 @@ class PoiSearchTest {
         forRandomWorlds((world, query) -> {
             Vanilla vanilla = new Vanilla(world);
             Calls vanillaCalls = new Calls(query);
-            List<Poi> expected = vanilla.getInRange(query).filter(vanillaCalls::accepts).sorted(Comparator.comparingDouble(poi -> poi.pos().distSqr(query.origin()))).limit(5L).toList();
+            List<Poi> expected = vanilla.getInRange(query).filter(vanillaCalls::accepts).sorted(Comparator.comparingDouble(poi -> poi.pos().distSqr(query.origin()))).toList();
 
             Columns columns = new Columns(world, true);
             Calls calls = new Calls(query);
-            List<Poi> actual = search(columns, query).nearestFirst(calls::accepts).stream().limit(5L).toList();
+            List<Poi> actual = search(columns, query).nearestFirst(calls::accepts);
 
             assertEquals(expected, actual);
             assertEquals(vanillaCalls.tested, calls.tested);
