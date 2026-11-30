@@ -7,7 +7,12 @@
     "ChunkMapAccessor",
     "ServerChunkCacheAccessor",
     "strict_has_chunk.ServerChunkCacheMixin",
-    "dynamic_listener_no_sync_load.DynamicGameEventListenerMixin"
+    "dynamic_listener_no_sync_load.DynamicGameEventListenerMixin",
+    "remove_block_goal_no_load.RemoveBlockGoalMixin",
+    "enderman_no_load.EnderManEndermanLeaveBlockGoalMixin",
+    "enderman_no_load.EnderManEndermanTakeBlockGoalMixin",
+    "lodestone_assume_loaded.LodestoneTrackerMixin",
+    "clip_miss_unloaded.BlockGetterMixin"
   ],
   "injectors": {
     "defaultRequire": 1

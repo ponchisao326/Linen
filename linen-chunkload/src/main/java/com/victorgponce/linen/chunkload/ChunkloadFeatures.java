@@ -9,9 +9,13 @@ public final class ChunkloadFeatures implements FeatureCatalog {
 
     public static final Feature STRICT_HAS_CHUNK = Feature.behavior("chunkload.strict-has-chunk", "Paper patch 0559 Use getChunkIfLoadedImmediately in places");
     public static final Feature DYNAMIC_LISTENER_NO_SYNC_LOAD = Feature.behavior("chunkload.dynamic-listener-no-sync-load", "Paper patch 0717 Do not sync load chunk for dynamic game event listener registration");
+    public static final Feature REMOVE_BLOCK_GOAL_NO_LOAD = Feature.behavior("chunkload.remove-block-goal-no-load", "Paper patch 0245 Prevent various interactions from causing chunk loads");
+    public static final Feature ENDERMAN_NO_LOAD = Feature.behavior("chunkload.enderman-no-load", "Paper patch 0245 Prevent various interactions from causing chunk loads");
+    public static final Feature LODESTONE_ASSUME_LOADED = Feature.behavior("chunkload.lodestone-assume-loaded", "Paper patch 0245 Prevent various interactions from causing chunk loads");
+    public static final Feature CLIP_MISS_UNLOADED = Feature.behavior("chunkload.clip-miss-unloaded", "Paper patch 0245 Prevent various interactions from causing chunk loads");
 
     @Override
     public List<Feature> features() {
-        return List.of(STRICT_HAS_CHUNK, DYNAMIC_LISTENER_NO_SYNC_LOAD);
+        return List.of(STRICT_HAS_CHUNK, DYNAMIC_LISTENER_NO_SYNC_LOAD, REMOVE_BLOCK_GOAL_NO_LOAD, ENDERMAN_NO_LOAD, LODESTONE_ASSUME_LOADED, CLIP_MISS_UNLOADED);
     }
 }
