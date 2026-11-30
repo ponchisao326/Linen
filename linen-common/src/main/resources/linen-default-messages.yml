@@ -14,3 +14,6 @@ perf:
     conflict: "disabled by {detail}"
     missing-dependency: "needs {detail}"
     safe-mode: "safe mode"
+network:
+  packet-limiter:
+    kick: "&cKicked for exceeding packet rate limit"
