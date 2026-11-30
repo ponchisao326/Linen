@@ -1,0 +1,24 @@
+{
+  "schemaVersion": 1,
+  "id": "linen-scheduler",
+  "version": "${version}",
+  "name": "Linen Scheduler",
+  "description": "Folia style entity, region, global and async schedulers that run on the server thread today",
+  "license": "GPL-3.0-only",
+  "environment": "server",
+  "entrypoints": {
+    "linen:features": [
+      "com.victorgponce.linen.scheduler.SchedulerFeatures"
+    ]
+  },
+  "mixins": [
+    "linen-scheduler.mixins.json"
+  ],
+  "depends": {
+    "fabricloader": ">=0.16.0",
+    "minecraft": "1.21.1",
+    "java": ">=21",
+    "fabric-api": "*",
+    "linen-common": "*"
+  }
+}
