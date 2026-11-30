@@ -9,6 +9,9 @@
   "entrypoints": {
     "main": [
       "com.victorgponce.linen.common.LinenCommon"
+    ],
+    "linen:features": [
+      "com.victorgponce.linen.common.CommonFeatures"
     ]
   },
   "depends": {

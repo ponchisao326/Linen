@@ -1,12 +1,13 @@
 package com.victorgponce.linen.common;
 
-import com.victorgponce.linen.common.advisor.StartupAdvisorHook;
+import com.victorgponce.linen.common.advisor.StartupAdvice;
 import com.victorgponce.linen.common.command.PerfCommand;
 import com.victorgponce.linen.common.concurrent.LinenExecutors;
 import com.victorgponce.linen.common.config.LinenConfigCodec;
 import com.victorgponce.linen.common.config.LinenFiles;
 import com.victorgponce.linen.common.config.YamlRead;
 import com.victorgponce.linen.common.feature.FeatureBootstrap;
+import com.victorgponce.linen.common.feature.RuntimeFeatures;
 import com.victorgponce.linen.common.message.LinenMessages;
 import com.victorgponce.linen.common.message.MessageCatalog;
 import net.fabricmc.api.ModInitializer;
@@ -15,6 +16,7 @@ import net.fabricmc.fabric.api.event.lifecycle.v1.ServerLifecycleEvents;
 import net.minecraft.server.MinecraftServer;
 import org.spongepowered.asm.mixin.MixinEnvironment;
 
+import java.util.List;
 import java.util.concurrent.CompletableFuture;
 
 public final class LinenCommon implements ModInitializer {
@@ -26,7 +28,7 @@ public final class LinenCommon implements ModInitializer {
         FeatureBootstrap.activeRegistry();
         CommandRegistrationCallback.EVENT.register((dispatcher, registryAccess, environment) -> PerfCommand.register(dispatcher));
         ServerLifecycleEvents.SERVER_STARTING.register(LinenCommon::prepareFiles);
-        ServerLifecycleEvents.SERVER_STARTED.register(StartupAdvisorHook::report);
+        RuntimeFeatures.installApplied(List.of(new StartupAdvice()));
         ServerLifecycleEvents.SERVER_STOPPED.register(server -> LinenExecutors.shutdownAll());
         if (Linen.DEBUG) {
             ServerLifecycleEvents.SERVER_STARTED.register(server -> auditMixins());

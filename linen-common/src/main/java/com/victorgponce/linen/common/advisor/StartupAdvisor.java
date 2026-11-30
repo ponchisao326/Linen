@@ -8,6 +8,10 @@ public final class StartupAdvisor {
     private static final String NIO_BUFFER_CACHE = "jdk.nio.maxCachedBufferSize";
     private static final String WORKER_THREADS = "max.bg.threads";
     private static final String NETTY_THREADS = "io.netty.eventLoopThreads";
+    private static final String MOONRISE_WORKER_THREADS = "Moonrise.WorkerThreadCount";
+    private static final String PARALLEL_GC_THREADS = "-XX:ParallelGCThreads";
+    private static final String CONCURRENT_GC_THREADS = "-XX:ConcGCThreads";
+    private static final int MINIMUM_SHARED_NETTY_THREADS = 2;
     private static final String RECOMMENDED_NIO_BUFFER_CACHE = "262144";
     private static final int RECOMMENDED_NETTY_THREADS = 4;
     private static final int MAXIMUM_WORKER_THREADS = 8;
@@ -22,12 +26,15 @@ public final class StartupAdvisor {
                     "Caps the per thread native buffer cache (Paper patch 0350)"));
         }
         if (!snapshot.systemProperties().containsKey(WORKER_THREADS)) {
-            advice.add(new Advice("-D" + WORKER_THREADS, "-D" + WORKER_THREADS + "=" + recommendedWorkerThreads(snapshot.availableProcessors()),
+            advice.add(new Advice("-D" + WORKER_THREADS, "-D" + WORKER_THREADS + "=" + recommendedWorkerThreads(snapshot.coresPerServer()),
                     "Sizes the worldgen and background worker pool like Paper (Paper patch 0261)"));
         }
         if (!snapshot.systemProperties().containsKey(NETTY_THREADS)) {
-            advice.add(new Advice("-D" + NETTY_THREADS, "-D" + NETTY_THREADS + "=" + RECOMMENDED_NETTY_THREADS,
+            advice.add(new Advice("-D" + NETTY_THREADS, "-D" + NETTY_THREADS + "=" + recommendedNettyThreads(snapshot),
                     "Netty uses twice the core count by default (Spigot patch 0026)"));
+        }
+        if (snapshot.sharedHost()) {
+            adviseSharedHost(snapshot, advice);
         }
         if (snapshot.garbageCollectors().stream().noneMatch(StartupAdvisor::isLowPauseCollector)) {
             advice.add(new Advice("garbage collector", "-XX:+UseG1GC or -XX:+UseZGC",
@@ -38,6 +45,27 @@ public final class StartupAdvisor {
                     "Skips an fsync per region write at the cost of durability on power loss (Paper patch 0370)"));
         }
         return advice;
+    }
+
+    public static int recommendedNettyThreads(StartupSnapshot snapshot) {
+        if (!snapshot.sharedHost()) {
+            return RECOMMENDED_NETTY_THREADS;
+        }
+        return Math.max(MINIMUM_SHARED_NETTY_THREADS, Math.min(RECOMMENDED_NETTY_THREADS, snapshot.coresPerServer() / 2));
+    }
+
+    private static void adviseSharedHost(StartupSnapshot snapshot, List<Advice> advice) {
+        int cores = snapshot.coresPerServer();
+        String share = snapshot.serversPerHost() + " servers share " + snapshot.availableProcessors() + " cores, so each JVM should size its pools for " + cores;
+        if (!snapshot.jvmOptions().contains(PARALLEL_GC_THREADS)) {
+            advice.add(new Advice(PARALLEL_GC_THREADS, PARALLEL_GC_THREADS + "=" + cores, share));
+        }
+        if (!snapshot.jvmOptions().contains(CONCURRENT_GC_THREADS)) {
+            advice.add(new Advice(CONCURRENT_GC_THREADS, CONCURRENT_GC_THREADS + "=" + Math.max(1, cores / 4), share));
+        }
+        if (snapshot.moonriseLoaded() && !snapshot.systemProperties().containsKey(MOONRISE_WORKER_THREADS)) {
+            advice.add(new Advice("-D" + MOONRISE_WORKER_THREADS, "-D" + MOONRISE_WORKER_THREADS + "=" + Math.max(1, cores / 2), share));
+        }
     }
 
     public static int recommendedWorkerThreads(int availableProcessors) {
