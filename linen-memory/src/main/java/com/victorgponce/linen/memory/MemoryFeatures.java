@@ -10,9 +10,10 @@ public final class MemoryFeatures implements FeatureCatalog {
     public static final Feature RELEASE_CRASH_RESERVE = Feature.parity("memory.release-crash-reserve", "Paper patch 0940 Disable memory reserve allocating");
     public static final Feature MAP_HOLDER_CLEANUP = Feature.parity("memory.map-holder-cleanup", "Spigot patch 0060 Plug WorldMap Memory Leak");
     public static final Feature BELL_ENTITY_RELEASE = Feature.parity("memory.bell-entity-release", "Paper patch 0422 Fix bell block entity memory leak");
+    public static final Feature COMPACT_COMPOUND_TAG = Feature.parity("memory.compact-compound-tag", "Paper patch 0337 Reduce memory footprint of CompoundTag", "lithium", "modernfix");
 
     @Override
     public List<Feature> features() {
-        return List.of(RELEASE_CRASH_RESERVE, MAP_HOLDER_CLEANUP, BELL_ENTITY_RELEASE);
+        return List.of(RELEASE_CRASH_RESERVE, MAP_HOLDER_CLEANUP, BELL_ENTITY_RELEASE, COMPACT_COMPOUND_TAG);
     }
 }

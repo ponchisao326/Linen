@@ -6,6 +6,9 @@
   "mixins": [
     "bell_entity_release.BellBlockEntityAccessor",
     "bell_entity_release.BellBlockEntityMixin",
+    "compact_compound_tag.CompoundTagAccessor",
+    "compact_compound_tag.CompoundTagMixin",
+    "compact_compound_tag.CompoundTagTypeMixin",
     "map_holder_cleanup.DimensionDataStorageAccessor",
     "map_holder_cleanup.MapItemSavedDataAccessor"
   ],
