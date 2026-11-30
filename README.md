@@ -38,14 +38,16 @@ These numbers come from Linen's own bench (`tools/bench`), on one machine:
 - Bots split into 10 groups about 630 blocks apart, roaming around their group's home.
 - View distance 8.
 - Every run starts from a copy of the same pregenerated, seeded world.
-- 2 rounds per variant, with the variant order reversed on the second round. The Vanilla and Moonrise rows average 4 and 7 runs, since no Linen code runs in them, and the Lithium and FerriteCore row comes from the previous Linen build.
+- 2 rounds per variant, with the variant order reversed on the second round. The Vanilla, Linen, Moonrise and Moonrise + Linen rows average 4, 4, 7 and 4 runs, and the Lithium and FerriteCore row comes from an earlier Linen build. "Paper's default toggles" turns on the behaviour features Paper enables out of the box (`tools/bench/profiles/linen-paper.yml`).
 
 | Setup | TPS | Server thread CPU (cores) | MSPT avg |
 |---|---|---|---|
 | Vanilla Fabric | 12.8 | 0.96 | 39.7 |
-| Linen | 17.8 | 0.96 | 45.1 |
+| Linen | 18.4 | 0.96 | 44.4 |
+| Linen with Paper's default toggles | 20.0 | 0.86 | 37.3 |
 | Moonrise | 20.0 | 0.69 | 35.7 |
-| Moonrise + Linen | 20.0 | 0.73 | 37.5 |
+| Moonrise + Linen | 20.0 | 0.69 | 35.6 |
+| Moonrise + Linen with Paper's default toggles | 20.0 | 0.61 | 30.3 |
 | Moonrise + Lithium + FerriteCore + Linen | 20.0 | 0.70 | 34.5 |
 
 Tested on:
@@ -56,7 +58,7 @@ Tested on:
 How to read this:
 
 - **Vanilla saturates.** With 100 spread-out players its server thread maxes out and the server falls to about 13 TPS.
-- **Linen alone recovers about 40 % throughput.** It runs at 18 TPS on the same CPU. Its MSPT looks higher only because it runs more ticks and loads more terrain.
+- **Linen alone recovers about 45 % throughput.** It runs at 18 TPS on the same CPU. Its MSPT looks higher only because it runs more ticks and loads more terrain.
 - **Linen with Moonrise holds 20 TPS with roughly 30 % of the server thread to spare.**
 - **MSPT is not a fair comparison here.** `tick query` leaves out the packet handling done between ticks, so TPS and server-thread CPU are the reliable metrics. With all bots crowded in one spot every setup measures the same, because every player tracks every entity.
 
