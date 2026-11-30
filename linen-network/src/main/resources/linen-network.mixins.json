@@ -11,7 +11,9 @@
     "non_blocking_disconnect.ServerCommonPacketListenerImplMixin",
     "queued_connection_add.ServerConnectionListenerChannelMixin",
     "queued_connection_add.ServerConnectionListenerMixin",
-    "skip_closed_channel_decode.Varint21FrameDecoderMixin"
+    "skip_closed_channel_decode.Varint21FrameDecoderMixin",
+    "entity_tracking_range.ChunkMapMixin",
+    "entity_tracking_range.TrackedEntityMixin"
   ],
   "injectors": {
     "defaultRequire": 1
