@@ -150,6 +150,7 @@ Parity features (default **on**) keep vanilla results. Behaviour features (defau
 | `worldgen.far-write-warn-once` | on | Paper 0681 | |
 | `worldgen.structure-block-entity-deadlock` | on | Paper 0688 | Fix for MC-246262 |
 | `worldgen.swamp-hut-cat-deadlock` | on | Paper 0675 | Fix for a deadlock when swamp hut cats spawn during generation |
+| `worldgen.treasure-map-seed-biomes` | off | Paper 0363 | Treasure maps draw their water outline from the seed instead of loading chunks. Coastline pixels can differ from vanilla, which smooths biome borders |
 | `datafix.data-converter` | off | Paper 0982 | Uses Spottedleaf's DataConverter instead of DFU for chunk, entity, POI, player and structure data. Stays on DFU if a mod changes data fixers |
 
 ### Chunk loading
@@ -180,7 +181,7 @@ Parity features (default **on**) keep vanilla results. Behaviour features (defau
 |---|---|---|---|
 | `spawning.per-dimension-distances` | off | Spigot 0007 | View and simulation distance per dimension, such as `nether-view-distance`. 0 keeps the server.properties value |
 | `spawning.mob-spawn-range` | off | Spigot 0009 | Mobs spawn only in chunks within `chunks` of a player (vanilla 8), never beyond the view distance |
-| `spawning.per-player-mob-caps` | off | Paper 0991 | Mob caps count per player instead of per world |
+| `spawning.per-player-mob-caps` | off | Paper 0991 | Each player's nearby mob count decides spawning, replacing the world-wide cap |
 | `spawning.async-mob-spawning` | off | Pufferfish via Leaf 0007 | Counts mobs for the spawn caps on a worker from a snapshot of the previous tick. Off with C2ME |
 
 ### Limits
