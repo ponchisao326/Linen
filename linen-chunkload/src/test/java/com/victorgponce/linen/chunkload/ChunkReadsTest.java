@@ -54,9 +54,44 @@ class ChunkReadsTest {
         FakeLevel level = new FakeLevel();
         WorldBorder border = border();
 
-        assertTrue(ChunkReads.readableInBounds(level, FakeLevel.PROBE, border, new BlockPos(5, 400, 5)));
-        assertFalse(ChunkReads.readableInBounds(level, FakeLevel.PROBE, border, new BlockPos(70, 400, 5)));
-        assertFalse(ChunkReads.readableInBounds(level, FakeLevel.PROBE, border, new BlockPos(5, 64, 5)));
+        ChunkPos elsewhere = new ChunkPos(9, 9);
+
+        assertTrue(ChunkReads.readableInBounds(level, FakeLevel.PROBE, border, new BlockPos(5, 400, 5), elsewhere));
+        assertFalse(ChunkReads.readableInBounds(level, FakeLevel.PROBE, border, new BlockPos(70, 400, 5), elsewhere));
+        assertFalse(ChunkReads.readableInBounds(level, FakeLevel.PROBE, border, new BlockPos(5, 64, 5), elsewhere));
+    }
+
+    @Test
+    void spawnReadsInsideTheHeldChunkNeverLookUpAChunk() {
+        FakeLevel level = new FakeLevel();
+        WorldBorder border = border();
+        ChunkPos held = new ChunkPos(0, 0);
+
+        assertTrue(ChunkReads.readableInBounds(level, FakeLevel.PROBE, border, new BlockPos(5, 64, 5), held));
+        assertTrue(ChunkReads.loadedAndInBounds(level, FakeLevel.PROBE, border, new BlockPos(15, 64, 15), held));
+        assertEquals(List.of(), level.probed());
+    }
+
+    @Test
+    void spawnReadsOutsideTheHeldChunkStillLookUpTheirChunk() {
+        FakeLevel level = new FakeLevel().load(1, 0);
+        WorldBorder border = border();
+        ChunkPos held = new ChunkPos(0, 0);
+
+        assertTrue(ChunkReads.loadedAndInBounds(level, FakeLevel.PROBE, border, new BlockPos(20, 64, 5), held));
+        assertFalse(ChunkReads.readableInBounds(level, FakeLevel.PROBE, border, new BlockPos(5, 64, 20), held));
+        assertEquals(List.of(new ChunkPos(1, 0), new ChunkPos(0, 1)), level.probed());
+    }
+
+    @Test
+    void spawnReadsInsideTheHeldChunkStillRespectTheBorder() {
+        FakeLevel level = new FakeLevel();
+        WorldBorder border = border();
+        ChunkPos held = new ChunkPos(4, 0);
+
+        assertFalse(ChunkReads.readableInBounds(level, FakeLevel.PROBE, border, new BlockPos(70, 64, 5), held));
+        assertFalse(ChunkReads.loadedAndInBounds(level, FakeLevel.PROBE, border, new BlockPos(70, 64, 5), held));
+        assertEquals(List.of(), level.probed());
     }
 
     @Test

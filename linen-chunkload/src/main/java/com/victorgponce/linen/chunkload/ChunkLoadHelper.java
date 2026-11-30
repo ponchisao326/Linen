@@ -61,8 +61,12 @@ public final class ChunkLoadHelper {
         return ChunkReads.loadedAndInBounds(level, LOADED, level.getWorldBorder(), pos);
     }
 
-    public static boolean isReadableInBounds(Level level, BlockPos pos) {
-        return ChunkReads.readableInBounds(level, LOADED, level.getWorldBorder(), pos);
+    public static boolean isLoadedAndInBounds(Level level, BlockPos pos, ChunkPos held) {
+        return ChunkReads.loadedAndInBounds(level, LOADED, level.getWorldBorder(), pos, held);
+    }
+
+    public static boolean isReadableInBounds(Level level, BlockPos pos, ChunkPos held) {
+        return ChunkReads.readableInBounds(level, LOADED, level.getWorldBorder(), pos, held);
     }
 
     public static boolean areChunksLoadedForMove(Level level, AABB box) {

@@ -3,6 +3,7 @@ package com.victorgponce.linen.chunkload;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.SectionPos;
 import net.minecraft.util.Mth;
+import net.minecraft.world.level.ChunkPos;
 import net.minecraft.world.level.LevelHeightAccessor;
 import net.minecraft.world.level.border.WorldBorder;
 import net.minecraft.world.phys.AABB;
@@ -32,8 +33,18 @@ public final class ChunkReads {
         return border.isWithinBounds(pos) && loadedAt(level, probe, pos);
     }
 
-    public static <L extends LevelHeightAccessor> boolean readableInBounds(L level, ChunkProbe<? super L> probe, WorldBorder border, BlockPos pos) {
-        return border.isWithinBounds(pos) && readableWithoutLoading(level, probe, pos);
+    public static <L> boolean loadedAndInBounds(L level, ChunkProbe<? super L> probe, WorldBorder border, BlockPos pos, ChunkPos held) {
+        return border.isWithinBounds(pos) && loadedAt(level, probe, pos, held);
+    }
+
+    public static <L extends LevelHeightAccessor> boolean readableInBounds(L level, ChunkProbe<? super L> probe, WorldBorder border, BlockPos pos, ChunkPos held) {
+        return border.isWithinBounds(pos) && (level.isOutsideBuildHeight(pos) || loadedAt(level, probe, pos, held));
+    }
+
+    private static <L> boolean loadedAt(L level, ChunkProbe<? super L> probe, BlockPos pos, ChunkPos held) {
+        int chunkX = SectionPos.blockToSectionCoord(pos.getX());
+        int chunkZ = SectionPos.blockToSectionCoord(pos.getZ());
+        return chunkX == held.x && chunkZ == held.z || probe.isLoaded(level, chunkX, chunkZ);
     }
 
     public static <L> boolean loadedForMove(L level, ChunkProbe<? super L> probe, AABB box) {
