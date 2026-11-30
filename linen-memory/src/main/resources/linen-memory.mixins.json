@@ -4,6 +4,8 @@
   "compatibilityLevel": "JAVA_21",
   "plugin": "com.victorgponce.linen.common.feature.FeatureMixinPlugin",
   "mixins": [
+    "advancement_listener_storage.PlayerAdvancementsMixin",
+    "advancement_listener_storage.SimpleCriterionTriggerMixin",
     "bell_entity_release.BellBlockEntityAccessor",
     "bell_entity_release.BellBlockEntityMixin",
     "compact_compound_tag.CompoundTagAccessor",
