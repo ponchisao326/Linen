@@ -16,7 +16,10 @@
     "usercache_save_on_stop.GameProfileCacheMixin",
     "disable_advancement_saving.PlayerAdvancementsMixin",
     "disable_advancements.ServerAdvancementManagerMixin",
-    "disable_player_saving.PlayerDataStorageMixin"
+    "disable_player_saving.PlayerDataStorageMixin",
+    "async_saved_data.MinecraftServerMixin",
+    "async_saved_data.SavedDataMixin",
+    "async_saved_data.ServerLevelMixin"
   ],
   "injectors": {
     "defaultRequire": 1

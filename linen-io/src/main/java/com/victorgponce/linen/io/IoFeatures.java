@@ -25,9 +25,10 @@ public final class IoFeatures implements FeatureCatalog {
     public static final Feature DISABLE_ADVANCEMENTS = Feature.behavior("io.disable-advancements", "Spigot patch 0069 Configurable Advancement Disabling")
             .withSettings(DISABLE_RECIPE_ADVANCEMENTS, DISABLE_VANILLA_ADVANCEMENTS, DISABLE_ALL_ADVANCEMENTS);
     public static final Feature DISABLE_PLAYER_SAVING = Feature.behavior("io.disable-player-saving", "Spigot patch 0073 Allow Disabling Player Data Saving");
+    public static final Feature ASYNC_SAVED_DATA = Feature.behavior("io.async-saved-data", "Paper patch 1028 Write SavedData IO async");
 
     @Override
     public List<Feature> features() {
-        return List.of(COMPACT_ADVANCEMENTS, ASYNC_USERCACHE_SAVE, INCREMENTAL_PLAYER_AUTOSAVE, INCREMENTAL_CHUNK_AUTOSAVE, DISABLE_STATS_SAVING, USERCACHE_SIZE, USERCACHE_SAVE_ON_STOP, DISABLE_ADVANCEMENT_SAVING, DISABLE_ADVANCEMENTS, DISABLE_PLAYER_SAVING);
+        return List.of(COMPACT_ADVANCEMENTS, ASYNC_USERCACHE_SAVE, INCREMENTAL_PLAYER_AUTOSAVE, INCREMENTAL_CHUNK_AUTOSAVE, DISABLE_STATS_SAVING, USERCACHE_SIZE, USERCACHE_SAVE_ON_STOP, DISABLE_ADVANCEMENT_SAVING, DISABLE_ADVANCEMENTS, DISABLE_PLAYER_SAVING, ASYNC_SAVED_DATA);
     }
 }
