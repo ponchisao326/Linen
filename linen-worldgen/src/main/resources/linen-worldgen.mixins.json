@@ -10,7 +10,8 @@
     "structure_block_entity_deadlock.StructureTemplateMixin",
     "swamp_hut_cat_deadlock.CatMixin",
     "swamp_hut_cat_deadlock.StructureManagerMixin",
-    "swamp_hut_cat_deadlock.WorldGenRegionAccessor"
+    "swamp_hut_cat_deadlock.WorldGenRegionAccessor",
+    "treasure_map_seed_biomes.MapItemMixin"
   ],
   "injectors": {
     "defaultRequire": 1
