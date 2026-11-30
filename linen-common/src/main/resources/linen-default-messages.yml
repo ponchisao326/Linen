@@ -14,6 +14,23 @@ perf:
     conflict: "disabled by {detail}"
     missing-dependency: "needs {detail}"
     safe-mode: "safe mode"
+  tps:
+    header: "&6Linen &7tick statistics of the server thread"
+    window: " &e{window} {tps-colour}{tps} TPS&7, {mspt-colour}{mspt}&7 MSPT avg, &f{median}&7 median, &f{p95}&7 p95, &f{p99}&7 p99, &f{max}&7 max"
+    load: "   &8{ticks} ticks, {utilisation}% busy, {cpu} ms CPU per tick"
+    load-without-cpu: "   &8{ticks} ticks, {utilisation}% busy, CPU time not supported"
+    empty: " &e{window} &7no ticks recorded yet"
+    failed: "&cLinen could not compute the tick statistics&7, check the server log"
+    windows:
+      five-seconds: "5s"
+      fifteen-seconds: "15s"
+      one-minute: "1m"
+      five-minutes: "5m"
+      fifteen-minutes: "15m"
+    colour:
+      good: "&a"
+      warning: "&e"
+      bad: "&c"
 network:
   packet-limiter:
     kick: "&cKicked for exceeding packet rate limit"

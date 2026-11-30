@@ -1,0 +1,22 @@
+{
+  "required": true,
+  "package": "com.victorgponce.linen.threading.mixin",
+  "compatibilityLevel": "JAVA_21",
+  "plugin": "com.victorgponce.linen.common.feature.FeatureMixinPlugin",
+  "mixins": [
+    "thread_checks.CollectingNeighborUpdaterMixin",
+    "thread_checks.LevelChunkMixin",
+    "thread_checks.LevelMixin",
+    "thread_checks.LevelTicksMixin",
+    "thread_checks.PersistentEntitySectionManagerCallbackMixin",
+    "thread_checks.PersistentEntitySectionManagerMixin",
+    "thread_checks.ServerChunkCacheMixin",
+    "tick_statistics.MinecraftServerMixin"
+  ],
+  "injectors": {
+    "defaultRequire": 1
+  },
+  "overwrites": {
+    "requireAnnotations": true
+  }
+}

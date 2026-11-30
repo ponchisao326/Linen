@@ -23,6 +23,7 @@
     "linen-datafix": "*",
     "linen-natives": "*",
     "linen-limits": "*",
-    "linen-spawning": "*"
+    "linen-spawning": "*",
+    "linen-threading": "*"
   }
 }

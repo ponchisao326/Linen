@@ -1,0 +1,27 @@
+{
+  "schemaVersion": 1,
+  "id": "linen-threading",
+  "version": "${version}",
+  "name": "Linen Threading",
+  "description": "Folia style tick diagnostics with thread checks, a tick watchdog and windowed tick statistics",
+  "license": "GPL-3.0-only",
+  "environment": "server",
+  "entrypoints": {
+    "main": [
+      "com.victorgponce.linen.threading.LinenThreading"
+    ],
+    "linen:features": [
+      "com.victorgponce.linen.threading.ThreadingFeatures"
+    ]
+  },
+  "mixins": [
+    "linen-threading.mixins.json"
+  ],
+  "depends": {
+    "fabricloader": ">=0.16.0",
+    "minecraft": "1.21.1",
+    "java": ">=21",
+    "fabric-api": "*",
+    "linen-common": "*"
+  }
+}
