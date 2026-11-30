@@ -259,7 +259,7 @@ Startup diagnostics:
 - At start Linen logs advice about JVM and server settings, such as the GC, `max.bg.threads`, Netty threads and `sync-chunk-writes`.
 - When several servers share one machine, set `servers-per-host` under `common.startup-advisor`. The thread pool advice then sizes each server for its share of the cores and adds GC thread counts.
 - When the server sets no log4j config, Linen writes `config/linen-log4j2.xml`, vanilla's logging behind an async appender as in Paper patch 0014, and recommends starting with `-Dlog4j.configurationFile=config/linen-log4j2.xml`.
-- `-Dlinen.debug=true` force-loads every Mixin target to prove all injections apply. It also checks the player index against vanilla while the server runs.
+- `-Dlinen.debug=true` force-loads every class Linen's mixins target, to prove all of Linen's injections apply. It logs each class that fails to load and keeps the server running. It also checks the player index against vanilla while the server runs.
 
 ## Scheduler API for mods
 
