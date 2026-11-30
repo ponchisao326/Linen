@@ -215,7 +215,7 @@ Parity features (default **on**) keep vanilla results. Behaviour features (defau
 
 | Feature | Default | Ported from | Notes |
 |---|---|---|---|
-| `common.startup-advisor` | on | Linen | Logs JVM, garbage collector, thread pool and `sync-chunk-writes` advice at start. `servers-per-host` splits the cores between servers on one machine |
+| `common.startup-advisor` | on | Linen, Paper 0014 | Logs JVM, garbage collector, thread pool and `sync-chunk-writes` advice at start. `servers-per-host` splits the cores between servers on one machine. When the server sets no log4j config, it writes `config/linen-log4j2.xml` and recommends it for asynchronous logging |
 
 ### Moonrise compatibility (only when Moonrise is loaded)
 

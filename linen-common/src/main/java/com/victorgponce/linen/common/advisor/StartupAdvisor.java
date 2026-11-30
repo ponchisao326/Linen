@@ -9,6 +9,9 @@ public final class StartupAdvisor {
     private static final String WORKER_THREADS = "max.bg.threads";
     private static final String NETTY_THREADS = "io.netty.eventLoopThreads";
     private static final String MOONRISE_WORKER_THREADS = "Moonrise.WorkerThreadCount";
+    private static final String LOG_CONFIG = "log4j.configurationFile";
+    private static final String LOG2_CONFIG = "log4j2.configurationFile";
+    public static final String ASYNC_LOG_SETTING = "-D" + LOG_CONFIG;
     private static final String PARALLEL_GC_THREADS = "-XX:ParallelGCThreads";
     private static final String CONCURRENT_GC_THREADS = "-XX:ConcGCThreads";
     private static final int MINIMUM_SHARED_NETTY_THREADS = 2;
@@ -32,6 +35,10 @@ public final class StartupAdvisor {
         if (!snapshot.systemProperties().containsKey(NETTY_THREADS)) {
             advice.add(new Advice("-D" + NETTY_THREADS, "-D" + NETTY_THREADS + "=" + recommendedNettyThreads(snapshot),
                     "Netty uses twice the core count by default (Spigot patch 0026)"));
+        }
+        if (!snapshot.systemProperties().containsKey(LOG_CONFIG) && !snapshot.systemProperties().containsKey(LOG2_CONFIG)) {
+            advice.add(new Advice(ASYNC_LOG_SETTING, ASYNC_LOG_SETTING + "=" + snapshot.asyncLogConfig(),
+                    "Writes the log on a background thread so a slow console or disk never stalls the tick (Paper patch 0014)"));
         }
         if (snapshot.sharedHost()) {
             adviseSharedHost(snapshot, advice);
