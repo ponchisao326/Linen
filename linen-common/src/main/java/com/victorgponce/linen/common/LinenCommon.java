@@ -14,7 +14,6 @@ import net.fabricmc.api.ModInitializer;
 import net.fabricmc.fabric.api.command.v2.CommandRegistrationCallback;
 import net.fabricmc.fabric.api.event.lifecycle.v1.ServerLifecycleEvents;
 import net.minecraft.server.MinecraftServer;
-import org.spongepowered.asm.mixin.MixinEnvironment;
 
 import java.util.List;
 import java.util.concurrent.CompletableFuture;
@@ -36,8 +35,8 @@ public final class LinenCommon implements ModInitializer {
     }
 
     private static void auditMixins() {
-        Linen.LOGGER.info("Linen debug auditing every mixin target");
-        MixinEnvironment.getCurrentEnvironment().audit();
+        Linen.LOGGER.info("Linen debug auditing every Linen mixin target");
+        LinenMixinAudit.run();
         Linen.LOGGER.info("Linen debug mixin audit finished");
     }
 
