@@ -79,6 +79,14 @@ Parity features (default **on**) keep vanilla results. Behaviour features (defau
 | `entities.nearest-entity-distance-first` | on | Paper unapplied 1036 | Same winner, fewer target tests |
 | `entities.explosion-exposure-once` | on | Paper 0981 | One exposure raycast per entity and explosion. Off with Moonrise |
 | `entities.explosion-exposure-cache` | off | Paper 0043 | Reuses exposure across explosions in a tick. Off with Moonrise |
+| `entities.nearby-player-index` | on | Paper unapplied 1036 | Nearest player lookups and player sensors read a chunk keyed player index |
+| `entities.poi-search` | on | Paper 1011 | POI searches without streams, in vanilla order. Off with Moonrise or Lithium |
+| `entities.poi-search-skip-unread-columns` | off | Paper 1011 | With the POI search above, searches skip chunk columns whose POI data was never read from disk. Off with Moonrise or Lithium |
+| `entities.poi-search-portal-no-full-load` | off | Paper 1011 | With the POI search above, portal searches check blocks without fully loading their chunks and ignore chunks that are not fully generated. Off with Moonrise or Lithium |
+| `entities.activation-range` | off | Spigot 0011 | Entities outside per-category ranges such as `animals-range` tick only partly, with periodic wake-ups. Mod entities are exempt by default. Off with ServerCore |
+| `entities.async-pathfinding` | off | Leaf 0040 | Computes simple ground mob paths on worker threads. The server thread computes a path itself if it is not ready within `max-wait-millis` |
+| `entities.goal-flag-mask` | on | Paper 0998 | Goal selector flag checks through bit masks |
+| `entities.streamless-gossips` | on | Paper 1003 | Villager gossip without streams, in vanilla order |
 
 ### Network
 
@@ -91,6 +99,10 @@ Parity features (default **on**) keep vanilla results. Behaviour features (defau
 | `network.non-blocking-disconnect` | on | Paper 1067 | |
 | `network.queued-connection-add` | on | Paper 0102 | Netty threads never wait on the tick lock |
 | `network.map-decoration-dirty-check` | on | Paper 0985 | Framed maps stop rewriting themselves |
+| `network.entity-tracking-range` | off | Spigot 0013, Paper 0309 | Per-category distance in blocks at which entities are sent to players, such as `players` (128) and `animals` (96). Also applies under Moonrise |
+| `network.tracked-item-frame-maps` | off | Paper 0827 | Maps in item frames update only for players tracking the frame |
+| `network.packet-limiter` | off | Paper 0612 | Kicks players above `all-max-packet-rate` packets per second over `all-interval` seconds (500 and 7) and drops recipe placement spam |
+| `network.lag-compensation` | off | Paper 1026 | Block breaking and eating keep real-time speed when the server lags, switchable with `block-breaking` and `eating` |
 
 ### Ticks, IO, memory and misc
 
@@ -100,14 +112,34 @@ Parity features (default **on**) keep vanilla results. Behaviour features (defau
 | `ticks.batched-block-entity-removal` | on | Paper 0158 | |
 | `ticks.farmland-water-lookup` | on | Paper 0608 | |
 | `ticks.redstone-torch-ring-list` | on | Paper 0099 | |
+| `ticks.hopper-transfer-prediction` | on | Paper 0999 | Skips hopper transfers vanilla would reject, without copying the stack. Off with Lithium |
+| `ticks.scheduled-tick-limits` | off | Paper 0938 | `max-block-ticks` and `max-fluid-ticks` cap scheduled ticks per level tick (vanilla 65536) |
+| `ticks.random-tick-rates` | off | Paper 0084 | Grass spread and farmland act on one in `grass-spread`, `wet-farmland` or `dry-farmland` random ticks (vanilla 1, 0 stops them) |
+| `ticks.mob-spawner-tick-rate` | off | Paper 0047 | Spawners run every `rate` ticks while their delay counts down (vanilla 1). Below 1 stops them |
+| `ticks.hopper-customisations` | off | Spigot 0014 | `ticks-per-transfer` (vanilla 8) and `ticks-per-check` (vanilla 1) set hopper cooldowns. Off with Lithium |
+| `ticks.hopper-cooldown-when-full` | off | Paper 0999 | Hoppers cool down after a push or pull fails on a full container instead of retrying every tick. Off with Lithium |
+| `ticks.hopper-ignore-occluding-blocks` | off | Paper 0999 | Hoppers skip the search for container entities such as chest minecarts inside solid blocks. Off with Lithium |
+| `ticks.hopper-amount` | off | Spigot 0014 | Hoppers move `items-per-transfer` items per transfer (vanilla 1). Off with Lithium |
 | `io.compact-advancements` | on | Paper 1057 | |
 | `io.async-usercache-save` | on | Paper 0097 | |
 | `io.incremental-player-autosave` | off | Paper 1030 | Saves players a few per tick instead of all at once |
 | `io.incremental-chunk-autosave` | off | Paper 1030 | Needs Moonrise. Drops the full chunk sweep from the 5-minute autosave |
+| `io.disable-stats-saving` | off | Spigot 0029 | Player statistics are never written to disk |
+| `io.usercache-size` | off | Spigot 0047 | `entries` caps how many profiles `usercache.json` keeps (vanilla 1000) |
+| `io.usercache-save-on-stop` | off | Spigot 0049 | `usercache.json` is written only when the server stops |
+| `io.disable-advancement-saving` | off | Spigot 0069 | Player advancement progress is never written to disk |
+| `io.disable-advancements` | off | Spigot 0069 | `recipes`, `vanilla` or `all` stop recipe, vanilla or all advancements from loading |
+| `io.disable-player-saving` | off | Spigot 0073 | Player data such as inventories and positions is never written and is lost on quit or restart |
+| `io.async-saved-data` | off | Paper 1028 | Autosaves write world data files such as maps and raids on one background queue. Flushing and stop saves wait for it |
+| `io.region-file-cache-size` | on | Paper 0081 | `max-open-region-files` sets how many region files stay open (vanilla 256). Also applies under Moonrise |
 | `memory.release-crash-reserve` | on | Paper 0940 | About 16 MB less idle heap |
 | `memory.map-holder-cleanup` | on | Spigot 0060 | |
 | `memory.bell-entity-release` | on | Paper 0422 | |
+| `memory.compact-compound-tag` | on | Paper 0337 | NBT compounds use smaller, right-sized maps. Off with Lithium or ModernFix |
+| `memory.advancement-listener-storage` | on | Paper 0388 | Advancement triggers hold no player references, so players who quit early are not leaked |
+| `memory.login-failure-cleanup` | on | Linen | Frees a player's advancement and stats entries when joining fails during login |
 | `misc.lazy-criterion-context` | on | Paper 0906 | |
+| `misc.data-storage-lock` | on | Folia 0003 | Locks the world data cache and saves it from a snapshot, so off-thread chunk upgrades cannot corrupt it |
 
 ### World generation and data fixing
 
@@ -117,7 +149,72 @@ Parity features (default **on**) keep vanilla results. Behaviour features (defau
 | `worldgen.border-structure-search` | on | Paper 0871 | |
 | `worldgen.far-write-warn-once` | on | Paper 0681 | |
 | `worldgen.structure-block-entity-deadlock` | on | Paper 0688 | Fix for MC-246262 |
+| `worldgen.swamp-hut-cat-deadlock` | on | Paper 0675 | Fix for a deadlock when swamp hut cats spawn during generation |
 | `datafix.data-converter` | off | Paper 0982 | Uses Spottedleaf's DataConverter instead of DFU for chunk, entity, POI, player and structure data. Stays on DFU if a mod changes data fixers |
+
+### Chunk loading
+
+| Feature | Default | Ported from | Notes |
+|---|---|---|---|
+| `chunkload.strict-has-chunk` | off | Paper 0559 | Chunk presence checks count only chunks that are already fully loaded. Does nothing under Moonrise |
+| `chunkload.dynamic-listener-no-sync-load` | off | Paper 0717 | Entity game event listeners, such as a warden's, register only in loaded chunks |
+| `chunkload.remove-block-goal-no-load` | off | Paper 0245 | Mob goals that seek a block, such as zombies going for turtle eggs, skip unloaded chunks |
+| `chunkload.enderman-no-load` | off | Paper 0245 | Endermen do not pick up or place blocks in unloaded chunks |
+| `chunkload.lodestone-assume-loaded` | off | Paper 0245 | Lodestone compasses keep their target while its chunk is unloaded |
+| `chunkload.clip-miss-unloaded` | off | Paper 0245 | Raycasts stop with a miss at the first block in an unloaded chunk |
+| `chunkload.spawn-require-loaded-in-border` | off | Paper 0246 | Natural spawning skips positions outside the world border or in unloaded chunks |
+| `chunkload.fluid-no-load` | off | Paper 0250 | Flowing fluids neither read nor spread into neighbours in unloaded chunks |
+| `chunkload.prevent-moving-into-unloaded-chunks` | off | Paper 0258 | Player and vehicle moves that reach into unloaded chunks are sent back |
+| `chunkload.no-dig-unloaded` | off | Paper 0265 | Digging in unloaded chunks is ignored |
+| `chunkload.double-chest-no-load` | off | Paper 0303 | Hoppers and comparators treat a double chest as single when its other half is unloaded |
+| `chunkload.bee-hive-no-load` | off | Paper 0330 | Bees ignore hives in unloaded chunks |
+| `chunkload.vex-no-load` | off | Paper 0330 | Vexes do not pick move targets in unloaded chunks |
+| `chunkload.skip-spawn-adjust-on-login` | on | Paper 0334 | Returning and respawning players skip a redundant spawn search. New players still get one |
+| `chunkload.maps-no-load` | off | Paper 0362 | Maps only draw columns from chunks that are already loaded |
+| `chunkload.drop-game-events-from-unloaded` | off | Paper 0807 | Game events emitted from unloaded chunks are dropped |
+| `chunkload.supporting-block-no-load` | off | Paper 0831 | Entities ignore a supporting block whose chunk is not loaded |
+
+### Spawning
+
+| Feature | Default | Ported from | Notes |
+|---|---|---|---|
+| `spawning.per-dimension-distances` | off | Spigot 0007 | View and simulation distance per dimension, such as `nether-view-distance`. 0 keeps the server.properties value |
+| `spawning.mob-spawn-range` | off | Spigot 0009 | Mobs spawn only in chunks within `chunks` of a player (vanilla 8), never beyond the view distance |
+| `spawning.per-player-mob-caps` | off | Paper 0991 | Mob caps count per player instead of per world |
+| `spawning.async-mob-spawning` | off | Pufferfish via Leaf 0007 | Counts mobs for the spawn caps on a worker from a snapshot of the previous tick. Off with C2ME |
+
+### Limits
+
+| Feature | Default | Ported from | Notes |
+|---|---|---|---|
+| `limits.chunk-entity-limit` | off | Paper 1000 | Caps how many experience orbs, snowballs, ender pearls, arrows and fireballs a chunk saves and loads. Unlimited until set |
+| `limits.entity-collision-cap` | off | Paper 0126 | Each living entity pushes at most `max-entity-collisions` entities per tick (default 8) |
+| `limits.tnt-tick-limit` | off | Spigot 0063 | At most `max-tnt-per-tick` primed TNT tick per level tick (default 100) |
+| `limits.armor-stand-no-tick` | off | Paper 0217 | Armor stands stop ticking, apart from equipment updates |
+| `limits.item-despawn` | off | Spigot 0010, Paper 0308 | `item-despawn-rate` sets how long dropped items last in ticks (vanilla 6000). `per-item-rates` adds rates per item, such as cobblestone |
+| `limits.arrow-despawn` | off | Spigot 0022 | `arrow-despawn-rate` sets how long stuck arrows last in ticks (vanilla 1200), with an optional `trident-despawn-rate` |
+| `limits.pickup-arrow-despawn` | off | Paper 0071 | Separate despawn times for arrows players cannot pick up and arrows shot in creative |
+
+### Threading
+
+| Feature | Default | Ported from | Notes |
+|---|---|---|---|
+| `threading.thread-checks` | off | Folia 0003, Paper 0597 | Logs world access off the server thread, such as block changes, chunk loads and entity adds, once per call site every `report-interval-seconds` |
+| `threading.tick-watchdog` | on | Folia 0019, Paper 0226 | Logs a server thread dump when no tick finishes for `early-warning-delay` ms (10000), then every `early-warning-every` ms. Never stops the server |
+| `threading.tick-statistics` | on | Folia 0003 | `/perf tps` shows TPS, MSPT and load over windows from 5 seconds to 15 minutes |
+
+### Natives
+
+| Feature | Default | Ported from | Notes |
+|---|---|---|---|
+| `natives.velocity-compression` | on | Paper 0996 | Packet compression through Velocity's native libdeflate. Vanilla when no native loads. Off with Krypton |
+| `natives.velocity-cipher` | on | Paper 0996 | Packet encryption through Velocity's native cipher. Vanilla when no native loads. Off with Krypton |
+
+### Common
+
+| Feature | Default | Ported from | Notes |
+|---|---|---|---|
+| `common.startup-advisor` | on | Linen | Logs JVM, garbage collector, thread pool and `sync-chunk-writes` advice at start. `servers-per-host` splits the cores between servers on one machine |
 
 ### Moonrise compatibility (only when Moonrise is loaded)
 
