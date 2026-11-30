@@ -17,7 +17,9 @@
     "random_tick_rates.SpreadingSnowyDirtBlockMixin",
     "mob_spawner_tick_rate.BaseSpawnerMixin",
     "hopper_customisations.HopperBlockEntityAccessor",
-    "hopper_customisations.HopperBlockEntityMixin"
+    "hopper_customisations.HopperBlockEntityMixin",
+    "hopper_cooldown_when_full.HopperBlockEntityAccessor",
+    "hopper_cooldown_when_full.HopperBlockEntityMixin"
   ],
   "injectors": {
     "defaultRequire": 1
