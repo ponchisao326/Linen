@@ -3,6 +3,8 @@ package com.victorgponce.linen.common.config;
 import com.victorgponce.linen.common.feature.ApplyMode;
 import com.victorgponce.linen.common.feature.Feature;
 import com.victorgponce.linen.common.feature.FeatureId;
+import com.victorgponce.linen.common.feature.Setting;
+import com.victorgponce.linen.common.feature.SettingAssignment;
 import com.victorgponce.linen.common.yaml.YamlMap;
 import com.victorgponce.linen.common.yaml.YamlScalar;
 
@@ -40,18 +42,50 @@ public final class LinenConfigCodec {
         YamlMap result = root.scalar(SAFE_MODE).isPresent() ? root : root.with(SAFE_MODE, new YamlScalar("false"));
         YamlMap featureSection = result.map(FEATURES).orElse(YamlMap.empty());
         for (Feature feature : features) {
-            featureSection = withFeatureDefault(featureSection, feature.id());
+            featureSection = withFeatureDefault(featureSection, feature);
         }
         return result.with(FEATURES, featureSection);
     }
 
-    private static YamlMap withFeatureDefault(YamlMap featureSection, FeatureId id) {
+    public static DecodedSettingValues decodeSettingValues(YamlMap root, Collection<Feature> features) {
+        List<SettingAssignment<?>> assignments = new ArrayList<>();
+        List<String> warnings = new ArrayList<>();
+        YamlMap featureSection = root.map(FEATURES).orElse(YamlMap.empty());
+        for (Feature feature : features) {
+            YamlMap entry = featureSection.map(feature.id().module()).flatMap(module -> module.map(feature.id().name())).orElse(YamlMap.empty());
+            for (Setting<?> setting : feature.settings()) {
+                assignments.add(decodeSetting(feature.id(), setting, entry, warnings));
+            }
+        }
+        return new DecodedSettingValues(assignments, warnings);
+    }
+
+    private static <T> SettingAssignment<T> decodeSetting(FeatureId id, Setting<T> setting, YamlMap entry, List<String> warnings) {
+        Optional<String> raw = entry.scalar(setting.key());
+        if (raw.isEmpty()) {
+            return setting.defaultAssignment();
+        }
+        Optional<SettingAssignment<T>> parsed = setting.assignmentFor(raw.get());
+        if (parsed.isEmpty()) {
+            warnings.add(id + " " + setting.key() + " must be " + setting.describe() + " but was " + raw.get());
+            return setting.defaultAssignment();
+        }
+        return parsed.get();
+    }
+
+    private static YamlMap withFeatureDefault(YamlMap featureSection, Feature feature) {
+        FeatureId id = feature.id();
         YamlMap moduleSection = featureSection.map(id.module()).orElse(YamlMap.empty());
         YamlMap featureEntry = moduleSection.map(id.name()).orElse(YamlMap.empty());
-        if (featureEntry.scalar(APPLY).isPresent()) {
+        YamlMap updatedEntry = featureEntry.scalar(APPLY).isPresent() ? featureEntry : featureEntry.with(APPLY, new YamlScalar(ApplyMode.AUTO.key()));
+        for (Setting<?> setting : feature.settings()) {
+            if (updatedEntry.scalar(setting.key()).isEmpty()) {
+                updatedEntry = updatedEntry.with(setting.key(), new YamlScalar(setting.renderDefault()));
+            }
+        }
+        if (updatedEntry.equals(featureEntry)) {
             return featureSection;
         }
-        YamlMap updatedEntry = featureEntry.with(APPLY, new YamlScalar(ApplyMode.AUTO.key()));
         return featureSection.with(id.module(), moduleSection.with(id.name(), updatedEntry));
     }
 

@@ -4,12 +4,15 @@ import com.mojang.brigadier.Command;
 import com.mojang.brigadier.CommandDispatcher;
 import com.victorgponce.linen.common.Linen;
 import com.victorgponce.linen.common.concurrent.LinenExecutors;
+import com.victorgponce.linen.common.config.DecodedSettingValues;
+import com.victorgponce.linen.common.config.LinenConfigCodec;
 import com.victorgponce.linen.common.config.LinenFiles;
 import com.victorgponce.linen.common.feature.FeatureBootstrap;
 import com.victorgponce.linen.common.feature.FeatureDecision;
 import com.victorgponce.linen.common.feature.FeatureRegistry;
 import com.victorgponce.linen.common.message.LinenMessages;
 import com.victorgponce.linen.common.message.MessageCatalog;
+import com.victorgponce.linen.common.yaml.YamlMap;
 import net.minecraft.commands.CommandSourceStack;
 import net.minecraft.commands.Commands;
 import net.minecraft.server.MinecraftServer;
@@ -58,8 +61,10 @@ public final class PerfCommand {
     }
 
     private static ReloadedState readReloadedState() {
-        FeatureRegistry registry = FeatureBootstrap.createRegistry(LinenFiles.readYaml(LinenFiles.CONFIG_FILE).content());
-        return new ReloadedState(registry, LinenMessages.loadFromDisk());
+        YamlMap config = LinenFiles.readYaml(LinenFiles.CONFIG_FILE).content();
+        FeatureRegistry registry = FeatureBootstrap.createRegistry(config);
+        DecodedSettingValues settings = LinenConfigCodec.decodeSettingValues(config, FeatureBootstrap.activeRegistry().features());
+        return new ReloadedState(registry, settings, LinenMessages.loadFromDisk());
     }
 
     private static void finishReload(CommandSourceStack source, ReloadedState reloaded, Throwable failure) {
@@ -69,10 +74,11 @@ public final class PerfCommand {
             return;
         }
         LinenMessages.activate(reloaded.messages());
+        int updatedSettings = FeatureBootstrap.applySettings(reloaded.settings());
         long pending = FeatureBootstrap.activeRegistry().countApplyChanges(reloaded.registry());
-        CommandFeedback.send(source, LinenMessages.get("perf.reload.done", Map.of("pending", String.valueOf(pending))));
+        CommandFeedback.send(source, LinenMessages.get("perf.reload.done", Map.of("pending", String.valueOf(pending), "settings", String.valueOf(updatedSettings))));
     }
 
-    private record ReloadedState(FeatureRegistry registry, MessageCatalog messages) {
+    private record ReloadedState(FeatureRegistry registry, DecodedSettingValues settings, MessageCatalog messages) {
     }
 }

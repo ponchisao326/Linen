@@ -4,7 +4,7 @@ perf:
     applied: " &a+ &f{feature} &8{reason}"
     disabled: " &c- &f{feature} &8{reason}"
   reload:
-    done: "&aLinen reloaded&7, &e{pending}&7 feature changes need a restart"
+    done: "&aLinen reloaded&7, &e{settings}&7 settings updated, &e{pending}&7 feature changes need a restart"
     failed: "&cLinen reload failed&7, check the server log"
   reason:
     default-parity: "vanilla parity"

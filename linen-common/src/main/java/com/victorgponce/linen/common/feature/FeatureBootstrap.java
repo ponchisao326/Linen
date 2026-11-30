@@ -1,6 +1,7 @@
 package com.victorgponce.linen.common.feature;
 
 import com.victorgponce.linen.common.Linen;
+import com.victorgponce.linen.common.config.DecodedSettingValues;
 import com.victorgponce.linen.common.config.DecodedSettings;
 import com.victorgponce.linen.common.config.LinenConfigCodec;
 import com.victorgponce.linen.common.config.LinenFiles;
@@ -25,8 +26,11 @@ public final class FeatureBootstrap {
         }
         synchronized (FeatureBootstrap.class) {
             if (activeRegistry == null) {
-                activeRegistry = createRegistry(LinenFiles.readYaml(LinenFiles.CONFIG_FILE).content());
-                logDecisions(activeRegistry);
+                YamlMap config = LinenFiles.readYaml(LinenFiles.CONFIG_FILE).content();
+                FeatureRegistry created = createRegistry(config);
+                applySettings(LinenConfigCodec.decodeSettingValues(config, created.features()));
+                activeRegistry = created;
+                logDecisions(created);
             }
             return activeRegistry;
         }
@@ -36,6 +40,11 @@ public final class FeatureBootstrap {
         DecodedSettings decoded = LinenConfigCodec.decode(config);
         decoded.warnings().forEach(warning -> Linen.LOGGER.warn("Invalid {} entry, {}", LinenFiles.CONFIG_FILE, warning));
         return FeatureRegistry.create(discoverFeatures(), decoded.settings(), FabricLoader.getInstance()::isModLoaded);
+    }
+
+    public static int applySettings(DecodedSettingValues values) {
+        values.warnings().forEach(warning -> Linen.LOGGER.warn("Invalid {} entry, {}", LinenFiles.CONFIG_FILE, warning));
+        return values.applyAll();
     }
 
     private static List<Feature> discoverFeatures() {
