@@ -1,0 +1,25 @@
+{
+  "required": true,
+  "package": "com.victorgponce.linen.limits.mixin",
+  "compatibilityLevel": "JAVA_21",
+  "plugin": "com.victorgponce.linen.common.feature.FeatureMixinPlugin",
+  "mixins": [
+    "armor_stand_no_tick.ArmorStandMixin",
+    "armor_stand_no_tick.LivingEntityAccessor",
+    "arrow_despawn.AbstractArrowMixin",
+    "chunk_entity_limit.ChunkEntitySlicesMixin",
+    "chunk_entity_limit.EntityStorageMixin",
+    "chunk_entity_limit.EntityTypeMixin",
+    "entity_collision_cap.LivingEntityMixin",
+    "item_despawn.ItemEntityMixin",
+    "pickup_arrow_despawn.AbstractArrowMixin",
+    "tnt_tick_limit.PrimedTntMixin",
+    "tnt_tick_limit.ServerLevelMixin"
+  ],
+  "injectors": {
+    "defaultRequire": 1
+  },
+  "overwrites": {
+    "requireAnnotations": true
+  }
+}

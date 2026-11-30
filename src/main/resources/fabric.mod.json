@@ -21,6 +21,7 @@
     "linen-misc": "*",
     "linen-worldgen": "*",
     "linen-datafix": "*",
-    "linen-natives": "*"
+    "linen-natives": "*",
+    "linen-limits": "*"
   }
 }

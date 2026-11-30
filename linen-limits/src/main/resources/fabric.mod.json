@@ -1,0 +1,24 @@
+{
+  "schemaVersion": 1,
+  "id": "linen-limits",
+  "version": "${version}",
+  "name": "Linen Limits",
+  "description": "Opt-in entity limits and despawn rates from Paper and Spigot",
+  "license": "GPL-3.0-only",
+  "environment": "server",
+  "entrypoints": {
+    "linen:features": [
+      "com.victorgponce.linen.limits.LimitsFeatures"
+    ]
+  },
+  "mixins": [
+    "linen-limits.mixins.json"
+  ],
+  "depends": {
+    "fabricloader": ">=0.16.0",
+    "minecraft": "1.21.1",
+    "java": ">=21",
+    "fabric-api": "*",
+    "linen-common": "*"
+  }
+}
