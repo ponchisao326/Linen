@@ -26,7 +26,7 @@ class ChunkloadMixinFeaturesTest {
 
     private static final String MIXIN_CONFIG = "/linen-chunkload.mixins.json";
     private static final Set<String> SHARED_MIXINS = Set.of("ChunkMapAccessor", "ServerChunkCacheAccessor");
-    private static final Set<Feature> PARITY_FEATURES = Set.of();
+    private static final Set<Feature> PARITY_FEATURES = Set.of(ChunkloadFeatures.SKIP_SPAWN_ADJUST_ON_LOGIN);
 
     @Test
     void everyFeatureMixinBelongsToADeclaredFeatureAndEveryFeatureHasOne() throws Exception {

@@ -20,7 +20,9 @@
     "double_chest_no_load.DoubleBlockCombinerMixin",
     "bee_hive_no_load.BeeMixin",
     "bee_hive_no_load.BeeBeeEnterHiveGoalMixin",
-    "vex_no_load.VexVexRandomMoveGoalMixin"
+    "vex_no_load.VexVexRandomMoveGoalMixin",
+    "skip_spawn_adjust_on_login.ServerPlayerMixin",
+    "skip_spawn_adjust_on_login.PlayerListMixin"
   ],
   "injectors": {
     "defaultRequire": 1
