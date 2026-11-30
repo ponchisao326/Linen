@@ -23,7 +23,8 @@
     "vex_no_load.VexVexRandomMoveGoalMixin",
     "skip_spawn_adjust_on_login.ServerPlayerMixin",
     "skip_spawn_adjust_on_login.PlayerListMixin",
-    "maps_no_load.MapItemMixin"
+    "maps_no_load.MapItemMixin",
+    "drop_game_events_from_unloaded.ServerLevelMixin"
   ],
   "injectors": {
     "defaultRequire": 1
