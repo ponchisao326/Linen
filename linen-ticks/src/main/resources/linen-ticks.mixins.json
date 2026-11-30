@@ -15,7 +15,9 @@
     "scheduled_tick_limits.ServerLevelMixin",
     "random_tick_rates.FarmBlockMixin",
     "random_tick_rates.SpreadingSnowyDirtBlockMixin",
-    "mob_spawner_tick_rate.BaseSpawnerMixin"
+    "mob_spawner_tick_rate.BaseSpawnerMixin",
+    "hopper_customisations.HopperBlockEntityAccessor",
+    "hopper_customisations.HopperBlockEntityMixin"
   ],
   "injectors": {
     "defaultRequire": 1

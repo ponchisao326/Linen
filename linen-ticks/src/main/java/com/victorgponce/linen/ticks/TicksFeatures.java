@@ -26,8 +26,12 @@ public final class TicksFeatures implements FeatureCatalog {
     public static final Setting<Integer> MOB_SPAWNER_RATE = Setting.integer("rate", SpawnerTickRate.VANILLA_RATE, SpawnerTickRate.DISABLED_RATE, Integer.MAX_VALUE);
     public static final Feature MOB_SPAWNER_TICK_RATE = Feature.behavior("ticks.mob-spawner-tick-rate", "Paper patch 0047 Configurable mob spawner tick rate").withSettings(MOB_SPAWNER_RATE);
 
+    public static final Setting<Integer> HOPPER_TICKS_PER_CHECK = Setting.integer("ticks-per-check", HopperTimings.VANILLA_CHECK_TICKS, 1, Integer.MAX_VALUE);
+    public static final Setting<Integer> HOPPER_TICKS_PER_TRANSFER = Setting.integer("ticks-per-transfer", HopperTimings.VANILLA_TRANSFER_TICKS, 1, Integer.MAX_VALUE);
+    public static final Feature HOPPER_CUSTOMISATIONS = Feature.behavior("ticks.hopper-customisations", "Spigot patch 0014 Hopper Customisations", "lithium").withSettings(HOPPER_TICKS_PER_CHECK, HOPPER_TICKS_PER_TRANSFER);
+
     @Override
     public List<Feature> features() {
-        return List.of(PROFILE_LOOKUP_EXECUTOR, BATCHED_BLOCK_ENTITY_REMOVAL, FARMLAND_WATER_LOOKUP, REDSTONE_TORCH_RING_LIST, HOPPER_TRANSFER_PREDICTION, SCHEDULED_TICK_LIMITS, RANDOM_TICK_RATES, MOB_SPAWNER_TICK_RATE);
+        return List.of(PROFILE_LOOKUP_EXECUTOR, BATCHED_BLOCK_ENTITY_REMOVAL, FARMLAND_WATER_LOOKUP, REDSTONE_TORCH_RING_LIST, HOPPER_TRANSFER_PREDICTION, SCHEDULED_TICK_LIMITS, RANDOM_TICK_RATES, MOB_SPAWNER_TICK_RATE, HOPPER_CUSTOMISATIONS);
     }
 }
