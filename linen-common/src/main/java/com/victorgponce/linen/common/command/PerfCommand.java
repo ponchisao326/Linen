@@ -2,6 +2,7 @@ package com.victorgponce.linen.common.command;
 
 import com.mojang.brigadier.Command;
 import com.mojang.brigadier.CommandDispatcher;
+import com.mojang.brigadier.builder.LiteralArgumentBuilder;
 import com.victorgponce.linen.common.Linen;
 import com.victorgponce.linen.common.concurrent.LinenExecutors;
 import com.victorgponce.linen.common.config.DecodedSettingValues;
@@ -17,23 +18,33 @@ import net.minecraft.commands.CommandSourceStack;
 import net.minecraft.commands.Commands;
 import net.minecraft.server.MinecraftServer;
 
+import java.util.List;
 import java.util.Map;
 import java.util.concurrent.CompletableFuture;
+import java.util.concurrent.CopyOnWriteArrayList;
+import java.util.function.Supplier;
 
 public final class PerfCommand {
 
     private static final String LITERAL = "perf";
     private static final int ADMIN_PERMISSION_LEVEL = 4;
     private static final String RELOAD_EXECUTOR = "reload";
+    private static final List<Supplier<LiteralArgumentBuilder<CommandSourceStack>>> SUBCOMMANDS = new CopyOnWriteArrayList<>();
 
     private PerfCommand() {
     }
 
+    public static void addSubcommand(Supplier<LiteralArgumentBuilder<CommandSourceStack>> subcommand) {
+        SUBCOMMANDS.add(subcommand);
+    }
+
     public static void register(CommandDispatcher<CommandSourceStack> dispatcher) {
-        dispatcher.register(Commands.literal(LITERAL)
+        LiteralArgumentBuilder<CommandSourceStack> perf = Commands.literal(LITERAL)
                 .requires(source -> source.hasPermission(ADMIN_PERMISSION_LEVEL))
                 .then(Commands.literal("status").executes(context -> showStatus(context.getSource())))
-                .then(Commands.literal("reload").executes(context -> reload(context.getSource()))));
+                .then(Commands.literal("reload").executes(context -> reload(context.getSource())));
+        SUBCOMMANDS.forEach(subcommand -> perf.then(subcommand.get()));
+        dispatcher.register(perf);
     }
 
     private static int showStatus(CommandSourceStack source) {
