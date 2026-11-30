@@ -4,12 +4,12 @@ import com.llamalad7.mixinextras.injector.wrapoperation.Operation;
 import com.llamalad7.mixinextras.injector.wrapoperation.WrapOperation;
 import com.llamalad7.mixinextras.sugar.Cancellable;
 import com.victorgponce.linen.chunkload.ChunkLoadHelper;
+import com.victorgponce.linen.chunkload.UnloadedFallbacks;
 import net.minecraft.core.BlockPos;
 import net.minecraft.world.entity.ai.goal.RemoveBlockGoal;
 import net.minecraft.world.level.BlockGetter;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.LevelReader;
-import net.minecraft.world.level.block.Blocks;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.chunk.ChunkAccess;
 import net.minecraft.world.level.chunk.status.ChunkStatus;
@@ -27,12 +27,12 @@ abstract class RemoveBlockGoalMixin {
             return original.call(level, pos);
         }
         cir.setReturnValue(null);
-        return Blocks.AIR.defaultBlockState();
+        return UnloadedFallbacks.absentBlock();
     }
 
     @WrapOperation(method = "getPosWithBlock", at = @At(value = "INVOKE", target = "Lnet/minecraft/world/level/BlockGetter;getBlockState(Lnet/minecraft/core/BlockPos;)Lnet/minecraft/world/level/block/state/BlockState;", ordinal = 1))
     private BlockState linen$skipUnloadedNeighbour(BlockGetter level, BlockPos pos, Operation<BlockState> original) {
-        return ChunkLoadHelper.canReadWithoutLoading(level, pos) ? original.call(level, pos) : Blocks.AIR.defaultBlockState();
+        return ChunkLoadHelper.canReadWithoutLoading(level, pos) ? original.call(level, pos) : UnloadedFallbacks.absentBlock();
     }
 
     @WrapOperation(method = "isValidTarget", at = @At(value = "INVOKE", target = "Lnet/minecraft/world/level/LevelReader;getChunk(IILnet/minecraft/world/level/chunk/status/ChunkStatus;Z)Lnet/minecraft/world/level/chunk/ChunkAccess;"))

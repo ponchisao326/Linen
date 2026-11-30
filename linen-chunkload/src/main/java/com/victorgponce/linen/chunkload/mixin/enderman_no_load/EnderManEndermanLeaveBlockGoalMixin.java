@@ -4,9 +4,9 @@ import com.llamalad7.mixinextras.injector.wrapoperation.Operation;
 import com.llamalad7.mixinextras.injector.wrapoperation.WrapOperation;
 import com.llamalad7.mixinextras.sugar.Cancellable;
 import com.victorgponce.linen.chunkload.ChunkLoadHelper;
+import com.victorgponce.linen.chunkload.UnloadedFallbacks;
 import net.minecraft.core.BlockPos;
 import net.minecraft.world.level.Level;
-import net.minecraft.world.level.block.Blocks;
 import net.minecraft.world.level.block.state.BlockState;
 import org.spongepowered.asm.mixin.Mixin;
 import org.spongepowered.asm.mixin.injection.At;
@@ -22,6 +22,6 @@ abstract class EnderManEndermanLeaveBlockGoalMixin {
             return original.call(level, pos);
         }
         ci.cancel();
-        return Blocks.AIR.defaultBlockState();
+        return UnloadedFallbacks.absentBlock();
     }
 }

@@ -5,8 +5,8 @@ import com.llamalad7.mixinextras.injector.wrapoperation.WrapOperation;
 import com.llamalad7.mixinextras.sugar.Local;
 import com.llamalad7.mixinextras.sugar.Share;
 import com.llamalad7.mixinextras.sugar.ref.LocalBooleanRef;
-import com.mojang.datafixers.util.Pair;
 import com.victorgponce.linen.chunkload.ChunkLoadHelper;
+import com.victorgponce.linen.chunkload.UnloadedFallbacks;
 import it.unimi.dsi.fastutil.shorts.Short2ObjectFunction;
 import it.unimi.dsi.fastutil.shorts.Short2ObjectMap;
 import net.minecraft.core.BlockPos;
@@ -14,12 +14,10 @@ import net.minecraft.core.Direction;
 import net.minecraft.world.level.BlockGetter;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.LevelReader;
-import net.minecraft.world.level.block.Blocks;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.material.FlowingFluid;
 import net.minecraft.world.level.material.Fluid;
 import net.minecraft.world.level.material.FluidState;
-import net.minecraft.world.level.material.Fluids;
 import org.spongepowered.asm.mixin.Mixin;
 import org.spongepowered.asm.mixin.Unique;
 import org.spongepowered.asm.mixin.injection.At;
@@ -32,12 +30,12 @@ abstract class FlowingFluidMixin {
     private BlockState linen$sideStateIfLoaded(Level level, BlockPos side, Operation<BlockState> original, @Share("unloaded") LocalBooleanRef unloaded) {
         boolean readable = ChunkLoadHelper.canReadWithoutLoading(level, side);
         unloaded.set(!readable);
-        return readable ? original.call(level, side) : Blocks.VOID_AIR.defaultBlockState();
+        return readable ? original.call(level, side) : UnloadedFallbacks.unloadedNeighbour();
     }
 
     @WrapOperation(method = "spreadToSides", at = @At(value = "INVOKE", target = "Lnet/minecraft/world/level/Level;getFluidState(Lnet/minecraft/core/BlockPos;)Lnet/minecraft/world/level/material/FluidState;"))
     private FluidState linen$sideFluidIfLoaded(Level level, BlockPos side, Operation<FluidState> original, @Share("unloaded") LocalBooleanRef unloaded) {
-        return unloaded.get() ? Fluids.EMPTY.defaultFluidState() : original.call(level, side);
+        return unloaded.get() ? UnloadedFallbacks.absentFluid() : original.call(level, side);
     }
 
     @WrapOperation(method = "spreadToSides", at = @At(value = "INVOKE", target = "Lnet/minecraft/world/level/material/FlowingFluid;canSpreadTo(Lnet/minecraft/world/level/BlockGetter;Lnet/minecraft/core/BlockPos;Lnet/minecraft/world/level/block/state/BlockState;Lnet/minecraft/core/Direction;Lnet/minecraft/core/BlockPos;Lnet/minecraft/world/level/block/state/BlockState;Lnet/minecraft/world/level/material/FluidState;Lnet/minecraft/world/level/material/Fluid;)Z"))
@@ -47,7 +45,7 @@ abstract class FlowingFluidMixin {
 
     @WrapOperation(method = "getNewLiquid", at = @At(value = "INVOKE", target = "Lnet/minecraft/world/level/Level;getBlockState(Lnet/minecraft/core/BlockPos;)Lnet/minecraft/world/level/block/state/BlockState;", ordinal = 0))
     private BlockState linen$horizontalSourceIfLoaded(Level level, BlockPos side, Operation<BlockState> original) {
-        return ChunkLoadHelper.canReadWithoutLoading(level, side) ? original.call(level, side) : Blocks.AIR.defaultBlockState();
+        return ChunkLoadHelper.canReadWithoutLoading(level, side) ? original.call(level, side) : UnloadedFallbacks.absentBlock();
     }
 
     @WrapOperation(method = "getSpread", at = @At(value = "INVOKE", target = "Lit/unimi/dsi/fastutil/shorts/Short2ObjectMap;computeIfAbsent(SLit/unimi/dsi/fastutil/shorts/Short2ObjectFunction;)Ljava/lang/Object;"))
@@ -57,7 +55,7 @@ abstract class FlowingFluidMixin {
 
     @WrapOperation(method = "getSpread", at = @At(value = "INVOKE", target = "Lnet/minecraft/world/level/material/FlowingFluid;getNewLiquid(Lnet/minecraft/world/level/Level;Lnet/minecraft/core/BlockPos;Lnet/minecraft/world/level/block/state/BlockState;)Lnet/minecraft/world/level/material/FluidState;"))
     private FluidState linen$noNewLiquidInUnloaded(FlowingFluid fluid, Level level, BlockPos side, BlockState sideState, Operation<FluidState> original, @Share("unloaded") LocalBooleanRef unloaded) {
-        return unloaded.get() ? Fluids.EMPTY.defaultFluidState() : original.call(fluid, level, side, sideState);
+        return unloaded.get() ? UnloadedFallbacks.absentFluid() : original.call(fluid, level, side, sideState);
     }
 
     @WrapOperation(method = "getSpread", at = @At(value = "INVOKE", target = "Lnet/minecraft/world/level/material/FlowingFluid;canPassThrough(Lnet/minecraft/world/level/BlockGetter;Lnet/minecraft/world/level/material/Fluid;Lnet/minecraft/core/BlockPos;Lnet/minecraft/world/level/block/state/BlockState;Lnet/minecraft/core/Direction;Lnet/minecraft/core/BlockPos;Lnet/minecraft/world/level/block/state/BlockState;Lnet/minecraft/world/level/material/FluidState;)Z"))
@@ -82,6 +80,6 @@ abstract class FlowingFluidMixin {
             return original.call(cache, key, compute);
         }
         unloaded.set(true);
-        return Pair.of(Blocks.VOID_AIR.defaultBlockState(), Fluids.EMPTY.defaultFluidState());
+        return UnloadedFallbacks.unloadedNeighbourCacheEntry();
     }
 }
