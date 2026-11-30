@@ -18,8 +18,13 @@ public final class TicksFeatures implements FeatureCatalog {
     public static final Setting<Integer> MAX_FLUID_TICKS = Setting.integer("max-fluid-ticks", ScheduledTickBudgets.VANILLA_LIMIT, 1, Integer.MAX_VALUE);
     public static final Feature SCHEDULED_TICK_LIMITS = Feature.behavior("ticks.scheduled-tick-limits", "Paper patch 0938 Configurable max block and fluid ticks").withSettings(MAX_BLOCK_TICKS, MAX_FLUID_TICKS);
 
+    public static final Setting<Integer> GRASS_SPREAD_RATE = Setting.integer("grass-spread", RandomTickRates.VANILLA_RATE, 0, Integer.MAX_VALUE);
+    public static final Setting<Integer> WET_FARMLAND_RATE = Setting.integer("wet-farmland", RandomTickRates.VANILLA_RATE, 0, Integer.MAX_VALUE);
+    public static final Setting<Integer> DRY_FARMLAND_RATE = Setting.integer("dry-farmland", RandomTickRates.VANILLA_RATE, 0, Integer.MAX_VALUE);
+    public static final Feature RANDOM_TICK_RATES = Feature.behavior("ticks.random-tick-rates", "Paper patch 0084 Configurable random tick rates for blocks").withSettings(GRASS_SPREAD_RATE, WET_FARMLAND_RATE, DRY_FARMLAND_RATE);
+
     @Override
     public List<Feature> features() {
-        return List.of(PROFILE_LOOKUP_EXECUTOR, BATCHED_BLOCK_ENTITY_REMOVAL, FARMLAND_WATER_LOOKUP, REDSTONE_TORCH_RING_LIST, HOPPER_TRANSFER_PREDICTION, SCHEDULED_TICK_LIMITS);
+        return List.of(PROFILE_LOOKUP_EXECUTOR, BATCHED_BLOCK_ENTITY_REMOVAL, FARMLAND_WATER_LOOKUP, REDSTONE_TORCH_RING_LIST, HOPPER_TRANSFER_PREDICTION, SCHEDULED_TICK_LIMITS, RANDOM_TICK_RATES);
     }
 }

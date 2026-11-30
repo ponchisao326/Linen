@@ -12,7 +12,9 @@
     "profile_lookup_executor.GameProfileCacheMixin",
     "profile_lookup_executor.SkullBlockEntityMixin",
     "redstone_torch_ring_list.RedstoneTorchBlockMixin",
-    "scheduled_tick_limits.ServerLevelMixin"
+    "scheduled_tick_limits.ServerLevelMixin",
+    "random_tick_rates.FarmBlockMixin",
+    "random_tick_rates.SpreadingSnowyDirtBlockMixin"
   ],
   "injectors": {
     "defaultRequire": 1
