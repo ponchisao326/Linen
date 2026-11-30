@@ -1,0 +1,21 @@
+{
+  "required": true,
+  "package": "com.victorgponce.linen.spawning.mixin",
+  "compatibilityLevel": "JAVA_21",
+  "plugin": "com.victorgponce.linen.common.feature.FeatureMixinPlugin",
+  "mixins": [
+    "mob_spawn_range.ServerChunkCacheMixin",
+    "per_dimension_distances.PlayerListMixin",
+    "per_dimension_distances.ServerLevelMixin",
+    "per_dimension_distances.ServerPlayerMixin",
+    "per_player_mob_caps.NaturalSpawnerMixin",
+    "per_player_mob_caps.ServerChunkCacheMixin",
+    "per_player_mob_caps.SpawnStateAccessor"
+  ],
+  "injectors": {
+    "defaultRequire": 1
+  },
+  "overwrites": {
+    "requireAnnotations": true
+  }
+}

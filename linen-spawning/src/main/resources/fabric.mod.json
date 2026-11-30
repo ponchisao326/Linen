@@ -1,0 +1,27 @@
+{
+  "schemaVersion": 1,
+  "id": "linen-spawning",
+  "version": "${version}",
+  "name": "Linen Spawning",
+  "description": "Opt-in spawning and per dimension distance settings from Paper and Spigot",
+  "license": "GPL-3.0-only",
+  "environment": "server",
+  "entrypoints": {
+    "main": [
+      "com.victorgponce.linen.spawning.LinenSpawning"
+    ],
+    "linen:features": [
+      "com.victorgponce.linen.spawning.SpawningFeatures"
+    ]
+  },
+  "mixins": [
+    "linen-spawning.mixins.json"
+  ],
+  "depends": {
+    "fabricloader": ">=0.16.0",
+    "minecraft": "1.21.1",
+    "java": ">=21",
+    "fabric-api": "*",
+    "linen-common": "*"
+  }
+}
