@@ -14,7 +14,8 @@
     "redstone_torch_ring_list.RedstoneTorchBlockMixin",
     "scheduled_tick_limits.ServerLevelMixin",
     "random_tick_rates.FarmBlockMixin",
-    "random_tick_rates.SpreadingSnowyDirtBlockMixin"
+    "random_tick_rates.SpreadingSnowyDirtBlockMixin",
+    "mob_spawner_tick_rate.BaseSpawnerMixin"
   ],
   "injectors": {
     "defaultRequire": 1
