@@ -11,6 +11,8 @@
     "compact_compound_tag.CompoundTagAccessor",
     "compact_compound_tag.CompoundTagMixin",
     "compact_compound_tag.CompoundTagTypeMixin",
+    "login_failure_cleanup.PlayerListAccessor",
+    "login_failure_cleanup.ServerConfigurationPacketListenerImplMixin",
     "map_holder_cleanup.DimensionDataStorageAccessor",
     "map_holder_cleanup.MapItemSavedDataAccessor"
   ],
