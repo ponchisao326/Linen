@@ -48,6 +48,11 @@ These numbers come from Linen's own bench (`tools/bench`), on one machine:
 | Moonrise + Linen | 20.0 | 0.70 | 35.3 |
 | Moonrise + Lithium + FerriteCore + Linen | 20.0 | 0.70 | 34.5 |
 
+Tested on:
+
+- MacBook Pro (Mac17,9), Apple M5 Pro with 15 cores (5 Super and 10 Performance), 48 GB memory, macOS 27.0 (26A428), on AC power.
+- Server JVM: Eclipse Adoptium Temurin 25.0.4.1, G1 GC, 12 GB maximum heap.
+
 How to read this:
 
 - **Vanilla saturates.** With 100 spread-out players its server thread maxes out and the server falls to about 13 TPS.
