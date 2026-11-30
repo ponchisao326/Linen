@@ -4,6 +4,9 @@
   "compatibilityLevel": "JAVA_21",
   "plugin": "com.victorgponce.linen.common.feature.FeatureMixinPlugin",
   "mixins": [
+    "async_mob_spawning.ServerChunkCacheMixin",
+    "async_mob_spawning.ServerLevelMixin",
+    "async_mob_spawning.SpawnStateAccessor",
     "mob_spawn_range.ServerChunkCacheMixin",
     "per_dimension_distances.PlayerListMixin",
     "per_dimension_distances.ServerLevelMixin",

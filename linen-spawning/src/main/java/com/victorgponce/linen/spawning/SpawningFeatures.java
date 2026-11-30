@@ -20,10 +20,11 @@ public final class SpawningFeatures implements FeatureCatalog {
             .withSettings(OVERWORLD_VIEW_DISTANCE, OVERWORLD_SIMULATION_DISTANCE, NETHER_VIEW_DISTANCE, NETHER_SIMULATION_DISTANCE, END_VIEW_DISTANCE, END_SIMULATION_DISTANCE);
     public static final Feature MOB_SPAWN_RANGE = Feature.behavior("spawning.mob-spawn-range", "Spigot patch 0009 Fix Mob Spawning Relative to View Distance").withSettings(MOB_SPAWN_RANGE_CHUNKS);
     public static final Feature PER_PLAYER_MOB_CAPS = Feature.behavior("spawning.per-player-mob-caps", "Paper patch 0991 Optional per player mob spawns");
+    public static final Feature ASYNC_MOB_SPAWNING = Feature.behavior("spawning.async-mob-spawning", "Pufferfish patch Optimize mob spawning from Leaf patch 0007", "c2me");
 
     @Override
     public List<Feature> features() {
-        return List.of(PER_DIMENSION_DISTANCES, MOB_SPAWN_RANGE, PER_PLAYER_MOB_CAPS);
+        return List.of(PER_DIMENSION_DISTANCES, MOB_SPAWN_RANGE, PER_PLAYER_MOB_CAPS, ASYNC_MOB_SPAWNING);
     }
 
     private static Setting<Integer> distance(String key) {
