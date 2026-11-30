@@ -7,6 +7,9 @@
   "license": "GPL-3.0-only",
   "environment": "server",
   "entrypoints": {
+    "main": [
+      "com.victorgponce.linen.network.LinenNetwork"
+    ],
     "linen:features": [
       "com.victorgponce.linen.network.NetworkFeatures"
     ]

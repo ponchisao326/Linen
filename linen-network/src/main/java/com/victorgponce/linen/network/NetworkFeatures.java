@@ -25,6 +25,9 @@ public final class NetworkFeatures implements FeatureCatalog {
     public static final Setting<Double> PLACE_RECIPE_LIMIT_MAX_RATE = Setting.decimal("place-recipe-max-packet-rate", 5.0, 0.0, MAX_PACKET_RATE);
     public static final Setting<Boolean> PLACE_RECIPE_LIMIT_KICK = Setting.flag("place-recipe-kick", false);
 
+    public static final Setting<Boolean> LAG_COMPENSATE_BLOCK_BREAKING = Setting.flag("block-breaking", true);
+    public static final Setting<Boolean> LAG_COMPENSATE_EATING = Setting.flag("eating", true);
+
     public static final Feature SKIP_CLOSED_CHANNEL_DECODE = Feature.parity("network.skip-closed-channel-decode", "Paper patch 0389 Optimize NetworkManager Exception Handling");
     public static final Feature CLEAR_PENDING_ACTIONS = Feature.parity("network.clear-pending-actions", "Spigot patch 0068 Clear Packet Queue on Disconnect");
     public static final Feature FAST_VARINTS = Feature.parity("network.fast-varints", "Paper patch 0896 Optimize VarInts");
@@ -37,10 +40,12 @@ public final class NetworkFeatures implements FeatureCatalog {
     public static final Feature TRACKED_ITEM_FRAME_MAPS = Feature.behavior("network.tracked-item-frame-maps", "Paper patch 0827 Only tick item frames if players can see it");
     public static final Feature PACKET_LIMITER = Feature.behavior("network.packet-limiter", "Paper patch 0612 Add packet limiter config")
             .withSettings(PACKET_LIMIT_INTERVAL, PACKET_LIMIT_MAX_RATE, PLACE_RECIPE_LIMIT_INTERVAL, PLACE_RECIPE_LIMIT_MAX_RATE, PLACE_RECIPE_LIMIT_KICK);
+    public static final Feature LAG_COMPENSATION = Feature.behavior("network.lag-compensation", "Paper patch 1026 Lag compensation ticks")
+            .withSettings(LAG_COMPENSATE_BLOCK_BREAKING, LAG_COMPENSATE_EATING);
 
     @Override
     public List<Feature> features() {
         return List.of(SKIP_CLOSED_CHANNEL_DECODE, CLEAR_PENDING_ACTIONS, NON_BLOCKING_DISCONNECT, FAST_VARINTS, AUTHENTICATOR_POOL, QUEUED_CONNECTION_ADD, MAP_DECORATION_DIRTY_CHECK,
-                ENTITY_TRACKING_RANGE, TRACKED_ITEM_FRAME_MAPS, PACKET_LIMITER);
+                ENTITY_TRACKING_RANGE, TRACKED_ITEM_FRAME_MAPS, PACKET_LIMITER, LAG_COMPENSATION);
     }
 }
