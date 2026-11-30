@@ -13,7 +13,9 @@
     "queued_connection_add.ServerConnectionListenerMixin",
     "skip_closed_channel_decode.Varint21FrameDecoderMixin",
     "entity_tracking_range.ChunkMapMixin",
-    "entity_tracking_range.TrackedEntityMixin"
+    "entity_tracking_range.TrackedEntityMixin",
+    "tracked_item_frame_maps.ServerEntityMixin",
+    "tracked_item_frame_maps.TrackedEntityMixin"
   ],
   "injectors": {
     "defaultRequire": 1

@@ -26,10 +26,11 @@ public final class NetworkFeatures implements FeatureCatalog {
     public static final Feature MAP_DECORATION_DIRTY_CHECK = Feature.parity("network.map-decoration-dirty-check", "Paper patch 0985 Improve Maps in item frames performance and bug fixes");
     public static final Feature ENTITY_TRACKING_RANGE = Feature.behavior("network.entity-tracking-range", "Spigot patch 0013 Entity Tracking Ranges and Paper patch 0309 Tracking Range Improvements")
             .withSettings(TRACKING_RANGE_PLAYERS, TRACKING_RANGE_ANIMALS, TRACKING_RANGE_MONSTERS, TRACKING_RANGE_MISC, TRACKING_RANGE_DISPLAY, TRACKING_RANGE_OTHER);
+    public static final Feature TRACKED_ITEM_FRAME_MAPS = Feature.behavior("network.tracked-item-frame-maps", "Paper patch 0827 Only tick item frames if players can see it");
 
     @Override
     public List<Feature> features() {
         return List.of(SKIP_CLOSED_CHANNEL_DECODE, CLEAR_PENDING_ACTIONS, NON_BLOCKING_DISCONNECT, FAST_VARINTS, AUTHENTICATOR_POOL, QUEUED_CONNECTION_ADD, MAP_DECORATION_DIRTY_CHECK,
-                ENTITY_TRACKING_RANGE);
+                ENTITY_TRACKING_RANGE, TRACKED_ITEM_FRAME_MAPS);
     }
 }
