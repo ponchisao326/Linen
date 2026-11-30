@@ -9,6 +9,6 @@ public final class LinenEntities implements ModInitializer {
 
     @Override
     public void onInitialize() {
-        RuntimeFeatures.installApplied(List.of(new PlayerIndexAudit(), new ExposureCacheReset()));
+        RuntimeFeatures.installApplied(List.of(new PlayerIndexAudit(), new ExposureCacheReset(), new NearbyPlayerIndexAudit()));
     }
 }

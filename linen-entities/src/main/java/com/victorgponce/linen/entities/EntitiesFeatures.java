@@ -17,9 +17,10 @@ public final class EntitiesFeatures implements FeatureCatalog {
     public static final Feature EXPLOSION_EXPOSURE_ONCE = Feature.parity("entities.explosion-exposure-once", "Paper patch 0981 Moonrise optimisation patches", "moonrise");
     public static final Feature EXPLOSION_EXPOSURE_CACHE = Feature.behavior("entities.explosion-exposure-cache", "Paper patch 0043 Optimize explosions", "moonrise");
     public static final Feature STREAMLESS_GATE_BEHAVIOR = Feature.parity("entities.streamless-gate-behavior", "Paper patch 1003 Remove streams from hot code", "lithium");
+    public static final Feature NEARBY_PLAYER_INDEX = Feature.parity("entities.nearby-player-index", "Paper unapplied patch 1036 Optimise nearby player retrieval");
 
     @Override
     public List<Feature> features() {
-        return List.of(VILLAGER_BED_DISTANCE, PASSENGER_SHORTCUTS, INDEXED_PLAYER_LOOKUP, STREAMLESS_GATE_BEHAVIOR, WANTED_ITEM_SENSOR, DIRECT_LINE_OF_SIGHT, NEAREST_ENTITY_DISTANCE_FIRST, EXPLOSION_EXPOSURE_ONCE, EXPLOSION_EXPOSURE_CACHE);
+        return List.of(VILLAGER_BED_DISTANCE, PASSENGER_SHORTCUTS, INDEXED_PLAYER_LOOKUP, STREAMLESS_GATE_BEHAVIOR, WANTED_ITEM_SENSOR, DIRECT_LINE_OF_SIGHT, NEAREST_ENTITY_DISTANCE_FIRST, EXPLOSION_EXPOSURE_ONCE, EXPLOSION_EXPOSURE_CACHE, NEARBY_PLAYER_INDEX);
     }
 }
