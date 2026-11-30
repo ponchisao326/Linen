@@ -26,7 +26,16 @@
     "poi_search.PoiManagerMixin",
     "poi_search.PoiRecordAccessor",
     "poi_search.PoiSectionAccessor",
-    "poi_search.PortalForcerMixin"
+    "poi_search.PortalForcerMixin",
+    "activation_range.AbstractArrowAccessor",
+    "activation_range.EntityMixin",
+    "activation_range.ItemEntityAccessor",
+    "activation_range.LivingEntityAccessor",
+    "activation_range.MobAccessor",
+    "activation_range.PistonMovingBlockEntityMixin",
+    "activation_range.ServerLevelMixin",
+    "activation_range.VillagerAccessor",
+    "activation_range.VillagerMixin"
   ],
   "injectors": {
     "defaultRequire": 1

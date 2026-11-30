@@ -1,0 +1,21 @@
+package com.victorgponce.linen.entities;
+
+public enum ImmunityFact {
+    ON_FIRE,
+    PUSHED_BY_WATER,
+    ON_GROUND,
+    MOVING_HORIZONTALLY,
+    ARROW,
+    ARROW_IN_GROUND,
+    BUSY,
+    TARGETING,
+    ANGRY_BEE,
+    VILLAGER_PANICKING,
+    VILLAGER_WORKING,
+    LLAMA_IN_CARAVAN,
+    BREEDING_ANIMAL,
+    SHEARED_SHEEP,
+    IGNITED_CREEPER,
+    RUNNING_TARGET_GOALS,
+    EXPERIENCE_ORB
+}
