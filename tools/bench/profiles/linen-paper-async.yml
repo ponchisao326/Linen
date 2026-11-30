@@ -1,0 +1,39 @@
+safe-mode: false
+features:
+  datafix:
+    data-converter:
+      apply: on
+  entities:
+    async-pathfinding:
+      apply: on
+    activation-range:
+      apply: on
+  io:
+    incremental-chunk-autosave:
+      apply: on
+    incremental-player-autosave:
+      apply: on
+  limits:
+    entity-collision-cap:
+      apply: on
+    tnt-tick-limit:
+      apply: on
+  network:
+    entity-tracking-range:
+      apply: on
+    lag-compensation:
+      apply: on
+    packet-limiter:
+      apply: on
+    tracked-item-frame-maps:
+      apply: on
+  spawning:
+    async-mob-spawning:
+      apply: on
+    mob-spawn-range:
+      apply: on
+    per-player-mob-caps:
+      apply: on
+  ticks:
+    hopper-cooldown-when-full:
+      apply: on
