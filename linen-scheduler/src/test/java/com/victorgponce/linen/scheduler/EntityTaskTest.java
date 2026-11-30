@@ -118,6 +118,46 @@ class EntityTaskTest {
     }
 
     @Test
+    void aTaskThatMovesItsEntityKeepsEveryTaskOnTheReplacement() {
+        FakeEntity copy = new FakeEntity("zombie copy", FakeWorld.NETHER);
+        this.scheduler.scheduleEntity(this.zombie, (entity, handle) -> {
+            this.ran.add("mover on " + entity);
+            if (entity == this.zombie) {
+                this.scheduler.entityUnloaded(this.zombie);
+                this.zombie.removed = true;
+                this.scheduler.entityReplaced(this.zombie, copy);
+            }
+        }, entity -> this.retired.add("mover"), TickTiming.fixedRate(1, 1));
+        this.schedule("same tick", 1);
+
+        this.tick(2);
+
+        assertEquals(List.of("mover on zombie", "same tick on zombie copy", "mover on zombie copy"), this.ran);
+        assertEquals(List.of(), this.retired);
+        assertEquals(1, this.scheduler.trackedEntities());
+    }
+
+    @Test
+    void aTaskThatMovesItsEntityOntoOneWithTasksMergesBothSchedules() {
+        FakeEntity copy = new FakeEntity("zombie copy", FakeWorld.NETHER);
+        this.scheduler.scheduleEntity(copy, (entity, handle) -> this.ran.add("copy task on " + entity), null, TickTiming.once(2));
+        this.scheduler.scheduleEntity(this.zombie, (entity, handle) -> {
+            this.ran.add("mover on " + entity);
+            if (entity == this.zombie) {
+                this.zombie.removed = true;
+                this.scheduler.entityReplaced(this.zombie, copy);
+            }
+        }, entity -> this.retired.add("mover"), TickTiming.fixedRate(1, 1));
+        this.schedule("same tick", 1);
+
+        this.tick(2);
+
+        assertEquals(List.of("mover on zombie", "same tick on zombie copy", "copy task on zombie copy", "mover on zombie copy"), this.ran);
+        assertEquals(List.of(), this.retired);
+        assertEquals(1, this.scheduler.trackedEntities());
+    }
+
+    @Test
     void aTaskThatRemovesItsEntityRetiresTheRest() {
         this.scheduler.scheduleEntity(this.zombie, (entity, handle) -> {
             this.ran.add("killer");
