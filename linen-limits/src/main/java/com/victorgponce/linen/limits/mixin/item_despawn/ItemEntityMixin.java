@@ -1,6 +1,7 @@
 package com.victorgponce.linen.limits.mixin.item_despawn;
 
 import com.llamalad7.mixinextras.injector.ModifyExpressionValue;
+import com.victorgponce.linen.common.entity.ItemDespawnAge;
 import com.victorgponce.linen.common.feature.Setting;
 import com.victorgponce.linen.limits.ItemDespawn;
 import com.victorgponce.linen.limits.ItemDespawnRates;
@@ -14,10 +15,15 @@ import org.spongepowered.asm.mixin.injection.callback.CallbackInfo;
 
 // Spigot patch 0010 Item Despawn Rate and Paper patch 0308 Alternative item despawn rate in ItemEntity
 @Mixin(ItemEntity.class)
-abstract class ItemEntityMixin {
+abstract class ItemEntityMixin implements ItemDespawnAge {
 
     @Unique
     private Setting<Integer> linen$itemRate;
+
+    @Override
+    public int linen$despawnAge() {
+        return ItemDespawn.rate(this.linen$itemRate);
+    }
 
     @Inject(method = "setItem", at = @At("TAIL"))
     private void linen$resolveItemRate(ItemStack stack, CallbackInfo ci) {

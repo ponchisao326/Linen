@@ -1,5 +1,6 @@
 package com.victorgponce.linen.entities;
 
+import com.victorgponce.linen.common.entity.ItemDespawnAge;
 import com.victorgponce.linen.entities.mixin.activation_range.AbstractArrowAccessor;
 import com.victorgponce.linen.entities.mixin.activation_range.ItemEntityAccessor;
 import com.victorgponce.linen.entities.mixin.activation_range.MobAccessor;
@@ -95,7 +96,8 @@ public final class InactiveTicks {
         if (item.getAge() != INFINITE_LIFETIME) {
             accessor.linen$setAge(item.getAge() + 1);
         }
-        if (item.getAge() >= ITEM_LIFETIME) {
+        int lifetime = item instanceof ItemDespawnAge configured ? configured.linen$despawnAge() : ITEM_LIFETIME;
+        if (item.getAge() >= lifetime) {
             item.discard();
         }
     }
