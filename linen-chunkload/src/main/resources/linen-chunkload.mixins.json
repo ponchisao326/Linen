@@ -6,7 +6,8 @@
   "mixins": [
     "ChunkMapAccessor",
     "ServerChunkCacheAccessor",
-    "strict_has_chunk.ServerChunkCacheMixin"
+    "strict_has_chunk.ServerChunkCacheMixin",
+    "dynamic_listener_no_sync_load.DynamicGameEventListenerMixin"
   ],
   "injectors": {
     "defaultRequire": 1
