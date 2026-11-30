@@ -1,0 +1,33 @@
+dependencies {
+    compileOnly "org.checkerframework:checker-qual:3.33.0"
+}
+
+tasks.withType(Test).configureEach {
+    def runDirectory = layout.buildDirectory.dir("test-run").get().asFile
+    workingDir = runDirectory
+    doFirst {
+        runDirectory.mkdirs()
+    }
+}
+
+test {
+    filter {
+        excludeTestsMatching "*FallbackTest"
+    }
+}
+
+def fallbackTest = tasks.register("fallbackTest", Test) {
+    description = "Runs the fallback tests with the Velocity natives disabled"
+    group = "verification"
+    testClassesDirs = sourceSets.test.output.classesDirs
+    classpath = sourceSets.test.runtimeClasspath
+    useJUnitPlatform()
+    systemProperty "velocity.natives-disabled", "true"
+    filter {
+        includeTestsMatching "*FallbackTest"
+    }
+}
+
+tasks.named("check") {
+    dependsOn fallbackTest
+}

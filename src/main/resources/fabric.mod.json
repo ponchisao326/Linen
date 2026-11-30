@@ -20,6 +20,7 @@
     "linen-network": "*",
     "linen-misc": "*",
     "linen-worldgen": "*",
-    "linen-datafix": "*"
+    "linen-datafix": "*",
+    "linen-natives": "*"
   }
 }

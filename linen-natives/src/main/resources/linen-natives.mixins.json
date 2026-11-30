@@ -1,0 +1,19 @@
+{
+  "required": true,
+  "package": "com.victorgponce.linen.natives.mixin",
+  "compatibilityLevel": "JAVA_21",
+  "plugin": "com.victorgponce.linen.common.feature.FeatureMixinPlugin",
+  "mixins": [
+    "velocity_cipher.ConnectionAccessor",
+    "velocity_cipher.ServerLoginPacketListenerImplMixin",
+    "velocity_compression.CompressionDecoderAccessor",
+    "velocity_compression.CompressionEncoderAccessor",
+    "velocity_compression.ConnectionMixin"
+  ],
+  "injectors": {
+    "defaultRequire": 1
+  },
+  "overwrites": {
+    "requireAnnotations": true
+  }
+}
