@@ -4,7 +4,8 @@
   "compatibilityLevel": "JAVA_21",
   "plugin": "com.victorgponce.linen.common.feature.FeatureMixinPlugin",
   "mixins": [
-    "lazy_criterion_context.SimpleCriterionTriggerMixin"
+    "lazy_criterion_context.SimpleCriterionTriggerMixin",
+    "data_storage_lock.DimensionDataStorageMixin"
   ],
   "injectors": {
     "defaultRequire": 1

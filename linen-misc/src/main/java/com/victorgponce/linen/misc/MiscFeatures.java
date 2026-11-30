@@ -8,9 +8,10 @@ import java.util.List;
 public final class MiscFeatures implements FeatureCatalog {
 
     public static final Feature LAZY_CRITERION_CONTEXT = Feature.parity("misc.lazy-criterion-context", "Paper patch 0906 Lazily create LootContext for criterions");
+    public static final Feature DATA_STORAGE_LOCK = Feature.parity("misc.data-storage-lock", "Folia patch 0003 Threaded Regions");
 
     @Override
     public List<Feature> features() {
-        return List.of(LAZY_CRITERION_CONTEXT);
+        return List.of(LAZY_CRITERION_CONTEXT, DATA_STORAGE_LOCK);
     }
 }
