@@ -35,7 +35,15 @@
     "activation_range.PistonMovingBlockEntityMixin",
     "activation_range.ServerLevelMixin",
     "activation_range.VillagerAccessor",
-    "activation_range.VillagerMixin"
+    "activation_range.VillagerMixin",
+    "async_pathfinding.LevelChunkMixin",
+    "async_pathfinding.NodeEvaluatorAccessor",
+    "async_pathfinding.PathFinderAccessor",
+    "async_pathfinding.PathMixin",
+    "async_pathfinding.PathNavigationMixin",
+    "async_pathfinding.PathfindingContextMixin",
+    "async_pathfinding.WalkNodeEvaluatorAccessor",
+    "async_pathfinding.WalkNodeEvaluatorMixin"
   ],
   "injectors": {
     "defaultRequire": 1

@@ -22,9 +22,10 @@ public final class EntitiesFeatures implements FeatureCatalog {
     public static final Feature POI_SEARCH_SKIP_UNREAD_COLUMNS = Feature.behavior("entities.poi-search-skip-unread-columns", "Paper patch 1011 Optimise general POI access", "moonrise", "lithium");
     public static final Feature POI_SEARCH_PORTAL_NO_FULL_LOAD = Feature.behavior("entities.poi-search-portal-no-full-load", "Paper patch 1011 Optimise general POI access", "moonrise", "lithium");
     public static final Feature ACTIVATION_RANGE = Feature.behavior("entities.activation-range", "Spigot patch 0011 Entity Activation Range", "servercore").withSettings(ActivationRangeSettings.all());
+    public static final Feature ASYNC_PATHFINDING = Feature.behavior("entities.async-pathfinding", "Leaf patch 0040 Petal Async Pathfinding").withSettings(AsyncPathfindingSettings.all());
 
     @Override
     public List<Feature> features() {
-        return List.of(VILLAGER_BED_DISTANCE, PASSENGER_SHORTCUTS, INDEXED_PLAYER_LOOKUP, STREAMLESS_GATE_BEHAVIOR, WANTED_ITEM_SENSOR, DIRECT_LINE_OF_SIGHT, NEAREST_ENTITY_DISTANCE_FIRST, EXPLOSION_EXPOSURE_ONCE, EXPLOSION_EXPOSURE_CACHE, NEARBY_PLAYER_INDEX, POI_SEARCH, POI_SEARCH_SKIP_UNREAD_COLUMNS, POI_SEARCH_PORTAL_NO_FULL_LOAD, ACTIVATION_RANGE);
+        return List.of(VILLAGER_BED_DISTANCE, PASSENGER_SHORTCUTS, INDEXED_PLAYER_LOOKUP, STREAMLESS_GATE_BEHAVIOR, WANTED_ITEM_SENSOR, DIRECT_LINE_OF_SIGHT, NEAREST_ENTITY_DISTANCE_FIRST, EXPLOSION_EXPOSURE_ONCE, EXPLOSION_EXPOSURE_CACHE, NEARBY_PLAYER_INDEX, POI_SEARCH, POI_SEARCH_SKIP_UNREAD_COLUMNS, POI_SEARCH_PORTAL_NO_FULL_LOAD, ACTIVATION_RANGE, ASYNC_PATHFINDING);
     }
 }
