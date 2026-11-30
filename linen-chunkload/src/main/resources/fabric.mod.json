@@ -1,0 +1,24 @@
+{
+  "schemaVersion": 1,
+  "id": "linen-chunkload",
+  "version": "${version}",
+  "name": "Linen Chunkload",
+  "description": "Paper fixes that stop goals, fluids, players and game events from loading chunks synchronously",
+  "license": "GPL-3.0-only",
+  "environment": "server",
+  "entrypoints": {
+    "linen:features": [
+      "com.victorgponce.linen.chunkload.ChunkloadFeatures"
+    ]
+  },
+  "mixins": [
+    "linen-chunkload.mixins.json"
+  ],
+  "depends": {
+    "fabricloader": ">=0.16.0",
+    "minecraft": "1.21.1",
+    "java": ">=21",
+    "fabric-api": "*",
+    "linen-common": "*"
+  }
+}

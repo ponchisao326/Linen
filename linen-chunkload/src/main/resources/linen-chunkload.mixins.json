@@ -1,0 +1,17 @@
+{
+  "required": true,
+  "package": "com.victorgponce.linen.chunkload.mixin",
+  "compatibilityLevel": "JAVA_21",
+  "plugin": "com.victorgponce.linen.common.feature.FeatureMixinPlugin",
+  "mixins": [
+    "ChunkMapAccessor",
+    "ServerChunkCacheAccessor",
+    "strict_has_chunk.ServerChunkCacheMixin"
+  ],
+  "injectors": {
+    "defaultRequire": 1
+  },
+  "overwrites": {
+    "requireAnnotations": true
+  }
+}

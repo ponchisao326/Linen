@@ -25,6 +25,7 @@
     "linen-limits": "*",
     "linen-spawning": "*",
     "linen-threading": "*",
-    "linen-scheduler": "*"
+    "linen-scheduler": "*",
+    "linen-chunkload": "*"
   }
 }
