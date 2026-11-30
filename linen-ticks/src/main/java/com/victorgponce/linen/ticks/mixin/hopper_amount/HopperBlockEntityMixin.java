@@ -27,13 +27,13 @@ abstract class HopperBlockEntityMixin {
         return HopperSettings.itemsPerTransfer();
     }
 
-    @WrapOperation(method = {"ejectItems", "tryTakeInItemFromSlot"}, at = @At(value = "INVOKE", target = "Lnet/minecraft/world/level/block/entity/HopperBlockEntity;addItem(Lnet/minecraft/world/Container;Lnet/minecraft/world/Container;Lnet/minecraft/world/item/ItemStack;Lnet/minecraft/core/Direction;)Lnet/minecraft/world/item/ItemStack;"))
+    @WrapOperation(method = {"ejectItems", "tryTakeInItemFromSlot"}, at = @At(value = "INVOKE", target = "Lnet/minecraft/world/level/block/entity/HopperBlockEntity;addItem(Lnet/minecraft/world/Container;Lnet/minecraft/world/Container;Lnet/minecraft/world/item/ItemStack;Lnet/minecraft/core/Direction;)Lnet/minecraft/world/item/ItemStack;"), require = 2)
     private static ItemStack linen$settlePartialTransfer(Container source, Container destination, ItemStack moved, Direction face, Operation<ItemStack> original, @Local(ordinal = 0) ItemStack slotStack, @Local(ordinal = 0) int slot, @Local(ordinal = 1) int count) {
         int taken = moved.getCount();
         return HopperAmounts.settle(source, slot, slotStack, count, HopperSettings.itemsPerTransfer(), taken, original.call(source, destination, moved, face));
     }
 
-    @WrapOperation(method = "addItem(Lnet/minecraft/world/Container;Lnet/minecraft/world/Container;Lnet/minecraft/world/item/ItemStack;Lnet/minecraft/core/Direction;)Lnet/minecraft/world/item/ItemStack;", at = @At(value = "INVOKE", target = "Lnet/minecraft/world/level/block/entity/HopperBlockEntity;tryMoveInItem(Lnet/minecraft/world/Container;Lnet/minecraft/world/Container;Lnet/minecraft/world/item/ItemStack;ILnet/minecraft/core/Direction;)Lnet/minecraft/world/item/ItemStack;"))
+    @WrapOperation(method = "addItem(Lnet/minecraft/world/Container;Lnet/minecraft/world/Container;Lnet/minecraft/world/item/ItemStack;Lnet/minecraft/core/Direction;)Lnet/minecraft/world/item/ItemStack;", at = @At(value = "INVOKE", target = "Lnet/minecraft/world/level/block/entity/HopperBlockEntity;tryMoveInItem(Lnet/minecraft/world/Container;Lnet/minecraft/world/Container;Lnet/minecraft/world/item/ItemStack;ILnet/minecraft/core/Direction;)Lnet/minecraft/world/item/ItemStack;"), require = 2)
     private static ItemStack linen$moveWithinStackLimit(Container from, Container to, ItemStack stack, int slot, Direction face, Operation<ItemStack> original) {
         if (!HopperAmounts.splitsAt(to, stack, slot, face, HopperSettings.itemsPerTransfer(), HopperBlockEntityAccessor::linen$canPlaceAmount)) {
             return original.call(from, to, stack, slot, face);

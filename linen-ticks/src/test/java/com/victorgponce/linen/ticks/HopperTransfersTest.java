@@ -124,6 +124,21 @@ class HopperTransfersTest {
     }
 
     @Test
+    void leavesARejectedPullCooledDownAfterTheEmulation() {
+        HopperBlockEntity full = hopper();
+        for (int slot = 0; slot < full.getContainerSize(); slot++) {
+            full.setItem(slot, new ItemStack(Items.ENDER_PEARL, 16));
+        }
+        ChestBlockEntity chest = new ChestBlockEntity(BlockPos.ZERO, Blocks.CHEST.defaultBlockState());
+        chest.setItem(1, new ItemStack(Items.STONE, 7));
+
+        assertTrue(HopperTransfers.emulatesRejectedPull(full, chest, 1, Direction.DOWN, rules));
+        assertTrue(HopperCooldowns.coolsAfterPull(false, full, chest, 1, Direction.DOWN, rules::canTake));
+        assertTrue(HopperTransfers.emulatesRejectedPull(full, chest, 2, Direction.DOWN, rules));
+        assertFalse(HopperCooldowns.coolsAfterPull(false, full, chest, 2, Direction.DOWN, rules::canTake));
+    }
+
+    @Test
     void replaysTheVanillaFailedPullSideEffectsInOrder() throws ReflectiveOperationException {
         Random random = new Random(1999L);
         int emulated = 0;
