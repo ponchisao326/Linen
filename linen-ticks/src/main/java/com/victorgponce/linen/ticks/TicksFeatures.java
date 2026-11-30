@@ -32,8 +32,11 @@ public final class TicksFeatures implements FeatureCatalog {
     public static final Feature HOPPER_COOLDOWN_WHEN_FULL = Feature.behavior("ticks.hopper-cooldown-when-full", "Paper patch 0999 Optimize Hoppers", "lithium");
     public static final Feature HOPPER_IGNORE_OCCLUDING_BLOCKS = Feature.behavior("ticks.hopper-ignore-occluding-blocks", "Paper patch 0999 Optimize Hoppers", "lithium");
 
+    public static final Setting<Integer> HOPPER_ITEMS_PER_TRANSFER = Setting.integer("items-per-transfer", HopperAmounts.SINGLE_ITEM, 1, Integer.MAX_VALUE);
+    public static final Feature HOPPER_AMOUNT = Feature.behavior("ticks.hopper-amount", "Spigot patch 0014 Hopper Customisations", "lithium").withSettings(HOPPER_ITEMS_PER_TRANSFER);
+
     @Override
     public List<Feature> features() {
-        return List.of(PROFILE_LOOKUP_EXECUTOR, BATCHED_BLOCK_ENTITY_REMOVAL, FARMLAND_WATER_LOOKUP, REDSTONE_TORCH_RING_LIST, HOPPER_TRANSFER_PREDICTION, SCHEDULED_TICK_LIMITS, RANDOM_TICK_RATES, MOB_SPAWNER_TICK_RATE, HOPPER_CUSTOMISATIONS, HOPPER_COOLDOWN_WHEN_FULL, HOPPER_IGNORE_OCCLUDING_BLOCKS);
+        return List.of(PROFILE_LOOKUP_EXECUTOR, BATCHED_BLOCK_ENTITY_REMOVAL, FARMLAND_WATER_LOOKUP, REDSTONE_TORCH_RING_LIST, HOPPER_TRANSFER_PREDICTION, SCHEDULED_TICK_LIMITS, RANDOM_TICK_RATES, MOB_SPAWNER_TICK_RATE, HOPPER_CUSTOMISATIONS, HOPPER_COOLDOWN_WHEN_FULL, HOPPER_IGNORE_OCCLUDING_BLOCKS, HOPPER_AMOUNT);
     }
 }

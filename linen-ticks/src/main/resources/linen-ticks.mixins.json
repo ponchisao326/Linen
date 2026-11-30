@@ -21,7 +21,9 @@
     "hopper_cooldown_when_full.HopperBlockEntityAccessor",
     "hopper_cooldown_when_full.HopperBlockEntityMixin",
     "hopper_ignore_occluding_blocks.HopperBlockEntityAccessor",
-    "hopper_ignore_occluding_blocks.HopperBlockEntityMixin"
+    "hopper_ignore_occluding_blocks.HopperBlockEntityMixin",
+    "hopper_amount.HopperBlockEntityAccessor",
+    "hopper_amount.HopperBlockEntityMixin"
   ],
   "injectors": {
     "defaultRequire": 1

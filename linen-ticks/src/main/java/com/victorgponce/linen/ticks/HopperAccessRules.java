@@ -30,6 +30,11 @@ public final class HopperAccessRules implements HopperTransfers.Rules {
     }
 
     @Override
+    public int transferAmount() {
+        return HopperSettings.itemsPerTransfer();
+    }
+
+    @Override
     public Container firstHalf(CompoundContainer container) {
         return ((CompoundContainerAccessor) container).linen$container1();
     }

@@ -24,17 +24,24 @@ public final class HopperTransfers {
     }
 
     public static boolean skipsRejectedPush(HopperBlockEntity hopper, Container destination, ItemStack stack, Direction face, Rules rules) {
-        return hopper.getClass() == HopperBlockEntity.class && rejectsOne(destination, stack, face, rules);
+        return hopper.getClass() == HopperBlockEntity.class && rejects(destination, stack, face, Math.min(rules.transferAmount(), stack.getCount()), rules);
     }
 
     public static boolean emulatesRejectedPull(Container hopper, Container source, int slot, Direction face, Rules rules) {
+        if (rules.transferAmount() != 1) {
+            return false;
+        }
         Container owner = slotOwner(source, slot, rules);
         return PLAIN_SOURCES.contains(owner.getClass()) && emulatePull(hopper, source, owner, slot, face, rules);
     }
 
     static boolean rejectsOne(Container destination, ItemStack stack, Direction face, Rules rules) {
+        return rejects(destination, stack, face, 1, rules);
+    }
+
+    static boolean rejects(Container destination, ItemStack stack, Direction face, int moved, Rules rules) {
         int count = stack.getCount();
-        stack.setCount(1);
+        stack.setCount(moved);
         try {
             return !accepts(destination, stack, face, rules);
         } finally {
@@ -107,6 +114,8 @@ public final class HopperTransfers {
         boolean canTake(Container hopper, Container container, ItemStack stack, int slot, Direction face);
 
         boolean canMerge(ItemStack existing, ItemStack incoming);
+
+        int transferAmount();
 
         Container firstHalf(CompoundContainer container);
 

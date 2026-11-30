@@ -83,6 +83,47 @@ class HopperTransfersTest {
     }
 
     @Test
+    void predictsTheVanillaInsertionOutcomeOfSeveralItemsOnRandomDestinations() {
+        Random random = new Random(14L);
+        int rejected = 0;
+        for (int trial = 0; trial < TRIALS; trial++) {
+            Container destination = randomDestination(random);
+            Direction face = FACES[random.nextInt(FACES.length)];
+            ItemStack stack = randomStack(random, 1);
+            int moved = 1 + random.nextInt(stack.getCount());
+            int count = stack.getCount();
+            Snapshot before = Snapshot.of(destination);
+
+            boolean rejects = HopperTransfers.rejects(destination, stack, face, moved, rules);
+
+            assertEquals(count, stack.getCount());
+            before.assertUnchanged(destination);
+            ItemStack remainder = HopperBlockEntity.addItem(hopper(), destination, stack.copyWithCount(moved), face);
+            assertEquals(remainder.getCount() == moved, rejects, "trial " + trial + " moving " + moved + " into " + destination.getClass().getSimpleName() + " through " + face);
+            if (rejects) {
+                rejected++;
+            }
+        }
+        assertTrue(rejected > TRIALS / 5, "rejected " + rejected);
+        assertTrue(rejected < TRIALS * 4 / 5, "rejected " + rejected);
+    }
+
+    @Test
+    void leavesPullsToVanillaWhenHoppersMoveSeveralItems() throws ReflectiveOperationException {
+        ReflectiveRules several = new ReflectiveRules(4);
+        HopperBlockEntity full = hopper();
+        for (int slot = 0; slot < full.getContainerSize(); slot++) {
+            full.setItem(slot, new ItemStack(Items.ENDER_PEARL, 16));
+        }
+        ChestBlockEntity chest = new ChestBlockEntity(BlockPos.ZERO, Blocks.CHEST.defaultBlockState());
+        chest.setItem(1, new ItemStack(Items.STONE, 7));
+
+        assertFalse(HopperTransfers.emulatesRejectedPull(full, chest, 1, Direction.DOWN, several));
+        assertTrue(HopperTransfers.emulatesRejectedPull(full, chest, 1, Direction.DOWN, rules));
+        assertEquals(7, chest.getItem(1).getCount());
+    }
+
+    @Test
     void replaysTheVanillaFailedPullSideEffectsInOrder() throws ReflectiveOperationException {
         Random random = new Random(1999L);
         int emulated = 0;
@@ -361,8 +402,14 @@ class HopperTransfersTest {
         private final Method canMerge;
         private final Field first;
         private final Field second;
+        private final int amount;
 
         private ReflectiveRules() throws ReflectiveOperationException {
+            this(1);
+        }
+
+        private ReflectiveRules(int amount) throws ReflectiveOperationException {
+            this.amount = amount;
             this.canPlace = HopperBlockEntity.class.getDeclaredMethod("canPlaceItemInContainer", Container.class, ItemStack.class, int.class, Direction.class);
             this.canTake = HopperBlockEntity.class.getDeclaredMethod("canTakeItemFromContainer", Container.class, Container.class, ItemStack.class, int.class, Direction.class);
             this.canMerge = HopperBlockEntity.class.getDeclaredMethod("canMergeItems", ItemStack.class, ItemStack.class);
@@ -388,6 +435,11 @@ class HopperTransfersTest {
         @Override
         public boolean canMerge(ItemStack existing, ItemStack incoming) {
             return (boolean) invoke(this.canMerge, existing, incoming);
+        }
+
+        @Override
+        public int transferAmount() {
+            return this.amount;
         }
 
         @Override
