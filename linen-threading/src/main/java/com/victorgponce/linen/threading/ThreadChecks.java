@@ -7,6 +7,7 @@ import net.minecraft.world.level.Level;
 import java.util.List;
 import java.util.OptionalLong;
 import java.util.concurrent.TimeUnit;
+import java.util.concurrent.atomic.AtomicLong;
 
 // Folia patch 0003 Threaded Regions TickThread checks
 public final class ThreadChecks {
@@ -17,6 +18,7 @@ public final class ThreadChecks {
     private static final int MAX_WALKED_FRAMES = 64;
     private static final StackWalker WALKER = StackWalker.getInstance();
     private static final CallSiteLimiter LIMITER = new CallSiteLimiter(MAX_SITES, System::nanoTime);
+    private static final AtomicLong FAILED_REPORTS = new AtomicLong();
 
     private static volatile Thread serverThread;
 
@@ -29,6 +31,10 @@ public final class ThreadChecks {
 
     public static void unwatch() {
         serverThread = null;
+        long failed = FAILED_REPORTS.getAndSet(0L);
+        if (failed > 0L) {
+            Linen.LOGGER.warn("Linen thread checks could not report {} violations", failed);
+        }
     }
 
     public static void check(ThreadCheck check) {
@@ -57,8 +63,8 @@ public final class ThreadChecks {
                 Linen.LOGGER.warn("Linen thread check, {} on thread {} instead of the server thread from {} with {} similar reports suppressed since the last one{}",
                         check.operation(), Thread.currentThread().getName(), site, admitted.getAsLong(), shortStack(frames));
             }
-        } catch (RuntimeException failure) {
-            Linen.LOGGER.debug("Linen thread check could not report {}", check.operation(), failure);
+        } catch (Throwable failure) {
+            FAILED_REPORTS.incrementAndGet();
         }
     }
 

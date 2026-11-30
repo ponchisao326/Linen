@@ -10,7 +10,7 @@ public final class ThreadingFeatures implements FeatureCatalog {
 
     public static final Setting<Integer> REPORT_INTERVAL_SECONDS = Setting.integer("report-interval-seconds", 60, 1, 86400);
     public static final Setting<Integer> STACK_FRAMES = Setting.integer("stack-frames", 12, 1, 128);
-    public static final Setting<Integer> EARLY_WARNING_DELAY = Setting.integer("early-warning-delay", 10000, 1000, 3600000);
+    public static final Setting<Integer> EARLY_WARNING_DELAY = Setting.integer("early-warning-delay", 10000, 2000, 3600000);
     public static final Setting<Integer> EARLY_WARNING_EVERY = Setting.integer("early-warning-every", 5000, 1000, 3600000);
 
     public static final Feature THREAD_CHECKS = Feature.behavior("threading.thread-checks", "Folia patch 0003 Threaded Regions TickThread checks and Paper patch 0597 Improve and expand AsyncCatcher").withSettings(REPORT_INTERVAL_SECONDS, STACK_FRAMES);

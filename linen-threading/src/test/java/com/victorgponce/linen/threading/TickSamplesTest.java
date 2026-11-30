@@ -47,6 +47,8 @@ class TickSamplesTest {
         history.record(0L, 10L * MILLI, 5L * MILLI);
         assertTrue(history.snapshot().report(6L * SECOND, 5L * SECOND).isEmpty());
         assertFalse(history.snapshot().report(5L * SECOND, 5L * SECOND).isEmpty());
+        assertTrue(history.snapshot().report(5L * SECOND + 10L * MILLI, 5L * SECOND).isEmpty());
+        assertEquals(1, history.snapshot().report(5L * SECOND + 10L * MILLI - 1L, 5L * SECOND).orElseThrow().ticks());
     }
 
     @Test

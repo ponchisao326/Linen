@@ -36,7 +36,6 @@ public final class TickWatchdogMonitor implements RuntimeFeature {
     @Override
     public void install() {
         ServerLifecycleEvents.SERVER_STARTED.register(this::start);
-        ServerTickEvents.START_SERVER_TICK.register(server -> this.watchdog.tickStarted());
         ServerTickEvents.END_SERVER_TICK.register(server -> this.watchdog.tickFinished());
         ServerLifecycleEvents.SERVER_STOPPING.register(server -> this.stop());
     }
@@ -44,11 +43,12 @@ public final class TickWatchdogMonitor implements RuntimeFeature {
     private synchronized void start(MinecraftServer server) {
         this.stop();
         this.serverThread = server.getRunningThread();
+        this.watchdog.tickFinished();
         this.monitor = LinenExecutors.fixed(EXECUTOR, 1).submit(this::watch);
     }
 
     private synchronized void stop() {
-        this.watchdog.tickFinished();
+        this.watchdog.stop();
         if (this.monitor != null) {
             this.monitor.cancel(true);
             this.monitor = null;
@@ -64,12 +64,12 @@ public final class TickWatchdogMonitor implements RuntimeFeature {
         }
     }
 
-    private void warn(long runningNanos) {
+    private void warn(long stalledNanos) {
         try {
             Thread thread = this.serverThread;
             ThreadInfo info = ManagementFactory.getThreadMXBean().getThreadInfo(thread.threadId(), Integer.MAX_VALUE);
-            String seconds = String.format(Locale.ROOT, "%.1f", runningNanos / NANOS_PER_SECOND);
-            Linen.LOGGER.error("Linen tick watchdog, the server thread has been in the same tick for {} s, this is an early warning and not a crash{}", seconds, describe(info));
+            String seconds = String.format(Locale.ROOT, "%.1f", stalledNanos / NANOS_PER_SECOND);
+            Linen.LOGGER.error("Linen tick watchdog, the server thread has not finished a tick for {} s, this is an early warning and not a crash{}", seconds, describe(info));
         } catch (RuntimeException failure) {
             Linen.LOGGER.warn("Linen tick watchdog could not dump the server thread", failure);
         }
