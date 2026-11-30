@@ -43,7 +43,10 @@
     "async_pathfinding.PathNavigationMixin",
     "async_pathfinding.PathfindingContextMixin",
     "async_pathfinding.WalkNodeEvaluatorAccessor",
-    "async_pathfinding.WalkNodeEvaluatorMixin"
+    "async_pathfinding.WalkNodeEvaluatorMixin",
+    "goal_flag_mask.GoalMixin",
+    "goal_flag_mask.GoalSelectorMixin",
+    "goal_flag_mask.WrappedGoalMixin"
   ],
   "injectors": {
     "defaultRequire": 1
