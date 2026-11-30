@@ -13,6 +13,7 @@ import net.minecraft.world.level.saveddata.maps.MapItemSavedData;
 
 import java.util.ArrayList;
 import java.util.List;
+import java.util.Map;
 
 // Spigot patch 0060 Plug WorldMap Memory Leak in MapItemSavedData
 public final class MapHolderCleanup implements RuntimeFeature {
@@ -43,10 +44,16 @@ public final class MapHolderCleanup implements RuntimeFeature {
         if (removed.isEmpty()) {
             return;
         }
-        for (SavedData data : ((DimensionDataStorageAccessor) server.overworld().getDataStorage()).linen$cache().values()) {
+        for (SavedData data : cachedData(((DimensionDataStorageAccessor) server.overworld().getDataStorage()).linen$cache())) {
             if (data instanceof MapItemSavedData map) {
                 releaseHolders((MapItemSavedDataAccessor) map, removed);
             }
+        }
+    }
+
+    private static List<SavedData> cachedData(Map<String, SavedData> cache) {
+        synchronized (cache) {
+            return new ArrayList<>(cache.values());
         }
     }
 
