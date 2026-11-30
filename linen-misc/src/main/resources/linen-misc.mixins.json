@@ -5,7 +5,8 @@
   "plugin": "com.victorgponce.linen.common.feature.FeatureMixinPlugin",
   "mixins": [
     "lazy_criterion_context.SimpleCriterionTriggerMixin",
-    "data_storage_lock.DimensionDataStorageMixin"
+    "data_storage_lock.DimensionDataStorageMixin",
+    "server_brand.MinecraftServerMixin"
   ],
   "injectors": {
     "defaultRequire": 1
