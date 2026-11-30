@@ -94,7 +94,7 @@ Parity features (default **on**) keep vanilla results. Behaviour features (defau
 |---|---|---|---|
 | `network.skip-closed-channel-decode` | on | Paper 0389 | |
 | `network.clear-pending-actions` | on | Spigot 0068 | |
-| `network.fast-varints` | on | Paper 0896 | |
+| `network.fast-varints` | on | Paper 0896 | Off with Krypton, which already rewrites the same VarInt methods |
 | `network.authenticator-pool` | on | Paper 0110 | Virtual threads instead of one thread per login |
 | `network.non-blocking-disconnect` | on | Paper 1067 | |
 | `network.queued-connection-add` | on | Paper 0102 | Netty threads never wait on the tick lock |
