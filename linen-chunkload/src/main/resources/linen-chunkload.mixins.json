@@ -24,7 +24,8 @@
     "skip_spawn_adjust_on_login.ServerPlayerMixin",
     "skip_spawn_adjust_on_login.PlayerListMixin",
     "maps_no_load.MapItemMixin",
-    "drop_game_events_from_unloaded.ServerLevelMixin"
+    "drop_game_events_from_unloaded.ServerLevelMixin",
+    "supporting_block_no_load.EntityMixin"
   ],
   "injectors": {
     "defaultRequire": 1

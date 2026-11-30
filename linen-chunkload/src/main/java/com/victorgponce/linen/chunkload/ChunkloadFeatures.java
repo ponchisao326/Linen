@@ -23,9 +23,10 @@ public final class ChunkloadFeatures implements FeatureCatalog {
     public static final Feature SKIP_SPAWN_ADJUST_ON_LOGIN = Feature.parity("chunkload.skip-spawn-adjust-on-login", "Paper patch 0334 Don't move existing players to world spawn");
     public static final Feature MAPS_NO_LOAD = Feature.behavior("chunkload.maps-no-load", "Paper patch 0362 Maps shouldn't load chunks");
     public static final Feature DROP_GAME_EVENTS_FROM_UNLOADED = Feature.behavior("chunkload.drop-game-events-from-unloaded", "Paper patch 0807 Prevent GameEvents being fired from unloaded chunks");
+    public static final Feature SUPPORTING_BLOCK_NO_LOAD = Feature.behavior("chunkload.supporting-block-no-load", "Paper patch 0831 Don't load chunks for supporting block checks");
 
     @Override
     public List<Feature> features() {
-        return List.of(STRICT_HAS_CHUNK, DYNAMIC_LISTENER_NO_SYNC_LOAD, REMOVE_BLOCK_GOAL_NO_LOAD, ENDERMAN_NO_LOAD, LODESTONE_ASSUME_LOADED, CLIP_MISS_UNLOADED, SPAWN_REQUIRE_LOADED_IN_BORDER, FLUID_NO_LOAD, PREVENT_MOVING_INTO_UNLOADED_CHUNKS, NO_DIG_UNLOADED, DOUBLE_CHEST_NO_LOAD, BEE_HIVE_NO_LOAD, VEX_NO_LOAD, SKIP_SPAWN_ADJUST_ON_LOGIN, MAPS_NO_LOAD, DROP_GAME_EVENTS_FROM_UNLOADED);
+        return List.of(STRICT_HAS_CHUNK, DYNAMIC_LISTENER_NO_SYNC_LOAD, REMOVE_BLOCK_GOAL_NO_LOAD, ENDERMAN_NO_LOAD, LODESTONE_ASSUME_LOADED, CLIP_MISS_UNLOADED, SPAWN_REQUIRE_LOADED_IN_BORDER, FLUID_NO_LOAD, PREVENT_MOVING_INTO_UNLOADED_CHUNKS, NO_DIG_UNLOADED, DOUBLE_CHEST_NO_LOAD, BEE_HIVE_NO_LOAD, VEX_NO_LOAD, SKIP_SPAWN_ADJUST_ON_LOGIN, MAPS_NO_LOAD, DROP_GAME_EVENTS_FROM_UNLOADED, SUPPORTING_BLOCK_NO_LOAD);
     }
 }
