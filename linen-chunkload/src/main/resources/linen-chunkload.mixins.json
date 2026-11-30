@@ -14,7 +14,8 @@
     "lodestone_assume_loaded.LodestoneTrackerMixin",
     "clip_miss_unloaded.BlockGetterMixin",
     "spawn_require_loaded_in_border.NaturalSpawnerMixin",
-    "fluid_no_load.FlowingFluidMixin"
+    "fluid_no_load.FlowingFluidMixin",
+    "prevent_moving_into_unloaded_chunks.ServerGamePacketListenerImplMixin"
   ],
   "injectors": {
     "defaultRequire": 1

@@ -29,6 +29,10 @@ public final class ChunkLoadHelper {
         return CHUNK_NOW_ON_ANY_THREAD;
     }
 
+    public static ChunkProbe<Level> loadedChunks() {
+        return LOADED;
+    }
+
     public static LevelChunk getChunkIfLoaded(Level level, int chunkX, int chunkZ) {
         ChunkSource source = level.getChunkSource();
         if (source instanceof ServerChunkCache cache && route(cache) == ChunkLookupRoute.VISIBLE_HOLDER) {
