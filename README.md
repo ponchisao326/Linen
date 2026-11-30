@@ -38,13 +38,13 @@ These numbers come from Linen's own bench (`tools/bench`), on one machine:
 - Bots split into 10 groups about 630 blocks apart, roaming around their group's home.
 - View distance 8.
 - Every run starts from a copy of the same pregenerated, seeded world.
-- 2 rounds per variant, with the variant order reversed on the second round. The Vanilla, Linen, Moonrise and Moonrise + Linen rows average 4, 4, 7 and 4 runs, the two Paper's default toggles rows average 2 runs each, and the Lithium and FerriteCore row comes from an earlier Linen build. "Paper's default toggles" turns on the behaviour features Paper enables out of the box (`tools/bench/profiles/linen-paper.yml`).
+- 2 rounds per variant, with the variant order reversed on the second round. The Vanilla, Linen, Moonrise and Moonrise + Linen rows average 4, 4, 7 and 4 runs, the two Paper's default toggles rows average 5 and 2 runs, and the Lithium and FerriteCore row comes from an earlier Linen build. "Paper's default toggles" turns on the behaviour features Paper enables out of the box (`tools/bench/profiles/linen-paper.yml`).
 
 | Setup | TPS | Server thread CPU (cores) | MSPT avg |
 |---|---|---|---|
 | Vanilla Fabric | 12.8 | 0.96 | 39.7 |
 | Linen | 18.4 | 0.96 | 44.4 |
-| Linen with Paper's default toggles | 18.4 | 0.96 | 42.9 |
+| Linen with Paper's default toggles | 19.0 | 0.95 | 41.9 |
 | Moonrise | 20.0 | 0.69 | 35.7 |
 | Moonrise + Linen | 20.0 | 0.69 | 35.6 |
 | Moonrise + Linen with Paper's default toggles | 20.0 | 0.71 | 35.6 |
