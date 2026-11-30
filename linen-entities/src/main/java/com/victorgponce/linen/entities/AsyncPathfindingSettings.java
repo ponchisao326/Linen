@@ -6,7 +6,7 @@ public final class AsyncPathfindingSettings {
 
     public static final Setting<Integer> THREADS = Setting.integer("threads", 0, 0, 16);
     public static final Setting<Integer> MAX_QUEUED = Setting.integer("max-queued", 1024, 16, 65536);
-    public static final Setting<Integer> MAX_WAIT_MILLIS = Setting.integer("max-wait-millis", 50, 1, 1000);
+    public static final Setting<Integer> MAX_WAIT_MILLIS = Setting.integer("max-wait-millis", 2, 1, 1000);
     public static final Setting<Integer> MIN_GAP_TICKS = Setting.integer("min-gap-ticks", 3, 1, 200);
     public static final Setting<Boolean> ALLOW_DYNAMIC_NODE_PROVIDERS = Setting.flag("allow-dynamic-node-providers", false);
 
