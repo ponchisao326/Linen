@@ -244,18 +244,33 @@ features:
   - `auto`: parity features on, behaviour features off, and off when a mod that conflicts is loaded.
   - `on`: forces the feature on.
   - `off`: forces it off.
+- Some features take settings next to `apply`, for example the activation ranges under `entities.activation-range` or `servers-per-host` under `common.startup-advisor`. Linen writes every setting with its default value on first start.
 - `safe-mode: true` turns every feature off, so the server runs vanilla code paths.
 - Player-facing texts live in `config/linen-messages.yml`, with `&` color codes.
 
 Admin command (permission level 4):
 
 - `/perf status` lists every feature, whether it is applied, and why.
-- `/perf reload` re-reads both files. Messages update at once. Feature changes take effect after a restart, and the command reports how many would change.
+- `/perf tps` shows TPS and MSPT (average, median, p95, p99 and max) of the server thread over windows from 5 seconds to 15 minutes, with how busy the thread was and its CPU time per tick.
+- `/perf reload` re-reads both files. Messages and feature settings update at once, and the command reports how many settings changed. Turning a feature on or off takes effect after a restart, and the command reports how many would change.
 
 Startup diagnostics:
 
-- At start Linen logs advice about JVM and server settings, such as the GC, `max.bg.threads` and `sync-chunk-writes`.
+- At start Linen logs advice about JVM and server settings, such as the GC, `max.bg.threads`, Netty threads and `sync-chunk-writes`.
+- When several servers share one machine, set `servers-per-host` under `common.startup-advisor`. The thread pool advice then sizes each server for its share of the cores and adds GC thread counts.
+- When the server sets no log4j config, Linen writes `config/linen-log4j2.xml`, vanilla's logging behind an async appender as in Paper patch 0014, and recommends starting with `-Dlog4j.configurationFile=config/linen-log4j2.xml`.
 - `-Dlinen.debug=true` force-loads every Mixin target to prove all injections apply. It also checks the player index against vanilla while the server runs.
+
+## Scheduler API for mods
+
+`linen-scheduler` gives other mods a Folia style scheduler through `com.victorgponce.linen.api.scheduler.LinenSchedulers`. Mods that use it depend on the `linen-scheduler` mod id.
+
+- `global()` runs tasks on the server thread at the end of a server tick.
+- `region()` runs tasks for a level and a chunk or block position. Linen ticks every level on the server thread, so these run there too. Tasks for a level that unloads are cancelled.
+- `entity(entity)` runs tasks that receive the entity. Tasks follow the entity across dimension changes and respawns, pause while it is unloaded, and call the optional `retired` callback when it is removed.
+- `async()` runs tasks on virtual threads, with delays and periods given as `Duration`.
+
+Delays and periods for the first three are in ticks. Tasks can be scheduled from any thread, and every call returns a `ScheduledTask` that can be cancelled. Tasks due in the same tick run global first, then region, then entity, each in scheduling order. Pending tasks are dropped without callbacks when the server stops.
 
 ## Building from source
 
@@ -292,7 +307,7 @@ Runs are discarded when bots drop, sampling stalls or the machine runs on batter
 ## Project layout
 
 ```
-linen-common            feature registry, config, YAML, messages, executors, /perf
+linen-common            feature registry, config, YAML, messages, executors, /perf, startup advisor
 linen-entities          AI, tracking, raytracing and explosion features
 linen-network           Netty and packet features
 linen-ticks             block, block entity and lookup features
@@ -301,6 +316,12 @@ linen-memory            leak fixes and memory features
 linen-misc              everything else
 linen-worldgen          world generation features
 linen-datafix           DataConverter integration (vendored DataConverter, GPLv3)
+linen-chunkload         opt-in guards against synchronous chunk loads
+linen-limits            entity, item, arrow and TNT limits
+linen-spawning          mob spawning features
+linen-threading         thread checks, tick watchdog and /perf tps
+linen-scheduler         scheduler API for other mods
+linen-natives           Velocity native compression and encryption
 linen-moonrise-compat   fabric-api glue for Moonrise
 tools/                  benchmark, Moonrise publishing and scaffolding helpers
 ```
