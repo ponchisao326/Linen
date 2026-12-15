@@ -49,7 +49,10 @@
     "goal_flag_mask.WrappedGoalMixin",
     "streamless_gossips.EntityGossipsAccessor",
     "streamless_gossips.EntityGossipsMixin",
-    "streamless_gossips.GossipContainerMixin"
+    "streamless_gossips.GossipContainerMixin",
+    "resting_minecart_collisions.AbstractMinecartMixin",
+    "resting_minecart_collisions.EntityAccessor",
+    "resting_minecart_collisions.EntityMixin"
   ],
   "injectors": {
     "defaultRequire": 1

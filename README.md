@@ -87,6 +87,7 @@ Parity features (default **on**) keep vanilla results. Behaviour features (defau
 | `entities.async-pathfinding` | off | Leaf 0040 | Computes simple ground mob paths on worker threads. The server thread computes a path itself if it is not ready within `max-wait-millis` |
 | `entities.goal-flag-mask` | on | Paper 0998 | Goal selector flag checks through bit masks |
 | `entities.streamless-gossips` | on | Paper 1003 | Villager gossip without streams, in vanilla order |
+| `entities.resting-minecart-collisions` | off | Linen | A minecart resting off rail reuses its last collision result and supporting block while its box, its move, the blocks its collision sweep reads and the world border stay the same and no entity touches it. Results stay vanilla. Only vanilla blocks without dynamic shapes qualify. Off with Lithium, and it needs vanilla `Entity.collide`, so it cannot apply over Moonrise's collision patches |
 
 ### Network
 
