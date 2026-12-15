@@ -23,7 +23,15 @@
     "hopper_ignore_occluding_blocks.HopperBlockEntityAccessor",
     "hopper_ignore_occluding_blocks.HopperBlockEntityMixin",
     "hopper_amount.HopperBlockEntityAccessor",
-    "hopper_amount.HopperBlockEntityMixin"
+    "hopper_amount.HopperBlockEntityMixin",
+    "hopper_sleep.BlockEntityMixin",
+    "hopper_sleep.CompoundContainerAccessor",
+    "hopper_sleep.EntityMixin",
+    "hopper_sleep.HopperBlockEntityAccessor",
+    "hopper_sleep.HopperBlockEntityMixin",
+    "hopper_sleep.LevelChunkMixin",
+    "hopper_sleep.RandomizableContainerBlockEntityMixin",
+    "hopper_sleep.ServerLevelMixin"
   ],
   "injectors": {
     "defaultRequire": 1

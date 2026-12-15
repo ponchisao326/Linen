@@ -120,6 +120,7 @@ Parity features (default **on**) keep vanilla results. Behaviour features (defau
 | `ticks.hopper-cooldown-when-full` | off | Paper 0999 | Hoppers cool down after a push or pull fails on a full container instead of retrying every tick. Off with Lithium |
 | `ticks.hopper-ignore-occluding-blocks` | off | Paper 0999 | Hoppers skip the search for container entities such as chest minecarts inside solid blocks. Off with Lithium |
 | `ticks.hopper-amount` | off | Spigot 0014 | Hoppers move `items-per-transfer` items per transfer (vanilla 1). Off with Lithium |
+| `ticks.hopper-sleep` | off | Linen | An empty hopper whose last check moved nothing sleeps until a block, block entity or item change at its own or its source position, or an item or container entity near its intake, wakes it; while asleep it keeps its cooldown bookkeeping but skips the transfer check. Sleeps only under empty chests, trapped chests, barrels, shulker boxes, dispensers, droppers and hoppers, or under a block with no block entity. Off with Lithium |
 | `io.compact-advancements` | on | Paper 1057 | |
 | `io.async-usercache-save` | on | Paper 0097 | |
 | `io.incremental-player-autosave` | off | Paper 1030 | Saves players a few per tick instead of all at once |
